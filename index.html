@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="蓝星人生模拟放置版样机：七项属性面板、逐件装备特效、第九区线性副本与智库的界面验证。">
+  <title>人物档案 · 蓝星人生模拟样机</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-void" aria-hidden="true"></div>
+  <div class="ambient ambient-trace" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand" aria-label="蓝星联合指挥部 静渊档案厅">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 2.5 29.5 16 16 29.5 2.5 16Z"></path>
+          <path d="M16 8.5 23.5 16 16 23.5 8.5 16Z"></path>
+          <circle cx="16" cy="16" r="2.2"></circle>
+        </svg>
+        <span class="brand-copy">
+          <span class="brand-cn">蓝星联合指挥部 · 静渊档案厅</span>
+          <span class="brand-en">BLUE STAR JOINT COMMAND / DEEP ARCHIVE</span>
+        </span>
+      </div>
+
+      <button class="topbar-wallet" id="walletBtn" type="button" data-action="open-currency" aria-haspopup="dialog" aria-expanded="false" aria-label="资产账簿">
+        <span class="wallet-item is-star">
+          <i class="wallet-mark" aria-hidden="true"></i>
+          <span class="wallet-name">星筹</span>
+          <b id="walletStar">12,840</b>
+        </span>
+        <span class="wallet-item is-memory">
+          <i class="wallet-mark" aria-hidden="true"></i>
+          <span class="wallet-name">追忆<small>可用</small></span>
+          <b id="walletMemory">18</b>
+        </span>
+        <span class="wallet-open" aria-hidden="true">账簿</span>
+      </button>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-btn" type="button" data-view="character">人物</button>
+        <button class="nav-btn" type="button" data-view="equipment">装备</button>
+        <button class="nav-btn" type="button" data-view="bag">背包</button>
+        <button class="nav-btn" type="button" data-view="expedition">副本</button>
+        <button class="nav-btn" type="button" data-view="career">职阶</button>
+        <button class="nav-btn nav-btn-guide" type="button" id="guideBtn" data-action="open-guide" aria-haspopup="dialog" aria-expanded="false" aria-label="入职指引"><span>指引</span><span class="guide-count" id="guideCount">0/4</span></button>
+        <button class="nav-btn nav-btn-codex" type="button" id="codexBtn" aria-haspopup="dialog" aria-expanded="false">
+          <span>智库</span>
+          <span class="nav-key" aria-hidden="true">K</span>
+        </button>
+      </nav>
+
+      <div class="topbar-meta">
+        <button class="term-toggle" id="termToggle" type="button" data-action="toggle-terms" aria-pressed="false" aria-label="切换属性术语，当前易懂" title="切换属性术语：易懂 / 专业"><span>术语</span><b id="termToggleValue">易懂</b></button>
+        <span class="sample-chip"><i aria-hidden="true"></i>样机 v0.21.0</span>
+      </div>
+    </header>
+
+    <main id="viewRoot" class="page" tabindex="-1"></main>
+  </div>
+
+  <!-- 智库：从属性名、装备等阶或顶栏按钮打开 -->
+  <div id="codexBackdrop" class="overlay" hidden>
+    <section class="codex-panel" id="codexPanel" role="dialog" aria-modal="true" aria-labelledby="codexTitle" tabindex="-1">
+      <header class="codex-head">
+        <div>
+          <div class="eyebrow">静渊档案厅 · 公共知识索引</div>
+          <h2 id="codexTitle">智库</h2>
+        </div>
+        <button class="close-btn" type="button" data-action="close-codex" aria-label="关闭智库">
+          <span>关闭</span><kbd>Esc</kbd>
+        </button>
+      </header>
+
+      <div class="codex-tools">
+        <label class="codex-search">
+          <span class="sr-only">搜索智库</span>
+          <span class="search-mark" aria-hidden="true"></span>
+          <input id="codexSearch" type="search" autocomplete="off" spellcheck="false" placeholder="搜索词条、属性、装备或系统…">
+          <kbd>⌘K</kbd>
+        </label>
+        <div class="codex-cats" id="codexCats" role="group" aria-label="智库分类"></div>
+        <span class="codex-count" id="codexCount" aria-live="polite"></span>
+      </div>
+
+      <div class="codex-body">
+        <nav class="codex-list" id="codexList" aria-label="智库词条"></nav>
+        <article class="codex-entry" id="codexEntry" aria-live="polite"></article>
+      </div>
+    </section>
+  </div>
+
+  <!-- 叠格：五合一的实际合成。按具体装备种类加权，三阶成功率 100%/75%/50%；失败消耗素材与星筹并给残晶。 -->
+  <div id="mergeBackdrop" class="overlay" hidden>
+    <section class="merge-panel" id="mergePanel" role="dialog" aria-modal="true" aria-labelledby="mergeTitle" tabindex="-1">
+      <header class="merge-head">
+        <div>
+          <div class="eyebrow">叠格台 · 五合一 · 实际合成</div>
+          <h2 id="mergeTitle">叠格台</h2>
+        </div>
+        <button class="close-btn" type="button" data-action="close-merge" aria-label="关闭叠格台">
+          <span>关闭</span><kbd>Esc</kbd>
+        </button>
+      </header>
+      <p class="merge-lede">五件同大阶装备，不分主次。点击素材放入台面，同种有多件副本时可重复放入。每件素材都有自己的升阶对应：同种 5 件→100% 同种升阶，4+1→80% / 20%，其余按件数占比。 执行需消耗五件素材和星筹；成功得到下一大阶对应装备，失败只返还残晶。用尽的同种装备会清空该种强化与升星进度，产物不继承。</p>
+      <div class="merge-body">
+        <section class="merge-left">
+          <div class="merge-rule">
+            <span>同种 5 件 = 100%</span><span>4+1 = 80 / 20</span><span>按装备种类计权</span>
+          </div>
+          <div id="mergeTierTabs" class="merge-tiers" role="tablist" aria-label="选择素材大阶"></div>
+          <div id="mergeItems" class="merge-items"></div>
+        </section>
+        <section class="merge-right" id="mergeResult" aria-live="polite"></section>
+      </div>
+      <footer class="merge-foot">
+        <span>普通叠格可到锐锋级：基准→扩增 100%，扩增→协合 75%，协合→锐锋 50%。锐锋级以上不在此台。</span>
+        <span class="merge-foot-actions">
+          <button class="text-btn" type="button" data-action="merge-undo">撤回上一件</button>
+          <button class="text-btn" type="button" data-action="merge-reset">清空选择</button>
+        </span>
+      </footer>
+    </section>
+  </div>
+
+  <!-- 残晶工坊：残晶换淬光晶屑、低阶装备与一次性五阶Ⅰ型。 -->
+  <div id="residueShopBackdrop" class="overlay" hidden>
+    <section class="merge-panel residue-shop-panel" id="residueShopPanel" role="dialog" aria-modal="true" aria-labelledby="residueShopTitle" tabindex="-1">
+      <header class="merge-head">
+        <div>
+          <div class="eyebrow">RESIDUE WORKSHOP / 残晶兑换</div>
+          <h2 id="residueShopTitle">残晶工坊</h2>
+        </div>
+        <button class="close-btn" type="button" data-action="close-residue-shop" aria-label="关闭残晶工坊">
+          <span>关闭</span><kbd>Esc</kbd>
+        </button>
+      </header>
+      <div id="residueShopBody" class="residue-shop-body"></div>
+    </section>
+  </div>
+
+  <!-- 节点交手：自动战斗。点进入战斗后自动打完，只有胜利并确认战果，节点才会完成。 -->
+  <div id="battleBackdrop" class="overlay" hidden>
+    <section class="battle-panel" id="battlePanel" role="dialog" aria-modal="true" aria-labelledby="battleTitle" tabindex="-1">
+      <header class="battle-head">
+        <div>
+          <div class="eyebrow" id="battleKicker">NODE ENCOUNTER</div>
+          <h2 id="battleTitle">节点交手</h2>
+        </div>
+        <div id="battleGearSlot" class="battle-head-gear"></div>
+        <button class="close-btn" type="button" data-action="close-battle" aria-label="关闭节点交手">
+          <span>关闭</span><kbd>Esc</kbd>
+        </button>
+      </header>
+      <div id="battleBody" class="battle-body"></div>
+    </section>
+  </div>
+
+  <!-- 战果奖励：确认战果后把本次获得的星筹与装备居中展示 -->
+  <div id="rewardBackdrop" class="overlay" hidden>
+    <section class="reward-panel" id="rewardPanel" role="dialog" aria-modal="true" aria-labelledby="rewardTitle" tabindex="-1">
+      <header class="reward-head">
+        <div class="eyebrow">SALVAGE / CONFIRMED</div>
+        <h2 id="rewardTitle">战果已确认</h2>
+      </header>
+      <div id="rewardBody" class="reward-body"></div>
+    </section>
+  </div>
+
+  <!-- 资产账簿：通用货币星筹 / 稀有货币追忆 -->
+  <div id="currencyBackdrop" class="overlay" hidden>
+    <section class="currency-panel" id="currencyPanel" role="dialog" aria-modal="true" aria-labelledby="currencyTitle" tabindex="-1">
+      <header class="currency-head">
+        <div>
+          <div class="eyebrow">LEDGER / TWO CURRENCIES</div>
+          <h2 id="currencyTitle">资产账簿</h2>
+        </div>
+        <button class="close-btn" type="button" data-action="close-currency" aria-label="关闭资产账簿">
+          <span>关闭</span><kbd>Esc</kbd>
+        </button>
+      </header>
+      <div id="currencyBody" class="currency-body"></div>
+    </section>
+  </div>
+
+  <!-- 道具详情：点击背包道具后打开 -->
+  <div id="bagItemBackdrop" class="overlay" hidden>
+    <section class="bag-detail-panel" id="bagItemPanel" role="dialog" aria-modal="true" aria-labelledby="bagItemTitle" tabindex="-1">
+      <header class="bag-detail-head">
+        <div>
+          <div class="eyebrow">FIELD PACK / ITEM DOSSIER</div>
+          <h2 id="bagItemTitle">道具详情</h2>
+        </div>
+        <button class="close-btn" type="button" data-action="close-bag-item" aria-label="关闭道具详情">
+          <span>关闭</span><kbd>Esc</kbd>
+        </button>
+      </header>
+      <div id="bagItemBody" class="bag-detail-body"></div>
+    </section>
+  </div>
+
+  <!-- 入职指引：首次进入自动打开，之后可从顶栏「指引」重开 -->
+  <div id="guideBackdrop" class="overlay" hidden>
+    <section class="guide-panel" id="guidePanel" role="dialog" aria-modal="true" aria-labelledby="guideTitle" tabindex="-1">
+      <header class="guide-head">
+        <div>
+          <div class="eyebrow">ONBOARDING / FIRST DUTY</div>
+          <h2 id="guideTitle">入职指引</h2>
+        </div>
+        <button class="close-btn" type="button" data-action="close-guide" aria-label="关闭入职指引">
+          <span>关闭</span><kbd>Esc</kbd>
+        </button>
+      </header>
+      <div id="guideBody" class="guide-body"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>本样机需要启用 JavaScript 才能交互。</noscript>
+  <script src="app.js"></script>
+</body>
+</html>
