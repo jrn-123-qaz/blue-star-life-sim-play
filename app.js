@@ -1,4 +1,4 @@
-/* 蓝星人生模拟 · 放置版人物档案样机 v0.21.1
+/* 蓝星人生模拟 · 放置版人物档案样机 v0.22.0
    验证：属性面板、八装备位、库存/详情/换装对比、智库、叠格概率预览、
    副本·第九区直线关卡与关卡战斗、双货币钱包/资产账簿、
    五部门职阶图谱（通关进度 + 属性门槛晋升）、战前道具背包与副本装备掉落。
@@ -16,8 +16,8 @@
       base: 720, unit: '',
       description: '个体在关卡战斗中能承受的损耗余量。创伤、过载或长期失衡都会削弱生命稳态；在战斗中耗尽时，本场挑战失败。休养、医疗和部分外设可以恢复它。',
       effect: '顶部直接显示当前生命稳态值，没有固定上限；只在本场战斗中作为损耗余量，耗尽则本场挑战失败。',
-      note: '寿阈是长期时间上限；生命稳态是当前的损耗余量，两者不是同一个量。',
-      related: ['buffer', 'world_lifespan']
+      note: '跨关卡损耗与疗养尚未接入；当前每场战斗从满生命独立结算。',
+      related: ['buffer']
     },
     {
       id: 'output', code: '02', name: '输出载荷', short: '单次出力的上限',
@@ -137,7 +137,7 @@
   const CAREER_DEPARTMENTS = [
     { id: 'order', name: '衡序总署', focus: ['calibration'], brief: '负责职阶评定、任免与衔级档案。' },
     { id: 'archive', name: '静渊档案厅', focus: ['evasion'], brief: '负责情报、历史档案与追忆晶格登记。' },
-    { id: 'research', name: '穹理研院', focus: ['calibration'], brief: '研究前沿科技与寿阈机制。' },
+    { id: 'research', name: '穹理研院', focus: ['calibration'], brief: '研究前沿科技与装备回路。' },
     { id: 'foreign', name: '异务通联署', focus: ['tolerance'], brief: '负责外星物种事务、通译与跨文明谈判。' },
     { id: 'fleet', name: '穹卫舰队', focus: ['output', 'mobility'], brief: '联合指挥部下属的太空防务力量。' }
   ];
@@ -539,7 +539,6 @@
   const INITIAL_MEMORY_AVAILABLE = 18;
   const INITIAL_STAR_COINS = 12840;
   const AGE = 27;
-  const LIFESPAN_CAP = 150;
   const GUIDE_SEEN_STORAGE_KEY = 'blueStarLifeSim.guideSeen.v1';
   const TERM_MODE_STORAGE_KEY = 'blueStarLifeSim.termMode.v1';
 
@@ -776,20 +775,12 @@
       related: ['tier_synergy', 'bag_drop', 'merge_ge']
     },
     {
-      id: 'world_lifespan', category: 'world', no: 'W1', title: '寿阈',
-      short: '一世的时间上限。',
-      body: '个体的寿命界限。寿阈不是终身锁死的硬上限，可以被突破、抬高；初始约 150，用岁月之钥三次可依次突破到约 200 / 250 / 300。',
-      uses: ['人物档案中显示为：年岁 / 寿阈。', '达到寿阈尽头之后，这一世结束。'],
-      note: '具体数值、突破细节与是否有绝对上限待定。',
-      related: ['world_memory', 'hp']
-    },
-    {
       id: 'world_memory', category: 'world', no: 'W2', title: '追忆',
       short: '长期积累的稀有记录与资源。',
       body: '在履职、副本与重大事件中凝结成的稀有记忆记录。它是同一份职涯档案内的长期积累，也是高阶兑换与权限的凭证。',
       uses: ['累计追忆：历史获得总量，决定资格与装备位解锁。', '可用追忆：尚未花掉的部分，用于追忆晶序等消耗。'],
       note: '累计追忆只增不减；花掉可用追忆不会降低累计。',
-      related: ['world_lifespan']
+      related: ['currency_dual']
     },
     {
       id: 'career_gate', category: 'career', no: 'C1', title: '晋升门槛',
@@ -1198,6 +1189,7 @@
       growth: Object.fromEntries(ITEMS.map((item) => [item.id, { plus: 0, stars: 0 }])),
       residueShopOpen: false,
       residueShopPurchased: {},
+      gearPreview: null,
       dismantleConfirmId: null,
       currencyLedgerOpen: false,
       bagItemDetailId: null,
@@ -1211,6 +1203,7 @@
 
   let state = initialState();
   let previousFocus = null;
+  let gearPreviewReturnFocus = null;
   let toastTimer = null;
 
   const root = document.getElementById('viewRoot');
@@ -1231,6 +1224,9 @@
   const residueShopBackdrop = document.getElementById('residueShopBackdrop');
   const residueShopPanel = document.getElementById('residueShopPanel');
   const residueShopBody = document.getElementById('residueShopBody');
+  const gearPreviewBackdrop = document.getElementById('gearPreviewBackdrop');
+  const gearPreviewPanel = document.getElementById('gearPreviewPanel');
+  const gearPreviewBody = document.getElementById('gearPreviewBody');
   const battleBackdrop = document.getElementById('battleBackdrop');
   const battlePanel = document.getElementById('battlePanel');
   const battleTitle = document.getElementById('battleTitle');
@@ -2033,7 +2029,6 @@
   function characterHTML() {
     const totals = computeTotals();
     const unlocked = countUnlockedSlots();
-    const lifespanPercent = Math.round((AGE / LIFESPAN_CAP) * 1000) / 10;
     return `
       <section class="view view-character" aria-labelledby="viewTitle">
         <header class="view-head">
@@ -2049,18 +2044,6 @@
               <span class="dot">/</span>
               <span>联合指挥部直属</span>
             </p>
-          </div>
-          <div class="view-head-side">
-            <div class="threshold-mini">
-              <div class="threshold-line">
-                <span class="threshold-name">寿阈</span>
-                <span class="threshold-value">${AGE} <small>/ ${LIFESPAN_CAP}</small></span>
-              </div>
-              <div class="meter" role="progressbar" aria-label="寿阈进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lifespanPercent}">
-                <span style="width:${lifespanPercent}%"></span>
-              </div>
-              <div class="threshold-note">已行 ${AGE} 年 · 余 ${LIFESPAN_CAP - AGE} 年</div>
-            </div>
           </div>
         </header>
 
@@ -2099,7 +2082,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>人物档案样机 v0.21.1</b> · 属性 / 装备 / 智库验证</span>
+          <span><b>人物档案样机 v0.22.0</b> · 属性 / 装备 / 智库验证</span>
           <span class="foot-hint">点击属性名看智库 · 点击装备位前往装备页</span>
         </footer>
       </section>`;
@@ -2381,7 +2364,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>人物档案样机 v0.21.1</b> · 装备 / 换装对比 / 叠格合成</span>
+          <span><b>人物档案样机 v0.22.0</b> · 装备 / 换装对比 / 叠格合成</span>
           <span class="foot-hint">库存按槽位筛选 · 选择装备核对属性变化</span>
         </footer>
       </section>`;
@@ -2531,7 +2514,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>副本样机 v0.21.1</b> · 线性关卡 / 自动战斗 / 星筹酬劳 / 随机装备掉落</span>
+          <span><b>副本样机 v0.22.0</b> · 线性关卡 / 自动战斗 / 星筹酬劳 / 随机装备掉落</span>
           <span class="foot-hint">一关一关打 · 不写存档</span>
         </footer>
       </section>`;
@@ -2702,7 +2685,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>职阶图谱样机 v0.21.1</b> · 五部门职位网 / 属性门槛 / 晋升 / 跨部门竞聘</span>
+          <span><b>职阶图谱样机 v0.22.0</b> · 五部门职位网 / 属性门槛 / 晋升 / 跨部门竞聘</span>
           <span class="foot-hint">通关进度 + 当前属性 · 职位称号均为工作名</span>
         </footer>
       </section>`;
@@ -2810,7 +2793,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>背包样机 v0.21.1</b> · 战前道具 / 掉落装备</span>
+          <span><b>背包样机 v0.22.0</b> · 战前道具 / 掉落装备</span>
           <span class="foot-hint">装备掉落：每次通关必掉 1 件 · 基准级 80% / 扩增级 20% · 同级随机</span>
         </footer>
       </section>`;
@@ -3114,10 +3097,11 @@
   }
 
   function updateModalState() {
-    const anyOpen = state.codex.open || state.merge.open || state.residueShopOpen || Boolean(state.battle?.open) || Boolean(state.reward) || state.currencyLedgerOpen || Boolean(state.bagItemDetailId) || state.tutorial.open;
+    const anyOpen = state.codex.open || state.merge.open || state.residueShopOpen || Boolean(state.gearPreview) || Boolean(state.battle?.open) || Boolean(state.reward) || state.currencyLedgerOpen || Boolean(state.bagItemDetailId) || state.tutorial.open;
     codexBackdrop.hidden = !state.codex.open;
     mergeBackdrop.hidden = !state.merge.open;
     residueShopBackdrop.hidden = !state.residueShopOpen;
+    gearPreviewBackdrop.hidden = !state.gearPreview;
     battleBackdrop.hidden = !state.battle?.open;
     rewardBackdrop.hidden = !state.reward;
     currencyBackdrop.hidden = !state.currencyLedgerOpen;
@@ -3552,11 +3536,12 @@
     const disabled = purchased || !affordable;
     return `
       <div class="shop-gear-card${limited ? ' is-limited' : ''}" data-tier="${item.tier}">
-        <div class="shop-gear-copy">
+        <button class="shop-gear-copy" type="button" data-action="open-gear-preview" data-item="${item.id}" data-origin="workshop" title="查看装备简介" aria-label="${escapeHTML(`查看「${item.name}」的装备简介`)}">
           <span class="shop-gear-kicker">${limited ? '第五级限定' : '低级装备'} · ${itemTierText(item)}</span>
           <b class="shop-gear-name">${item.name}</b>
           <span class="shop-gear-owned">持有 ×${inventoryCount(item.id)}</span>
-        </div>
+          <span class="shop-gear-view-hint">查看简介 →</span>
+        </button>
         <button class="btn btn-small btn-ghost" type="button" data-action="shop-buy-gear" data-item="${item.id}"${limited ? ' data-limited="true"' : ''}${disabled ? ' disabled' : ''}>${purchased ? '已兑换' : `${price} 残晶 · ${limited ? '仅限一次' : '兑换'}`}</button>
       </div>`;
   }
@@ -3597,8 +3582,79 @@
     residueShopBody.innerHTML = residueShopHTML();
   }
 
+  /* 通用装备简介层：残晶工坊先接入；以后战果、背包、图鉴等入口都可复用
+     data-action="open-gear-preview" data-item="..." data-origin="..."。 */
+  function gearPreviewHTML(item, origin) {
+    const slot = SLOT_BY_ID[item.slot];
+    const owned = inventoryCount(item.id);
+    return `
+      <div class="bag-detail gear-preview" data-tier="${escapeHTML(item.tier)}" data-origin="${escapeHTML(origin)}">
+        <div class="bag-detail-banner">
+          <div class="bag-detail-glyph" aria-hidden="true">${slotGlyph(item.slot)}</div>
+          <div class="bag-detail-identity">
+            <div class="bag-detail-kicker">GEAR BRIEF · ${slot.name}</div>
+            <h3 class="bag-detail-name">${escapeHTML(item.name)}</h3>
+            <div class="bag-detail-tier">${tierPipsHTML(TIER_BY_ID[item.tier].order)}${escapeHTML(itemTierText(item))}</div>
+          </div>
+          <div class="bag-detail-stock">
+            <span>当前持有</span>
+            <b>×${owned}</b>
+            <small>${owned > 0 ? '已拥有' : '未拥有'}</small>
+          </div>
+        </div>
+        <p class="detail-desc">${escapeHTML(item.desc)}</p>
+        <section class="gear-preview-section" aria-label="基础效果">
+          <div class="gear-preview-label">BASE EFFECT / 基础效果</div>
+          <div class="effect-list">${effectsHTML(item)}</div>
+        </section>
+        ${gearTraitsHTML(item)}
+        <div class="detail-actions">
+          <button class="btn" type="button" data-action="close-gear-preview">${origin === 'workshop' ? '返回残晶工坊' : '关闭'}</button>
+        </div>
+      </div>`;
+  }
+
+  function renderGearPreview() {
+    if (!gearPreviewBody) return;
+    if (!state.gearPreview) {
+      gearPreviewBody.innerHTML = '';
+      gearPreviewPanel.removeAttribute('data-tier');
+      return;
+    }
+    const item = ITEM_BY_ID[state.gearPreview.itemId];
+    if (!item) {
+      gearPreviewBody.innerHTML = '';
+      return;
+    }
+    gearPreviewPanel.dataset.tier = item.tier;
+    gearPreviewBody.innerHTML = gearPreviewHTML(item, state.gearPreview.origin);
+  }
+
+  function openGearPreview(itemId, origin = 'workshop') {
+    if (!ITEM_BY_ID[itemId]) return;
+    gearPreviewReturnFocus = document.activeElement;
+    state.gearPreview = { itemId, origin };
+    renderGearPreview();
+    updateModalState();
+    gearPreviewPanel.focus({ preventScroll: true });
+  }
+
+  function closeGearPreview() {
+    if (!state.gearPreview) return;
+    state.gearPreview = null;
+    gearPreviewBody.innerHTML = '';
+    gearPreviewPanel.removeAttribute('data-tier');
+    updateModalState();
+    const returnFocus = gearPreviewReturnFocus;
+    gearPreviewReturnFocus = null;
+    if (returnFocus && document.contains(returnFocus)) returnFocus.focus({ preventScroll: true });
+    else if (state.residueShopOpen) residueShopPanel.focus({ preventScroll: true });
+  }
+
   function openResidueShop() {
     if (state.merge.open) closeMerge();
+    state.gearPreview = null;
+    gearPreviewReturnFocus = null;
     state.dismantleConfirmId = null;
     previousFocus = document.activeElement;
     state.residueShopOpen = true;
@@ -3609,6 +3665,10 @@
 
   function closeResidueShop() {
     if (!state.residueShopOpen) return;
+    state.gearPreview = null;
+    gearPreviewBody.innerHTML = '';
+    gearPreviewPanel.removeAttribute('data-tier');
+    gearPreviewReturnFocus = null;
     state.residueShopOpen = false;
     updateModalState();
     if (previousFocus && document.contains(previousFocus)) previousFocus.focus({ preventScroll: true });
@@ -3801,6 +3861,7 @@
     if (state.codex.open) renderCodexBody();
     if (state.merge.open) renderMerge();
     if (state.residueShopOpen) renderResidueShop();
+    if (state.gearPreview) renderGearPreview();
     if (state.currencyLedgerOpen) renderCurrencyLedger();
     if (state.bagItemDetailId) renderConsumableDetail();
     if (state.tutorial.open) renderGuide();
@@ -4492,6 +4553,7 @@
     if (target === currencyBackdrop) { closeCurrencyLedger(); return; }
     if (target === bagItemBackdrop) { closeConsumableDetail(); return; }
     if (target === guideBackdrop) { closeGuide(); return; }
+    if (target === gearPreviewBackdrop) { closeGearPreview(); return; }
 
     const guideStepButton = target.closest('[data-guide-go]');
     if (guideStepButton) { guideGo(guideStepButton.dataset.guideGo); return; }
@@ -4540,6 +4602,8 @@
       if (action === 'open-merge') { openMerge(); return; }
       if (action === 'open-residue-shop') { openResidueShop(); return; }
       if (action === 'close-residue-shop') { closeResidueShop(); return; }
+      if (action === 'open-gear-preview') { openGearPreview(actionButton.dataset.item, actionButton.dataset.origin || 'workshop'); return; }
+      if (action === 'close-gear-preview') { closeGearPreview(); return; }
       if (action === 'shop-buy-shard') { buyResidueShard(); return; }
       if (action === 'shop-buy-gear') { buyResidueGear(actionButton.dataset.item, actionButton.dataset.limited === 'true'); return; }
       if (action === 'enhance-selected') { enhanceSelected(); return; }
@@ -4586,6 +4650,7 @@
 
   function onKeyDown(event) {
     if (event.key === 'Escape') {
+      if (state.gearPreview) { event.preventDefault(); closeGearPreview(); return; }
       if (state.tutorial.open) { event.preventDefault(); closeGuide(); return; }
       if (state.reward) { event.preventDefault(); closeReward(); return; }
       if (state.battle?.open) { event.preventDefault(); closeBattle(); return; }
@@ -4595,7 +4660,7 @@
       if (state.currencyLedgerOpen) { event.preventDefault(); closeCurrencyLedger(); return; }
       if (state.bagItemDetailId) { event.preventDefault(); closeConsumableDetail(); return; }
     }
-    if (state.battle?.open || state.reward || state.currencyLedgerOpen || state.bagItemDetailId || state.tutorial.open || state.residueShopOpen) return;
+    if (state.battle?.open || state.reward || state.currencyLedgerOpen || state.bagItemDetailId || state.tutorial.open || state.residueShopOpen || state.gearPreview) return;
     const target = event.target;
     const typing = target instanceof Element && (
       target.matches('input, textarea, select') || target.closest('[contenteditable="true"]')
@@ -4615,7 +4680,7 @@
   }
 
   window.addEventListener('hashchange', () => {
-    if (state.codex.open || state.merge.open || state.residueShopOpen || state.battle?.open || state.reward || state.currencyLedgerOpen || state.bagItemDetailId || state.tutorial.open) return;
+    if (state.codex.open || state.merge.open || state.residueShopOpen || state.gearPreview || state.battle?.open || state.reward || state.currencyLedgerOpen || state.bagItemDetailId || state.tutorial.open) return;
     const next = hashToView();
     if (next !== state.view) {
       state.view = next;
@@ -4704,6 +4769,7 @@
         growth: Object.fromEntries(Object.entries(state.growth).map(([itemId, growth]) => [itemId, { ...growth }])),
         residueShopOpen: state.residueShopOpen,
         residueShopPurchased: { ...state.residueShopPurchased },
+        gearPreview: state.gearPreview ? { ...state.gearPreview } : null,
         dismantleConfirmId: state.dismantleConfirmId,
         mergeLastResult: state.merge.lastResult
           ? { ...state.merge.lastResult, consumed: [...state.merge.lastResult.consumed] }
@@ -4837,6 +4903,8 @@
     useConsumable,
     openConsumableDetail,
     closeConsumableDetail,
+    openGearPreview,
+    closeGearPreview,
     openGuide,
     closeGuide,
     openEquipmentItem,
@@ -4879,6 +4947,9 @@
       currencyBody.innerHTML = '';
       bagItemBody.innerHTML = '';
       bagItemPanel.removeAttribute('data-tier');
+      gearPreviewBody.innerHTML = '';
+      gearPreviewPanel.removeAttribute('data-tier');
+      gearPreviewReturnFocus = null;
       guideBody.innerHTML = '';
       renderAll();
     }
