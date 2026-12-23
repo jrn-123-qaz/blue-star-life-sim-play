@@ -1,4 +1,4 @@
-/* 蓝星人生模拟 · 放置版人物档案样机 v0.21.0
+/* 蓝星人生模拟 · 放置版人物档案样机 v0.21.1
    验证：属性面板、八装备位、库存/详情/换装对比、智库、叠格概率预览、
    副本·第九区直线关卡与关卡战斗、双货币钱包/资产账簿、
    五部门职阶图谱（通关进度 + 属性门槛晋升）、战前道具背包与副本装备掉落。
@@ -12,11 +12,11 @@
 
   const ATTRS = [
     {
-      id: 'hp', code: '01', name: '生命稳态', short: '归零时本世结束',
+      id: 'hp', code: '01', name: '生命稳态', short: '单场战斗中可承受的损耗',
       base: 720, unit: '',
-      description: '个体维持当前生命活动的稳态余量。创伤、过载或长期失衡都会削弱生命稳态；它归零时，这一次人生结束。休养、医疗和部分外设可以恢复它。',
-      effect: '顶部直接显示当前生命稳态值，没有固定上限。归零时本次人生结束；装备、创伤与休养都会改变它。',
-      note: '寿阈是这一辈子的时间上限；生命稳态是当下能承受的损耗。',
+      description: '个体在关卡战斗中能承受的损耗余量。创伤、过载或长期失衡都会削弱生命稳态；在战斗中耗尽时，本场挑战失败。休养、医疗和部分外设可以恢复它。',
+      effect: '顶部直接显示当前生命稳态值，没有固定上限；只在本场战斗中作为损耗余量，耗尽则本场挑战失败。',
+      note: '寿阈是长期时间上限；生命稳态是当前的损耗余量，两者不是同一个量。',
       related: ['buffer', 'world_lifespan']
     },
     {
@@ -2099,7 +2099,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>人物档案样机 v0.21.0</b> · 属性 / 装备 / 智库验证</span>
+          <span><b>人物档案样机 v0.21.1</b> · 属性 / 装备 / 智库验证</span>
           <span class="foot-hint">点击属性名看智库 · 点击装备位前往装备页</span>
         </footer>
       </section>`;
@@ -2381,7 +2381,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>人物档案样机 v0.21.0</b> · 装备 / 换装对比 / 叠格合成</span>
+          <span><b>人物档案样机 v0.21.1</b> · 装备 / 换装对比 / 叠格合成</span>
           <span class="foot-hint">库存按槽位筛选 · 选择装备核对属性变化</span>
         </footer>
       </section>`;
@@ -2531,7 +2531,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>副本样机 v0.21.0</b> · 线性关卡 / 自动战斗 / 星筹酬劳 / 随机装备掉落</span>
+          <span><b>副本样机 v0.21.1</b> · 线性关卡 / 自动战斗 / 星筹酬劳 / 随机装备掉落</span>
           <span class="foot-hint">一关一关打 · 不写存档</span>
         </footer>
       </section>`;
@@ -2702,7 +2702,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>职阶图谱样机 v0.21.0</b> · 五部门职位网 / 属性门槛 / 晋升 / 跨部门竞聘</span>
+          <span><b>职阶图谱样机 v0.21.1</b> · 五部门职位网 / 属性门槛 / 晋升 / 跨部门竞聘</span>
           <span class="foot-hint">通关进度 + 当前属性 · 职位称号均为工作名</span>
         </footer>
       </section>`;
@@ -2810,7 +2810,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>背包样机 v0.21.0</b> · 战前道具 / 掉落装备</span>
+          <span><b>背包样机 v0.21.1</b> · 战前道具 / 掉落装备</span>
           <span class="foot-hint">装备掉落：每次通关必掉 1 件 · 基准级 80% / 扩增级 20% · 同级随机</span>
         </footer>
       </section>`;
@@ -4050,7 +4050,7 @@
       ? `自动战斗胜利 · 共 ${battle.rounds} 回合`
       : battle.reachedRoundLimit
         ? '回合已满，未能通过'
-        : '生命稳态归零，挑战失败';
+        : '本场挑战失败';
     const footHTML = victory
       ? `<span class="battle-foot-state is-victory">自动战斗完成 · 胜利</span><button class="btn btn-primary" type="button" data-action="battle-confirm">确认战果</button>`
       : `<span class="battle-foot-state is-defeat">${outcomeLine} · 关卡未通过</span><button class="btn" type="button" data-action="close-battle">返回副本</button>`;
