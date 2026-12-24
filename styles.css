@@ -3321,3 +3321,218 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- phone / narrow layout (v0.22.1) ---------- */
+
+@media (max-width: 900px) {
+  :root { --page-x: 12px; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .shell { height: auto; min-height: 100vh; min-height: 100dvh; }
+  .page { flex: 1 0 auto; padding: 14px 12px 22px; }
+  .view { flex: 1 0 auto; }
+
+  /* Header: brand + wallet on the first row, all seven destinations on the second. */
+  .topbar {
+    position: relative;
+    flex-wrap: wrap;
+    align-items: center;
+    height: auto;
+    padding: 8px 12px 6px;
+    gap: 5px 10px;
+  }
+  .brand { flex: 1 1 auto; gap: 8px; min-width: 0; overflow: hidden; }
+  .brand-mark { width: 24px; height: 24px; }
+  .brand-copy { min-width: 0; overflow: hidden; }
+  .brand-en { display: none; }
+  .brand-cn { display: block; overflow: hidden; font-size: 11.5px; letter-spacing: 0.05em; text-overflow: ellipsis; }
+  .topbar-wallet { flex: 0 0 auto; gap: 10px; margin-left: 0; padding: 4px 0; }
+  .wallet-item { gap: 4px; }
+  .wallet-name { font-size: 9.5px; }
+  .wallet-name small, .wallet-open { display: none; }
+  .wallet-item b { font-size: 14px; }
+  .main-nav {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    align-self: auto;
+    gap: 0;
+    width: 100%;
+    height: 41px;
+    margin-left: 0;
+  }
+  .nav-btn {
+    height: 41px;
+    padding: 0 2px;
+    justify-content: center;
+    gap: 2px;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .nav-btn::after { left: 8px; right: 8px; }
+  .nav-btn-codex { margin-left: 0; border-left: 0; }
+  .nav-key { display: none; }
+  .nav-btn-guide { gap: 2px; padding: 0 2px; }
+  .nav-btn-guide .guide-count { min-width: 0; height: auto; padding: 0; border: 0; background: transparent; font-size: 9.5px; letter-spacing: 0; }
+  .topbar-meta { width: 100%; justify-content: flex-end; gap: 7px; margin-left: 0; }
+  .term-toggle { min-height: 27px; padding: 3px 8px; font-size: 10px; }
+  .sample-chip { gap: 5px; padding-left: 8px; font-size: 10px; letter-spacing: 0.06em; }
+
+  /* Shared view chrome */
+  .view-head { flex-wrap: wrap; align-items: flex-start; gap: 8px 14px; margin-bottom: 12px; padding-bottom: 10px; }
+  .view-head h1 { margin: 4px 0; font-size: 34px; }
+  .view-head-side { flex: 0 1 auto; flex-wrap: wrap; align-items: center; gap: 8px 14px; max-width: 100%; }
+  .head-action-row { flex-wrap: wrap; gap: 7px; padding-bottom: 0; }
+  .view-sub { gap: 4px 9px; font-size: 12.5px; }
+  .view-sub i { font-size: 10.5px; }
+  .view-foot { flex-wrap: wrap; gap: 4px 10px; padding-top: 10px; font-size: 10.5px; }
+  .foot-hint { font-size: 10px; }
+  .section-head { flex-wrap: wrap; align-items: flex-start; gap: 5px 12px; }
+  .section-note { text-align: left; }
+  .detail-empty { min-height: 120px; }
+
+  /* Every desktop column layout becomes one readable column. */
+  .character-layout,
+  .equip-layout,
+  .expedition-layout,
+  .career-layout,
+  .bag-layout {
+    flex: 1 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  /* Character */
+  .stats-panel { padding: 12px 14px 6px; }
+  .stats-grid { grid-template-columns: minmax(0, 1fr); column-gap: 0; grid-auto-rows: auto; }
+  .stats-grid .stat:nth-child(-n+2) { border-top-color: var(--seam); }
+  .stats-grid .stat:first-child { border-top-color: transparent; }
+  .stat { min-height: 60px; padding: 10px 0 9px; grid-template-columns: 22px minmax(0, 1fr) auto; column-gap: 8px; }
+  .stat-name { font-size: 18px; }
+  .stat-source { white-space: normal; letter-spacing: 0; }
+  .stat-val { padding-left: 4px; font-size: 29px; }
+  .side-column { gap: 12px; }
+
+  /* Equipment */
+  .equip-panel, .detail-panel { padding: 12px 14px 11px; }
+  .inventory-head { flex-wrap: wrap; align-items: flex-start; gap: 5px 10px; }
+  .inventory-filter-info { flex-wrap: wrap; padding-bottom: 0; white-space: normal; }
+  .inventory-scroll { flex: none; max-height: 340px; }
+  .loadout-grid .slot { min-height: 62px; }
+  .detail-actions { flex-wrap: wrap; }
+
+  /* Expedition */
+  .exp-map-panel, .exp-detail-panel { padding: 12px 14px 11px; }
+  .exp-head-side { align-items: center; width: 100%; justify-content: flex-start; }
+  .exp-case-stamp { align-items: flex-start; padding-bottom: 0; }
+  .exp-stage-list { flex: none; max-height: 360px; }
+  .exp-stage-list .exp-node { flex: 0 0 auto; }
+  .exp-map-foot { flex-wrap: wrap; gap: 5px 10px; }
+  .exp-detail-actions { flex-wrap: wrap; }
+
+  /* Career: the five department columns become five stacked sections. */
+  .career-board-panel, .career-detail-panel { padding: 12px 14px 11px; }
+  .career-board { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .career-dept { padding: 10px 0 2px; border-top: 1px solid var(--seam-soft); border-left: 0; }
+  .career-dept:first-child { border-top: 0; padding-top: 0; }
+  .career-dept-head { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 8px; min-height: 0; margin-bottom: 1px; }
+  .career-dept-head small { white-space: normal; text-align: right; }
+  .career-node { margin-top: 5px; }
+  .career-board-foot { flex-wrap: wrap; gap: 6px 12px; }
+
+  /* Bag */
+  .bag-supplies-panel, .bag-loot-panel { padding: 12px 14px 11px; }
+  .bag-item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bag-loot-panel { overflow: visible; }
+  .bag-prep-box { max-width: 100%; }
+
+  /* Modals: viewport-safe frames and internal scroll */
+  .overlay { padding: 10px; }
+  .codex-panel,
+  .merge-panel,
+  .battle-panel,
+  .reward-panel,
+  .currency-panel,
+  .guide-panel,
+  .bag-detail-panel {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+  .codex-panel,
+  .battle-panel {
+    height: calc(100vh - 20px);
+    height: calc(100dvh - 20px);
+    max-height: none;
+  }
+  .codex-head,
+  .merge-head,
+  .battle-head,
+  .guide-head,
+  .currency-head,
+  .bag-detail-head { gap: 10px; padding: 12px 14px 8px; }
+  .codex-head h2,
+  .merge-head h2,
+  .battle-head h2,
+  .guide-head h2,
+  .currency-head h2,
+  .bag-detail-head h2 { font-size: 27px; }
+  .close-btn { min-height: 32px; padding: 0 8px; }
+  .close-btn kbd { display: none; }
+  .codex-tools { display: flex; flex-wrap: wrap; gap: 6px 9px; padding: 0 14px 10px; }
+  .codex-search { flex: 1 1 100%; height: 36px; }
+  .codex-search kbd { display: none; }
+  .codex-cats { flex: 1 1 auto; min-width: 0; }
+  .codex-count { flex: 0 0 auto; }
+  .codex-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .codex-list { max-height: 126px; padding: 5px 3px; border-right: 0; border-bottom: 1px solid var(--seam); }
+  .codex-entry { padding: 14px 14px 20px; }
+  .codex-entry-title { font-size: 30px; }
+  .codex-entry-lede { margin-bottom: 12px; font-size: 16px; }
+  .codex-entry p { font-size: 13px; line-height: 1.75; }
+
+  .merge-lede { margin: 0 14px; padding-bottom: 10px; font-size: 11.5px; }
+  .merge-body { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 14px 0; }
+  .merge-right { padding: 12px 0 0; border-top: 1px solid var(--seam); border-left: 0; }
+  .merge-foot { flex-wrap: wrap; align-items: flex-start; gap: 8px 12px; margin: 12px 14px 0; }
+  .merge-foot-actions { justify-content: flex-start; }
+
+  .residue-shop-body { padding: 0 14px 16px; }
+  .shop-wallets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 10px; }
+  .shop-wallets > div { padding: 8px 10px; }
+  .shop-wallets b { font-size: 21px; }
+  .shop-wallets p { grid-column: 1 / -1; }
+  .shop-section { margin-top: 13px; }
+  .shop-section-head { flex-wrap: wrap; gap: 3px 10px; }
+  .shop-material-row { flex-wrap: wrap; align-items: flex-start; gap: 10px; }
+  .shop-material-row .btn { width: 100%; }
+  .shop-gear-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shop-gear-card { padding: 9px 10px; }
+  .shop-gear-card.is-limited { flex-direction: column; align-items: stretch; gap: 8px; }
+  .shop-gear-card.is-limited .btn { width: 100%; }
+
+  .battle-body { overflow-y: auto; padding: 0 14px 12px; }
+  .battle-head { flex-wrap: wrap; gap: 8px 10px; }
+  .battle-head-gear { flex: 1 0 100%; order: 3; justify-content: flex-start; }
+  .battle-plan { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .battle-plan p { max-width: none; text-align: left; }
+  .battle-arena { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+  .battle-center { flex-direction: row; justify-content: center; gap: 6px; padding: 3px 0; }
+  .battle-center b { font-size: 26px; }
+  .battle-auto-banner { grid-template-columns: minmax(0, 1fr); }
+  .battle-auto-banner > strong { grid-row: auto; grid-column: auto; font-size: 28px; }
+  .battle-foot { flex-wrap: wrap; gap: 6px 10px; }
+
+  .currency-body { padding: 0 14px 16px; }
+  .currency-grid { grid-template-columns: minmax(0, 1fr); }
+  .guide-body { padding: 0 14px 16px; }
+  .guide-step { grid-template-columns: 26px minmax(0, 1fr); align-items: start; gap: 8px 9px; }
+  .guide-step-go { grid-column: 2; justify-self: start; }
+  .reward-panel { padding: 20px 16px 22px; }
+  .bag-detail-body { padding: 0 14px 16px; }
+}
+
+@media (max-width: 360px) {
+  .bag-item-grid { grid-template-columns: minmax(0, 1fr); }
+}
