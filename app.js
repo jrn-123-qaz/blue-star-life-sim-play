@@ -1,4 +1,4 @@
-/* 蓝星人生模拟 · 放置版人物档案样机 v0.23.0
+/* 蓝星人生模拟 · 放置版人物档案样机 v0.24.0
    验证：属性面板、八装备位、库存/详情/换装对比、智库、叠格概率预览、
    副本·第九区直线关卡与关卡战斗、双货币钱包/资产账簿、
    五部门职阶图谱（通关进度 + 属性门槛晋升）、战前道具背包与副本装备掉落。
@@ -1175,6 +1175,8 @@
       selectedSlot: 'core',
       filter: 'all',
       selectedItem: null,
+      phoneCharacterPane: 'stats',
+      phoneEquipPane: 'slots',
       memoryTotal: INITIAL_MEMORY_TOTAL,
       memoryAvailable: INITIAL_MEMORY_AVAILABLE,
       codex: { open: false, category: 'all', query: '', entryId: 'hp' },
@@ -1853,11 +1855,26 @@
     if (!['character', 'equipment', 'bag', 'career', 'expedition'].includes(view) || state.view === view) return;
     state.dismantleConfirmId = null;
     state.view = view;
+    if (view === 'character') state.phoneCharacterPane = 'stats';
+    if (view === 'equipment') state.phoneEquipPane = 'slots';
     if (view === 'equipment') markTutorialFlag('equipment');
     if (view === 'career') markTutorialFlag('career');
     try { window.history.replaceState(null, '', `#${view}`); } catch { /* file:// fallback */ }
     renderAll();
     window.scrollTo(0, 0);
+  }
+
+  function setPhonePane(view, pane) {
+    const allowed = view === 'character'
+      ? (pane === 'stats' || pane === 'loadout')
+      : view === 'equipment' && (pane === 'slots' || pane === 'inventory' || pane === 'detail');
+    if (!allowed) return;
+    state.dismantleConfirmId = null;
+    if (view === 'character') state.phoneCharacterPane = pane;
+    else state.phoneEquipPane = pane;
+    renderAll();
+    const button = root.querySelector(`.phone-tab[data-phone-view="${view}"][data-phone-tab="${pane}"]`);
+    if (button) button.focus({ preventScroll: true });
   }
 
   function handleSlotClick(slotId) {
@@ -1873,6 +1890,7 @@
     state.filter = slotId;
     const equipped = state.equipped[slotId];
     state.selectedItem = equipped || firstItemForSlot(slotId)?.id || null;
+    state.phoneEquipPane = 'inventory';
     renderAll();
     window.scrollTo(0, 0);
   }
@@ -1883,6 +1901,7 @@
     state.dismantleConfirmId = null;
     state.selectedItem = itemId;
     state.selectedSlot = item.slot;
+    state.phoneEquipPane = 'detail';
     renderAll();
   }
 
@@ -2029,8 +2048,9 @@
   function characterHTML() {
     const totals = computeTotals();
     const unlocked = countUnlockedSlots();
+    const phonePane = state.phoneCharacterPane === 'loadout' ? 'loadout' : 'stats';
     return `
-      <section class="view view-character" aria-labelledby="viewTitle">
+      <section class="view view-character" data-phone-pane="${phonePane}" aria-labelledby="viewTitle">
         <header class="view-head">
           <div>
             <div class="eyebrow">LIFE RECORD · 在档</div>
@@ -2047,8 +2067,17 @@
           </div>
         </header>
 
+        <div class="phone-tabs" role="group" aria-label="人物档案横屏分区">
+          <button class="phone-tab${phonePane === 'stats' ? ' is-active' : ''}" type="button" data-action="phone-tab" data-phone-view="character" data-phone-tab="stats" aria-pressed="${phonePane === 'stats'}">
+            <span>属性</span><small>7 项</small>
+          </button>
+          <button class="phone-tab${phonePane === 'loadout' ? ' is-active' : ''}" type="button" data-action="phone-tab" data-phone-view="character" data-phone-tab="loadout" aria-pressed="${phonePane === 'loadout'}">
+            <span>配装</span><small>已开启 ${unlocked} / ${SLOTS.length} · 追忆 ${state.memoryTotal}</small>
+          </button>
+        </div>
+
         <div class="character-layout">
-          <section class="panel stats-panel" aria-labelledby="statsHeading">
+          <section class="panel stats-panel" data-phone-panel="stats" aria-labelledby="statsHeading">
             <div class="section-head">
               <div>
                 <div class="section-kicker">OPERATIONAL PARAMETERS</div>
@@ -2061,7 +2090,7 @@
             </div>
           </section>
 
-          <aside class="side-column" aria-label="装备与追忆概览">
+          <aside class="side-column" data-phone-panel="loadout" aria-label="装备与追忆概览">
             <section class="panel equip-box" aria-labelledby="equipHeading">
               <div class="section-head">
                 <div>
@@ -2082,7 +2111,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>人物档案样机 v0.23.0</b> · 属性 / 装备 / 智库验证</span>
+          <span><b>人物档案样机 v0.24.0</b> · 属性 / 装备 / 智库验证</span>
           <span class="foot-hint">点击属性名看智库 · 点击装备位前往装备页</span>
         </footer>
       </section>`;
@@ -2295,12 +2324,13 @@
     const memoryNext = SLOTS.find((slot) => slot.threshold && state.memoryTotal < slot.threshold);
     const selectedItem = ITEM_BY_ID[state.selectedItem];
     const selectedTierAttr = selectedItem ? ` data-tier="${selectedItem.tier}"` : '';
+    const phonePane = ['slots', 'inventory', 'detail'].includes(state.phoneEquipPane) ? state.phoneEquipPane : 'slots';
     const memoryLine = memoryNext
       ? `累计追忆 ${state.memoryTotal} · 下一追忆位 ${memoryNext.name.replace('追忆位 ', '')} 需 ${memoryNext.threshold}`
       : `累计追忆 ${state.memoryTotal} · 全部追忆位已解锁`;
 
     return `
-      <section class="view view-equipment" aria-labelledby="viewTitle">
+      <section class="view view-equipment" data-phone-pane="${phonePane}" aria-labelledby="viewTitle">
         <header class="view-head">
           <div>
             <div class="eyebrow">LOADOUT / 八位构型</div>
@@ -2321,8 +2351,20 @@
           </div>
         </header>
 
+        <div class="phone-tabs" role="group" aria-label="装备横屏分区">
+          <button class="phone-tab${phonePane === 'slots' ? ' is-active' : ''}" type="button" data-action="phone-tab" data-phone-view="equipment" data-phone-tab="slots" aria-pressed="${phonePane === 'slots'}">
+            <span>装备位</span><small>${unlocked} / ${SLOTS.length}</small>
+          </button>
+          <button class="phone-tab${phonePane === 'inventory' ? ' is-active' : ''}" type="button" data-action="phone-tab" data-phone-view="equipment" data-phone-tab="inventory" aria-pressed="${phonePane === 'inventory'}">
+            <span>库存</span><small>${filterSlot ? `${filterSlot.name} · ${totalWithFilter}` : `${totalWithFilter} 件`}</small>
+          </button>
+          <button class="phone-tab${phonePane === 'detail' ? ' is-active' : ''}" type="button" data-action="phone-tab" data-phone-view="equipment" data-phone-tab="detail" aria-pressed="${phonePane === 'detail'}">
+            <span>详情</span><small>${selectedItem ? escapeHTML(selectedItem.name) : '未选择'}</small>
+          </button>
+        </div>
+
         <div class="equip-layout">
-          <section class="panel equip-panel" aria-labelledby="loadoutHeading">
+          <section class="panel equip-panel" data-phone-panel="slots" aria-labelledby="loadoutHeading">
             <div class="section-head">
               <div>
                 <div class="section-kicker">LOADOUT / 8 SLOTS</div>
@@ -2338,7 +2380,7 @@
             </div>
           </section>
 
-          <section class="panel equip-panel" aria-labelledby="inventoryHeading">
+          <section class="panel equip-panel" data-phone-panel="inventory" aria-labelledby="inventoryHeading">
             <div class="inventory-head">
               <div class="section-head">
                 <div>
@@ -2358,13 +2400,13 @@
             </div>
           </section>
 
-          <aside class="panel detail-panel"${selectedTierAttr} aria-label="装备详情">
+          <aside class="panel detail-panel" data-phone-panel="detail"${selectedTierAttr} aria-label="装备详情">
             ${detailHTML()}
           </aside>
         </div>
 
         <footer class="view-foot">
-          <span><b>人物档案样机 v0.23.0</b> · 装备 / 换装对比 / 叠格合成</span>
+          <span><b>人物档案样机 v0.24.0</b> · 装备 / 换装对比 / 叠格合成</span>
           <span class="foot-hint">库存按槽位筛选 · 选择装备核对属性变化</span>
         </footer>
       </section>`;
@@ -2514,7 +2556,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>副本样机 v0.23.0</b> · 线性关卡 / 自动战斗 / 星筹酬劳 / 随机装备掉落</span>
+          <span><b>副本样机 v0.24.0</b> · 线性关卡 / 自动战斗 / 星筹酬劳 / 随机装备掉落</span>
           <span class="foot-hint">一关一关打 · 不写存档</span>
         </footer>
       </section>`;
@@ -2685,7 +2727,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>职阶图谱样机 v0.23.0</b> · 五部门职位网 / 属性门槛 / 晋升 / 跨部门竞聘</span>
+          <span><b>职阶图谱样机 v0.24.0</b> · 五部门职位网 / 属性门槛 / 晋升 / 跨部门竞聘</span>
           <span class="foot-hint">通关进度 + 当前属性 · 职位称号均为工作名</span>
         </footer>
       </section>`;
@@ -2793,7 +2835,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>背包样机 v0.23.0</b> · 战前道具 / 掉落装备</span>
+          <span><b>背包样机 v0.24.0</b> · 战前道具 / 掉落装备</span>
           <span class="foot-hint">装备掉落：每次通关必掉 1 件 · 基准级 80% / 扩增级 20% · 同级随机</span>
         </footer>
       </section>`;
@@ -3947,6 +3989,7 @@
     state.selectedSlot = item.slot;
     state.filter = 'all';
     state.view = 'equipment';
+    state.phoneEquipPane = 'detail';
     markTutorialFlag('equipment');
     try { window.history.replaceState(null, '', '#equipment'); } catch { /* file:// fallback */ }
     renderAll();
@@ -4612,6 +4655,7 @@
       if (action === 'dismantle-cancel') { cancelDismantle(); return; }
       if (action === 'dismantle-confirm') { confirmDismantleSelected(); return; }
       if (action === 'open-equipment') { setView('equipment'); return; }
+      if (action === 'phone-tab') { setPhonePane(actionButton.dataset.phoneView, actionButton.dataset.phoneTab); return; }
       if (action === 'show-all-items') { state.filter = 'all'; renderAll(); return; }
       if (action === 'equip-selected') { equipSelected(); return; }
       if (action === 'unequip-selected') { unequipSelected(); return; }
@@ -4721,6 +4765,8 @@
     getState() {
       return {
         view: state.view,
+        phoneCharacterPane: state.phoneCharacterPane,
+        phoneEquipPane: state.phoneEquipPane,
         termMode: state.termMode,
         attributes: computeTotals(),
         items: ITEMS.map((item) => ({
