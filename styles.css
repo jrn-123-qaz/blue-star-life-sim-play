@@ -3322,217 +3322,232 @@ kbd {
   *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }
 
-/* ---------- phone / narrow layout (v0.22.1) ---------- */
+/* ---------- landscape-only phone stage (v0.23.0) ---------- */
 
-@media (max-width: 900px) {
-  :root { --page-x: 12px; }
+.rotate-gate { display: none; }
 
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  .shell { height: auto; min-height: 100vh; min-height: 100dvh; }
-  .page { flex: 1 0 auto; padding: 14px 12px 22px; }
-  .view { flex: 1 0 auto; }
-
-  /* Header: brand + wallet on the first row, all seven destinations on the second. */
-  .topbar {
-    position: relative;
-    flex-wrap: wrap;
+@media (orientation: portrait) and (max-width: 900px) {
+  html, body { height: 100%; overflow: hidden; }
+  .shell, .overlay { display: none !important; }
+  .rotate-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
     align-items: center;
-    height: auto;
-    padding: 8px 12px 6px;
-    gap: 5px 10px;
-  }
-  .brand { flex: 1 1 auto; gap: 8px; min-width: 0; overflow: hidden; }
-  .brand-mark { width: 24px; height: 24px; }
-  .brand-copy { min-width: 0; overflow: hidden; }
-  .brand-en { display: none; }
-  .brand-cn { display: block; overflow: hidden; font-size: 11.5px; letter-spacing: 0.05em; text-overflow: ellipsis; }
-  .topbar-wallet { flex: 0 0 auto; gap: 10px; margin-left: 0; padding: 4px 0; }
-  .wallet-item { gap: 4px; }
-  .wallet-name { font-size: 9.5px; }
-  .wallet-name small, .wallet-open { display: none; }
-  .wallet-item b { font-size: 14px; }
-  .main-nav {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    align-self: auto;
-    gap: 0;
-    width: 100%;
-    height: 41px;
-    margin-left: 0;
-  }
-  .nav-btn {
-    height: 41px;
-    padding: 0 2px;
     justify-content: center;
-    gap: 2px;
-    font-size: 12px;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
+    padding: 24px;
+    background:
+      radial-gradient(circle at 50% 20%, rgba(126, 211, 210, 0.11), transparent 58%),
+      var(--void);
+    text-align: center;
   }
-  .nav-btn::after { left: 8px; right: 8px; }
-  .nav-btn-codex { margin-left: 0; border-left: 0; }
+  .rotate-gate-card { max-width: 280px; }
+  .rotate-gate-kicker { color: var(--trace-dim); font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; }
+  .rotate-gate-card strong { display: block; margin-top: 10px; color: var(--bone); font-family: var(--serif); font-size: 32px; font-weight: 600; letter-spacing: 0.08em; }
+  .rotate-gate-card p { margin: 10px 0 0; color: var(--mist-dim); font-size: 13px; line-height: 1.7; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body { font-size: 12px; }
+
+  .shell { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+  .page { flex: 1; min-height: 0; width: 100%; max-width: none; padding: 6px 12px 6px; }
+  .view { flex: 1; min-height: 0; overflow: hidden; }
+
+  /* One-row top bar: compact wallet + all seven destinations + term toggle. */
+  .topbar { height: 44px; padding: 0 10px; gap: 0; flex-wrap: nowrap; }
+  .brand { gap: 6px; }
+  .brand-mark { width: 22px; height: 22px; }
+  .brand-copy { display: none; }
+  .topbar-wallet { gap: 8px; margin-left: 8px; padding: 3px 5px; }
+  .wallet-mark { width: 6px; height: 6px; }
+  .wallet-name { font-size: 9px; }
+  .wallet-name small, .wallet-open { display: none; }
+  .wallet-item b { font-size: 13px; }
+  .main-nav { align-self: stretch; gap: 0; margin-left: auto; }
+  .nav-btn { height: 44px; gap: 3px; padding: 0 7px; font-size: 12px; letter-spacing: 0.04em; }
+  .nav-btn::after { left: 6px; right: 6px; }
+  .nav-btn-codex { margin-left: 0; border-left: 1px solid var(--seam); }
   .nav-key { display: none; }
-  .nav-btn-guide { gap: 2px; padding: 0 2px; }
-  .nav-btn-guide .guide-count { min-width: 0; height: auto; padding: 0; border: 0; background: transparent; font-size: 9.5px; letter-spacing: 0; }
-  .topbar-meta { width: 100%; justify-content: flex-end; gap: 7px; margin-left: 0; }
-  .term-toggle { min-height: 27px; padding: 3px 8px; font-size: 10px; }
-  .sample-chip { gap: 5px; padding-left: 8px; font-size: 10px; letter-spacing: 0.06em; }
+  .nav-btn-guide { gap: 3px; padding: 0 6px; }
+  .nav-btn-guide .guide-count { min-width: 0; height: auto; padding: 0; border: 0; background: transparent; font-size: 9px; letter-spacing: 0; }
+  .topbar-meta { gap: 5px; margin-left: 7px; }
+  .term-toggle { min-height: 25px; padding: 2px 6px; font-size: 9.5px; }
+  .sample-chip { display: none; }
 
-  /* Shared view chrome */
-  .view-head { flex-wrap: wrap; align-items: flex-start; gap: 8px 14px; margin-bottom: 12px; padding-bottom: 10px; }
-  .view-head h1 { margin: 4px 0; font-size: 34px; }
-  .view-head-side { flex: 0 1 auto; flex-wrap: wrap; align-items: center; gap: 8px 14px; max-width: 100%; }
-  .head-action-row { flex-wrap: wrap; gap: 7px; padding-bottom: 0; }
-  .view-sub { gap: 4px 9px; font-size: 12.5px; }
-  .view-sub i { font-size: 10.5px; }
-  .view-foot { flex-wrap: wrap; gap: 4px 10px; padding-top: 10px; font-size: 10.5px; }
-  .foot-hint { font-size: 10px; }
-  .section-head { flex-wrap: wrap; align-items: flex-start; gap: 5px 12px; }
-  .section-note { text-align: left; }
-  .detail-empty { min-height: 120px; }
+  /* Compact one-line page heading; secondary chrome yields space to the game stage. */
+  .view-head { flex-wrap: nowrap; align-items: center; gap: 8px; padding-bottom: 4px; margin-bottom: 5px; }
+  .view-head .eyebrow, .view-sub, .view-foot { display: none; }
+  .view-head > div:first-child { min-width: 0; }
+  .view-head h1 { margin: 0; font-size: 23px; letter-spacing: 0.06em; line-height: 1.1; white-space: nowrap; }
+  .view-head-side { flex: 0 0 auto; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .head-action-row { flex-wrap: nowrap; gap: 5px; padding-bottom: 0; }
+  .view-head .btn { min-height: 27px; padding: 0 8px; font-size: 10.5px; }
+  .section-head { gap: 8px; padding-bottom: 5px; }
+  .section-head h2, .equip-panel .section-head h2, .equip-box .section-head h2, .memory-box .section-head h2 { font-size: 16px; }
+  .section-kicker { font-size: 8.5px; letter-spacing: 0.09em; }
+  .section-note { font-size: 9.5px; text-align: right; }
 
-  /* Every desktop column layout becomes one readable column. */
   .character-layout,
   .equip-layout,
   .expedition-layout,
   .career-layout,
-  .bag-layout {
-    flex: 1 0 auto;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
+  .bag-layout { flex: 1; min-height: 0; }
 
-  /* Character */
-  .stats-panel { padding: 12px 14px 6px; }
-  .stats-grid { grid-template-columns: minmax(0, 1fr); column-gap: 0; grid-auto-rows: auto; }
-  .stats-grid .stat:nth-child(-n+2) { border-top-color: var(--seam); }
-  .stats-grid .stat:first-child { border-top-color: transparent; }
-  .stat { min-height: 60px; padding: 10px 0 9px; grid-template-columns: 22px minmax(0, 1fr) auto; column-gap: 8px; }
-  .stat-name { font-size: 18px; }
-  .stat-source { white-space: normal; letter-spacing: 0; }
-  .stat-val { padding-left: 4px; font-size: 29px; }
-  .side-column { gap: 12px; }
+  /* Character: stats stay 2×4 on the left; equipment on the right. */
+  .character-layout { grid-template-columns: minmax(0, 1.46fr) minmax(290px, 0.86fr); gap: 10px; }
+  .stats-panel { padding: 8px 12px 5px; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; grid-auto-rows: minmax(0, 1fr); }
+  .stat { min-height: 0; padding: 6px 0 5px; grid-template-columns: 20px minmax(0, 1fr) auto; column-gap: 6px; }
+  .stat-code { padding-top: 2px; font-size: 9px; }
+  .stat-name { font-size: 16px; }
+  .stat-short { font-size: 10px; line-height: 1.3; }
+  .stat-source { font-size: 9px; line-height: 1.25; white-space: normal; letter-spacing: 0; }
+  .stat-val { padding-left: 2px; font-size: 25px; }
+  .side-column { gap: 0; overflow-y: auto; }
+  .memory-box { display: none; }
+  .equip-box { padding: 8px 10px 7px; }
+  .equip-box .section-head { padding-bottom: 4px; }
+  .slot-grid { gap: 4px; margin-top: 6px; }
+  .slot { min-height: 48px; padding: 4px 6px; }
+  .loadout-grid .slot { min-height: 50px; }
+  .slot-item { margin-top: 2px; font-size: 13px; }
+  .slot-tier { padding-top: 1px; font-size: 9px; }
+  .slot-head-left > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .slot.is-locked .slot-item { display: none; }
+  .slot.is-locked .slot-tier { padding-top: 1px; font-size: 8.5px; line-height: 1.1; }
+  .equip-foot { display: none; }
 
-  /* Equipment */
-  .equip-panel, .detail-panel { padding: 12px 14px 11px; }
-  .inventory-head { flex-wrap: wrap; align-items: flex-start; gap: 5px 10px; }
-  .inventory-filter-info { flex-wrap: wrap; padding-bottom: 0; white-space: normal; }
-  .inventory-scroll { flex: none; max-height: 340px; }
-  .loadout-grid .slot { min-height: 62px; }
-  .detail-actions { flex-wrap: wrap; }
+  /* Equipment: compact three columns; inventory and detail scroll inside their panels. */
+  .equip-layout { grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.12fr) minmax(0, 0.9fr); gap: 8px; }
+  .equip-panel, .detail-panel { padding: 8px 10px 7px; }
+  .equip-panel .section-head { padding-bottom: 4px; }
+  .equip-panel .section-count { font-size: 10px; }
+  .loadout-grid { gap: 4px; margin-top: 6px; }
+  .equip-panel .loadout-grid { flex: 1 1 0; align-content: stretch; grid-auto-rows: minmax(0, 1fr); overflow-y: auto; min-height: 0; }
+  .loadout-foot { display: none; }
+  .inventory-head { gap: 6px; }
+  .inventory-scroll { margin-top: 4px; max-height: none; }
+  .inventory-row { min-height: 41px; padding-top: 4px; padding-bottom: 4px; }
+  .inventory-name { font-size: 13px; }
+  .inventory-meta { font-size: 9px; }
+  .detail-panel { overflow-y: auto; }
+  .detail-head { padding-bottom: 5px; }
+  .detail-title { font-size: 21px; }
+  .detail-desc { margin: 6px 0 7px; font-size: 11px; line-height: 1.55; }
+  .effect-row { padding: 4px 0; }
+  .effect-name { font-size: 11px; }
+  .effect-value { font-size: 16px; }
+  .gear-traits { margin-top: 7px; padding: 6px 8px; }
+  .compare, .equipped-box, .lock-box { margin-top: 6px; padding: 6px 8px; }
+  .detail-actions { padding-top: 7px; }
 
-  /* Expedition */
-  .exp-map-panel, .exp-detail-panel { padding: 12px 14px 11px; }
-  .exp-head-side { align-items: center; width: 100%; justify-content: flex-start; }
-  .exp-case-stamp { align-items: flex-start; padding-bottom: 0; }
-  .exp-stage-list { flex: none; max-height: 360px; }
-  .exp-stage-list .exp-node { flex: 0 0 auto; }
-  .exp-map-foot { flex-wrap: wrap; gap: 5px 10px; }
-  .exp-detail-actions { flex-wrap: wrap; }
+  /* Expedition: stage list and detail both stay on one screen. */
+  .dungeon-tabs { display: none; }
+  .expedition-layout { grid-template-columns: minmax(0, 1.72fr) minmax(282px, 0.8fr); gap: 8px; }
+  .exp-map-panel, .exp-detail-panel { padding: 8px 10px 6px; }
+  .exp-map-panel .section-head { padding-bottom: 4px; }
+  .exp-status { margin-top: 4px; }
+  .exp-stat { padding: 3px 8px 4px; }
+  .exp-stat b { font-size: 16px; }
+  .exp-stage-list { margin-top: 4px; gap: 4px; }
+  .exp-stage-list .exp-node { flex: 0 0 auto; min-height: 0; padding: 3px 7px; }
+  .exp-stage-list .exp-node-name { font-size: 13px; }
+  .exp-stage-list .exp-node-foot { display: none; }
+  .exp-map-foot { margin-top: 4px; font-size: 9px; }
+  .exp-detail-panel { padding-top: 9px; }
+  .exp-detail-title { font-size: 21px; }
+  .exp-detail-gist { margin-top: 4px; font-size: 10.5px; line-height: 1.45; }
+  .exp-detail-section { margin-top: 6px; }
+  .exp-detail-actions { padding-top: 6px; }
 
-  /* Career: the five department columns become five stacked sections. */
-  .career-board-panel, .career-detail-panel { padding: 12px 14px 11px; }
-  .career-board { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .career-dept { padding: 10px 0 2px; border-top: 1px solid var(--seam-soft); border-left: 0; }
-  .career-dept:first-child { border-top: 0; padding-top: 0; }
-  .career-dept-head { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 8px; min-height: 0; margin-bottom: 1px; }
-  .career-dept-head small { white-space: normal; text-align: right; }
-  .career-node { margin-top: 5px; }
-  .career-board-foot { flex-wrap: wrap; gap: 6px 12px; }
+  /* Career: five department columns + detail pane; the board scrolls inside its panel. */
+  .career-layout { grid-template-columns: minmax(0, 1.65fr) minmax(232px, 0.85fr); gap: 8px; }
+  .career-board-panel, .career-detail-panel { padding: 8px 10px 6px; }
+  .career-board-panel { overflow-y: auto; }
+  .career-board { gap: 5px; margin-top: 5px; }
+  .career-dept { padding-left: 5px; }
+  .career-dept-head { min-height: 28px; margin-bottom: 1px; }
+  .career-dept-head b { font-size: 12px; }
+  .career-dept-head small { font-size: 8px; }
+  .career-node { min-height: 37px; margin-top: 3px; padding: 3px 5px; }
+  .career-node-title { font-size: 11px; }
+  .career-node-meta { font-size: 8px; }
+  .career-board-foot { flex-wrap: wrap; gap: 4px 9px; padding-top: 5px; }
+  .career-legend { font-size: 8.5px; gap: 3px 8px; }
+  .career-detail-head h2 { font-size: 21px; }
+  .career-detail-copy { margin: 5px 0; font-size: 10.5px; }
+  .career-req-box { padding: 5px 7px 1px; }
+  .career-req-row { padding: 3px 0; }
+  .career-detail-action { margin-top: 5px; }
+  .career-detail-path { margin-top: 4px; font-size: 9px; }
 
-  /* Bag */
-  .bag-supplies-panel, .bag-loot-panel { padding: 12px 14px 11px; }
-  .bag-item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bag-loot-panel { overflow: visible; }
-  .bag-prep-box { max-width: 100%; }
+  /* Bag: supplies and loot side by side; loot already scrolls in its own pane. */
+  .bag-layout { grid-template-columns: minmax(0, 1.38fr) minmax(264px, 0.72fr); gap: 8px; }
+  .bag-supplies-panel, .bag-loot-panel { padding: 8px 10px 6px; }
+  .bag-prep-box { min-width: 0; max-width: 230px; padding: 4px 8px; }
+  .bag-prep-box b { font-size: 10px; }
+  .bag-item-grid { gap: 5px; margin-top: 5px; }
+  .bag-item { grid-template-columns: 24px minmax(0, 1fr) auto; min-height: 47px; gap: 5px; padding: 4px 6px; }
+  .bag-item-glyph { width: 24px; height: 24px; font-size: 12px; }
+  .bag-item-name { font-size: 12px; }
+  .bag-item-tier { font-size: 8px; }
+  .bag-item-count { font-size: 13px; }
+  .bag-item-state { font-size: 8px; }
+  .bag-supplies-foot { margin-top: 5px; font-size: 9px; }
+  .bag-loot-summary { padding: 4px 0; }
+  .bag-loot-summary b { font-size: 20px; }
+  .bag-loot-panel { overflow-y: auto; }
+  .bag-gear-list { max-height: 90px; }
+  .bag-log { max-height: 64px; }
+  .bag-loot-note { padding-top: 5px; font-size: 9px; }
 
-  /* Modals: viewport-safe frames and internal scroll */
-  .overlay { padding: 10px; }
-  .codex-panel,
-  .merge-panel,
-  .battle-panel,
-  .reward-panel,
-  .currency-panel,
-  .guide-panel,
-  .bag-detail-panel {
-    width: 100%;
-    max-width: 100%;
-    max-height: calc(100vh - 20px);
-    max-height: calc(100dvh - 20px);
-  }
-  .codex-panel,
-  .battle-panel {
-    height: calc(100vh - 20px);
-    height: calc(100dvh - 20px);
-    max-height: none;
-  }
-  .codex-head,
-  .merge-head,
-  .battle-head,
-  .guide-head,
-  .currency-head,
-  .bag-detail-head { gap: 10px; padding: 12px 14px 8px; }
-  .codex-head h2,
-  .merge-head h2,
-  .battle-head h2,
-  .guide-head h2,
-  .currency-head h2,
-  .bag-detail-head h2 { font-size: 27px; }
-  .close-btn { min-height: 32px; padding: 0 8px; }
-  .close-btn kbd { display: none; }
-  .codex-tools { display: flex; flex-wrap: wrap; gap: 6px 9px; padding: 0 14px 10px; }
-  .codex-search { flex: 1 1 100%; height: 36px; }
-  .codex-search kbd { display: none; }
-  .codex-cats { flex: 1 1 auto; min-width: 0; }
-  .codex-count { flex: 0 0 auto; }
-  .codex-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .codex-list { max-height: 126px; padding: 5px 3px; border-right: 0; border-bottom: 1px solid var(--seam); }
-  .codex-entry { padding: 14px 14px 20px; }
-  .codex-entry-title { font-size: 30px; }
-  .codex-entry-lede { margin-bottom: 12px; font-size: 16px; }
-  .codex-entry p { font-size: 13px; line-height: 1.75; }
-
-  .merge-lede { margin: 0 14px; padding-bottom: 10px; font-size: 11.5px; }
-  .merge-body { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 14px 0; }
-  .merge-right { padding: 12px 0 0; border-top: 1px solid var(--seam); border-left: 0; }
-  .merge-foot { flex-wrap: wrap; align-items: flex-start; gap: 8px 12px; margin: 12px 14px 0; }
-  .merge-foot-actions { justify-content: flex-start; }
-
-  .residue-shop-body { padding: 0 14px 16px; }
-  .shop-wallets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 10px; }
-  .shop-wallets > div { padding: 8px 10px; }
-  .shop-wallets b { font-size: 21px; }
-  .shop-wallets p { grid-column: 1 / -1; }
-  .shop-section { margin-top: 13px; }
-  .shop-section-head { flex-wrap: wrap; gap: 3px 10px; }
-  .shop-material-row { flex-wrap: wrap; align-items: flex-start; gap: 10px; }
-  .shop-material-row .btn { width: 100%; }
-  .shop-gear-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .shop-gear-card { padding: 9px 10px; }
-  .shop-gear-card.is-limited { flex-direction: column; align-items: stretch; gap: 8px; }
-  .shop-gear-card.is-limited .btn { width: 100%; }
-
-  .battle-body { overflow-y: auto; padding: 0 14px 12px; }
-  .battle-head { flex-wrap: wrap; gap: 8px 10px; }
-  .battle-head-gear { flex: 1 0 100%; order: 3; justify-content: flex-start; }
-  .battle-plan { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .battle-plan p { max-width: none; text-align: left; }
-  .battle-arena { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; }
-  .battle-center { flex-direction: row; justify-content: center; gap: 6px; padding: 3px 0; }
-  .battle-center b { font-size: 26px; }
-  .battle-auto-banner { grid-template-columns: minmax(0, 1fr); }
-  .battle-auto-banner > strong { grid-row: auto; grid-column: auto; font-size: 28px; }
-  .battle-foot { flex-wrap: wrap; gap: 6px 10px; }
-
-  .currency-body { padding: 0 14px 16px; }
-  .currency-grid { grid-template-columns: minmax(0, 1fr); }
-  .guide-body { padding: 0 14px 16px; }
-  .guide-step { grid-template-columns: 26px minmax(0, 1fr); align-items: start; gap: 8px 9px; }
-  .guide-step-go { grid-column: 2; justify-self: start; }
-  .reward-panel { padding: 20px 16px 22px; }
-  .bag-detail-body { padding: 0 14px 16px; }
+  /* Battle is the one dense modal: its body scrolls inside a fixed dialog. */
+  .battle-body { overflow-y: auto; padding: 0 18px 12px; }
+  .battle-head { padding: 12px 18px 7px; }
+  .battle-head h2 { font-size: 25px; }
+  .battle-plan { gap: 12px; padding: 7px 0; }
+  .battle-arena { gap: 9px; margin-top: 8px; }
+  .battle-fighter { padding: 8px 10px; }
+  .battle-foot { padding-top: 8px; }
 }
 
-@media (max-width: 360px) {
-  .bag-item-grid { grid-template-columns: minmax(0, 1fr); }
+/* Shorter / narrower landscape phones (iPhone SE-class): drop secondary copy and tighten rows. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 760px),
+       (orientation: landscape) and (max-height: 380px) {
+  .stat-source { display: none; }
+  .stat { padding: 4px 0; column-gap: 4px; grid-template-columns: 18px minmax(0, 1fr) auto; }
+  .stat-code { font-size: 8px; }
+  .stat-name { font-size: 15px; }
+  .stat-short { font-size: 9.5px; line-height: 1.25; }
+  .stat-val { font-size: 23px; }
+
+  .loadout-grid .slot { min-height: 0; }
+  .loadout-grid { gap: 3px; }
+  .slot { padding: 3px 5px; }
+  .slot-head { gap: 3px; font-size: 8px; }
+  .slot-head-left { gap: 3px; }
+  .slot-glyph { width: 12px; height: 12px; }
+  .slot.is-locked .slot-lock { display: none; }
+  .slot-item { margin-top: 1px; font-size: 12px; line-height: 1.1; }
+  .slot-tier { font-size: 8.5px; line-height: 1.15; }
+  .equip-panel, .detail-panel { padding-left: 8px; padding-right: 8px; }
+  .inventory-name { font-size: 12px; }
+  .inventory-meta { font-size: 8.5px; }
+  .bag-item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bag-gear-list, .bag-log { flex: 0 0 auto; }
+  .bag-loot-note { display: none; }
+}
+
+/* Very small old phones: keep the stage fixed; only dense data panes scroll inside. */
+@media (orientation: landscape) and (max-height: 340px), (orientation: landscape) and (max-width: 600px) {
+  .stats-panel { overflow-y: auto; }
+  .loadout-grid .slot { min-height: 46px; }
+  .equip-panel .loadout-grid { grid-auto-rows: minmax(46px, 1fr); }
+  .career-board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .career-dept { padding-top: 5px; padding-left: 0; border-top: 1px solid var(--seam-soft); border-left: 0; }
+  .career-dept:nth-child(-n+3) { padding-top: 0; border-top: 0; }
 }

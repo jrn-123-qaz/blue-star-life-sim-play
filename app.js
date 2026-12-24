@@ -1,4 +1,4 @@
-/* 蓝星人生模拟 · 放置版人物档案样机 v0.22.1
+/* 蓝星人生模拟 · 放置版人物档案样机 v0.23.0
    验证：属性面板、八装备位、库存/详情/换装对比、智库、叠格概率预览、
    副本·第九区直线关卡与关卡战斗、双货币钱包/资产账簿、
    五部门职阶图谱（通关进度 + 属性门槛晋升）、战前道具背包与副本装备掉落。
@@ -2082,7 +2082,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>人物档案样机 v0.22.1</b> · 属性 / 装备 / 智库验证</span>
+          <span><b>人物档案样机 v0.23.0</b> · 属性 / 装备 / 智库验证</span>
           <span class="foot-hint">点击属性名看智库 · 点击装备位前往装备页</span>
         </footer>
       </section>`;
@@ -2364,7 +2364,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>人物档案样机 v0.22.1</b> · 装备 / 换装对比 / 叠格合成</span>
+          <span><b>人物档案样机 v0.23.0</b> · 装备 / 换装对比 / 叠格合成</span>
           <span class="foot-hint">库存按槽位筛选 · 选择装备核对属性变化</span>
         </footer>
       </section>`;
@@ -2514,7 +2514,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>副本样机 v0.22.1</b> · 线性关卡 / 自动战斗 / 星筹酬劳 / 随机装备掉落</span>
+          <span><b>副本样机 v0.23.0</b> · 线性关卡 / 自动战斗 / 星筹酬劳 / 随机装备掉落</span>
           <span class="foot-hint">一关一关打 · 不写存档</span>
         </footer>
       </section>`;
@@ -2685,7 +2685,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>职阶图谱样机 v0.22.1</b> · 五部门职位网 / 属性门槛 / 晋升 / 跨部门竞聘</span>
+          <span><b>职阶图谱样机 v0.23.0</b> · 五部门职位网 / 属性门槛 / 晋升 / 跨部门竞聘</span>
           <span class="foot-hint">通关进度 + 当前属性 · 职位称号均为工作名</span>
         </footer>
       </section>`;
@@ -2793,7 +2793,7 @@
         </div>
 
         <footer class="view-foot">
-          <span><b>背包样机 v0.22.1</b> · 战前道具 / 掉落装备</span>
+          <span><b>背包样机 v0.23.0</b> · 战前道具 / 掉落装备</span>
           <span class="foot-hint">装备掉落：每次通关必掉 1 件 · 基准级 80% / 扩增级 20% · 同级随机</span>
         </footer>
       </section>`;
