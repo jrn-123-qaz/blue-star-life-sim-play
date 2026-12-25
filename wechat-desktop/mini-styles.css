@@ -24,6 +24,7 @@ view {
   height: 100vh;
   min-width: 100vw;
   min-height: 100vh;
+  position: relative;
   overflow: hidden;
   background:
     repeating-linear-gradient(0deg, rgba(255, 180, 84, 0.022) 0, rgba(255, 180, 84, 0.022) 1px, transparent 1px, transparent 28px),
@@ -1290,3 +1291,19 @@ view {
 .battle-command.is-normal { border-left: 2px solid #7ac8b4; }
 .battle-command.is-ult { flex: 1.35 1 0; border-color: #b57a37; border-left: 2px solid #ffb454; background: rgba(255, 180, 84, 0.12); box-shadow: 0 0 12px rgba(255, 180, 84, 0.16); }
 .battle-command.is-ult .battle-command-title { color: #ffe1ad; font-size: 15px; letter-spacing: 0.04em; }
+
+/* v0.37.0：外勤调度通讯。对话只演当下这一句，不把百科塞进嘴替。 */
+.dispatch-link { flex: 0 0 auto; padding: 1px 6px; border: 1px solid #4f6772; color: #a8c7d1; font-size: 9px; line-height: 1.35; white-space: nowrap; }
+.dialog-layer { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; box-sizing: border-box; padding: 14px 14px 0; background: rgba(5, 8, 13, 0.72); }
+.dialog-box { width: 100%; max-width: 720px; box-sizing: border-box; padding: 11px 14px 10px; border: 1px solid #5f877e; background: linear-gradient(180deg, rgba(17, 26, 33, 0.99), rgba(9, 15, 21, 0.99)); box-shadow: 0 12px 38px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(158, 224, 203, 0.05); }
+.dialog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.dialog-kicker { overflow: hidden; color: #c27b3f; font-family: "Consolas", "SFMono-Regular", monospace; font-size: 9px; letter-spacing: 0.07em; white-space: nowrap; text-overflow: ellipsis; }
+.dialog-count { flex: 0 0 auto; color: #8e8385; font-family: "Consolas", "SFMono-Regular", monospace; font-size: 9px; }
+.dialog-speaker { display: flex; align-items: baseline; gap: 5px; margin-top: 6px; }
+.dialog-name { color: #9ee0cb; font-size: 12px; font-weight: 700; }
+.dialog-role { color: #9c918c; font-size: 9px; }
+.dialog-speaker.is-player .dialog-name { color: #ffd18b; }
+.dialog-text { display: block; min-height: 42px; margin-top: 4px; color: #f5ecdd; font-size: 16px; line-height: 1.5; }
+.dialog-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 5px; }
+.dialog-close { padding: 4px 10px; color: #9c918c; font-size: 11px; }
+.dialog-next { min-width: 86px; padding: 4px 18px; box-sizing: border-box; color: #1b1319; font-size: 12px; font-weight: 700; text-align: center; background: linear-gradient(90deg, #ffb454, #ffe1a8); }
