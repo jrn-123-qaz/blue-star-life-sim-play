@@ -906,30 +906,23 @@ view {
 .reward-note { display: block; margin-top: 6px; color: #9c918c; font-size: 10px; line-height: 1.35; }
 .reward-view .primary-action { align-self: flex-end; margin-top: 5px; height: 34px; }
 
-/* 职阶 */
-.career-view { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 100%; min-height: 100%; box-sizing: border-box; }
-.career-depts { display: flex; gap: 4px; width: 100%; }
-.career-dept { display: flex; flex: 1 1 0; align-items: center; justify-content: center; min-width: 0; height: 23px; padding: 0 3px; box-sizing: border-box; overflow: hidden; border: 1px solid #393447; background: rgba(26, 23, 34, 0.35); color: #a59c98; font-size: 10px; white-space: nowrap; }
-.career-dept.is-active { border-color: #c27b3f; background: rgba(255, 180, 84, 0.10); color: #fff2dd; }
-.career-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px; min-height: 0; }
-.career-positions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: 5px; min-width: 0; }
-.career-pos { display: flex; flex-direction: column; min-width: 0; min-height: 49px; padding: 5px 6px; box-sizing: border-box; border: 1px solid #393447; border-top: 2px solid #393447; background: rgba(26, 23, 34, 0.5); }
-.career-pos.is-current { border-top-color: #ffb454; background: rgba(255, 180, 84, 0.07); }
-.career-pos.is-selected { box-shadow: inset 0 0 0 1px #c27b3f; }
-.career-pos-tier { color: #c27b3f; font-family: "Consolas", "SFMono-Regular", monospace; font-size: 8.5px; }
-.career-pos-title { overflow: hidden; color: #f5ecdd; font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 13px; font-weight: 600; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
-.career-pos-status { color: #9c918c; font-size: 8.5px; }
-.career-hint { grid-column: 1 / -1; color: #9c918c; font-size: 9.5px; line-height: 1.35; }
-.career-detail { display: flex; flex-direction: column; min-width: 0; padding: 5px 8px; box-sizing: border-box; border: 1px solid #393447; background: rgba(26, 23, 34, 0.48); }
-.career-detail-kicker { color: #c27b3f; font-family: "Consolas", "SFMono-Regular", monospace; font-size: 9px; }
-.career-detail-title { color: #f5ecdd; font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 21px; font-weight: 600; line-height: 1.15; }
-.career-detail-brief { color: #c8bbac; font-size: 10px; line-height: 1.3; }
-.career-reqs { display: flex; flex-direction: column; gap: 1px; margin-top: 4px; }
-.career-req { display: flex; justify-content: space-between; gap: 8px; padding: 1px 0; border-bottom: 1px solid rgba(255, 180, 84, 0.08); color: #c8bbac; font-size: 10px; }
-.career-req-value { color: #cbbfb3; font-family: "Consolas", "SFMono-Regular", monospace; font-size: 10px; white-space: nowrap; }
-.career-req.is-met .career-req-value { color: #ffb454; }
-.career-blocked { margin-top: 4px; color: #b29f7b; font-size: 10px; line-height: 1.3; }
-.career-apply { align-self: stretch; width: 100%; height: 30px; margin-top: auto; }
+/* 外勤目标 */
+.objective-view { display: flex; flex-direction: column; gap: 4px; width: 100%; min-height: 100%; box-sizing: border-box; }
+.objective-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.objective-row { display: flex; align-items: center; gap: 5px; min-width: 0; min-height: 38px; padding: 4px 6px; box-sizing: border-box; border: 1px solid #393447; border-left: 2px solid #393447; background: rgba(26, 23, 34, 0.48); }
+.objective-row:last-child { grid-column: 1 / -1; }
+.objective-row.is-ready { border-color: #b57a37; border-left-color: #ffb454; background: rgba(255, 180, 84, 0.10); }
+.objective-row.is-claimed { opacity: 0.56; }
+.objective-main { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
+.objective-name { overflow: hidden; color: #f5ecdd; font-size: 12px; font-weight: 600; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
+.objective-desc { overflow: hidden; margin-top: 1px; color: #9c918c; font-size: 9px; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
+.objective-progress { flex: 0 0 auto; color: #c8bbac; font-family: "Consolas", "SFMono-Regular", monospace; font-size: 10px; white-space: nowrap; }
+.objective-reward { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-end; min-width: 65px; }
+.objective-reward-text { color: #ffd38b; font-size: 10px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.objective-state { margin-top: 1px; color: #9c918c; font-size: 8px; line-height: 1.2; white-space: nowrap; }
+.objective-row.is-ready .objective-state { color: #ffe1ad; }
+.objective-row.is-claimed .objective-state { color: #7ac8b4; }
+.objective-note { color: #9c918c; font-size: 9px; line-height: 1.35; }
 
 /* 更多 / 功能入口 */
 .more-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; width: 100%; }
@@ -1257,16 +1250,7 @@ view {
 @keyframes foeChargePulse { from { border-color: #4d3a46; box-shadow: inset 0 0 0 rgba(224, 139, 121, 0); } to { border-color: #d57e6b; box-shadow: inset 0 0 18px rgba(224, 139, 121, 0.16), 0 0 8px rgba(224, 139, 121, 0.25); } }
 @keyframes ultButtonPulse { from { box-shadow: 0 0 4px rgba(255, 180, 84, 0.28); } to { box-shadow: 0 0 22px rgba(255, 180, 84, 0.85); } }
 
-/* v0.34.0：读招战斗。下一手、破绽、三种行动都摆在台面上。 */
-.battle-next { flex: 0 1 auto; max-width: 64%; overflow: hidden; color: #c8bbac; font-size: 8.5px; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
-.battle-next.is-heavy { color: #ffd08b; }
-.battle-next.is-charge, .battle-next.is-shield, .battle-next.is-interference, .battle-next.is-prep { color: #f0a28f; }
-.battle-next.is-skip { color: #ffb454; }
-.battle-shield { flex: 0 0 auto; margin-right: auto; padding: 0 4px; border: 1px solid #4a6785; color: #a9c9e8; font-size: 8px; line-height: 1.35; }
-.battle-break-row { margin-top: 2px; }
-.battle-break-pips { display: flex; flex: 1; gap: 2px; height: 5px; }
-.battle-break-pip { flex: 1; box-sizing: border-box; border: 1px solid #5a4248; background: #281d25; transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
-.battle-break-pip.is-on { border-color: #e69b86; background: #b96152; box-shadow: 0 0 6px rgba(224, 139, 121, 0.42); }
+/* v0.35.0：只留能量与大招。满 3 格时多亮一个放大招。 */
 .battle-now-head { align-items: center; justify-content: flex-start; }
 .battle-now-label { margin-left: 2px; }
 .battle-now-tools { display: flex; align-items: center; gap: 5px; margin-left: auto; }
@@ -1278,8 +1262,5 @@ view {
 .battle-command-title { overflow: hidden; color: #f5ecdd; font-size: 12px; font-weight: 700; line-height: 1.1; white-space: nowrap; text-overflow: ellipsis; }
 .battle-command-note { overflow: hidden; margin-top: 1px; color: #9c918c; font-size: 8px; line-height: 1.15; white-space: nowrap; text-overflow: ellipsis; }
 .battle-command.is-normal { border-left: 2px solid #7ac8b4; }
-.battle-command.is-guard { border-left: 2px solid #8c91c5; }
-.battle-command.is-ult { border-color: #b57a37; border-left: 2px solid #ffb454; background: rgba(255, 180, 84, 0.10); }
-.battle-command.is-ult .battle-command-title { color: #ffe1ad; }
-.battle-command.is-disabled { border-color: #393447; background: rgba(26, 23, 34, 0.3); opacity: 0.38; }
-.battle-command.is-disabled .battle-command-title { color: #b9ada1; }
+.battle-command.is-ult { flex: 1.35 1 0; border-color: #b57a37; border-left: 2px solid #ffb454; background: rgba(255, 180, 84, 0.12); box-shadow: 0 0 12px rgba(255, 180, 84, 0.16); }
+.battle-command.is-ult .battle-command-title { color: #ffe1ad; font-size: 15px; letter-spacing: 0.04em; }

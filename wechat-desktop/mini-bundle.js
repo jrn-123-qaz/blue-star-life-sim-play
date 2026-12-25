@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.34.0-miniprogram-read-intent-battle",
+  "version": "v0.35.0-miniprogram-simple-battle-goals",
   "attrs": [
     {
       "id": "hp",
@@ -686,9 +686,9 @@ module.exports = {
     },
     "guard_layer": {
       "id": "trait:guard_layer",
-      "text": "守势减伤 +8%，战斗中生命 +40。",
+      "text": "减伤 +8%，战斗中生命 +40。",
       "mods": {
-        "guardReductionBonus": 0.08,
+        "damageReductionBonus": 0.08,
         "hpBonus": 40
       }
     },
@@ -734,25 +734,25 @@ module.exports = {
     },
     "core_steady": {
       "id": "trait:core_steady",
-      "text": "战斗中生命 +60，守势减伤 +4%。",
+      "text": "战斗中生命 +60，减伤 +4%。",
       "mods": {
         "hpBonus": 60,
-        "guardReductionBonus": 0.04
+        "damageReductionBonus": 0.04
       }
     },
     "aux_fold": {
       "id": "trait:aux_fold",
-      "text": "守势减伤 +3%，第 1 回合命中率 +3%。",
+      "text": "减伤 +3%，第 1 回合命中率 +3%。",
       "mods": {
-        "guardReductionBonus": 0.03,
+        "damageReductionBonus": 0.03,
         "firstRoundHit": 3
       }
     },
     "guard_mesh": {
       "id": "trait:guard_mesh",
-      "text": "守势减伤 +2%，战斗中生命 +20。",
+      "text": "减伤 +2%，战斗中生命 +20。",
       "mods": {
-        "guardReductionBonus": 0.02,
+        "damageReductionBonus": 0.02,
         "hpBonus": 20
       }
     },
@@ -875,9 +875,9 @@ module.exports = {
     },
     "syn_guard": {
       "id": "trait:syn_guard",
-      "text": "守势减伤 +12%，战斗中生命 +60。",
+      "text": "减伤 +12%，战斗中生命 +60。",
       "mods": {
-        "guardReductionBonus": 0.12,
+        "damageReductionBonus": 0.12,
         "hpBonus": 60
       }
     },
@@ -907,9 +907,9 @@ module.exports = {
     },
     "van_guard": {
       "id": "trait:van_guard",
-      "text": "守势减伤 +20%，战斗中生命 +150。",
+      "text": "减伤 +20%，战斗中生命 +150。",
       "mods": {
-        "guardReductionBonus": 0.2,
+        "damageReductionBonus": 0.2,
         "hpBonus": 150
       }
     },
@@ -948,21 +948,18 @@ module.exports = {
     },
     "data/full-data.js": function (module, exports, require) {
 /* 从 idle-prototype/app.js v0.24.0 的纯数据常量抽取。
-   包括：15职位/5部门、3道具、10副本节点+敌人战技、41条智库、叠格/强化/升星/工坊/分解常量。
+   v0.35.0 下架全部职阶数据；入职指引第 4 步改为领取外勤目标。
+   包括：3 道具、10 副本节点+敌人战技、37 条智库、叠格/强化/升星/工坊/分解常量。
    装备/属性仍在 game-data.js。v0.30.1 起副本10关的章节名/gist换为新的第九区章节稿；
    敌人七项属性另由 utils/domain.js 的 ENEMY_REBALANCE 重排。 */
 module.exports = {
-  "CAREER_DEPARTMENTS": [{"id":"order","name":"衡序总署","focus":["calibration"],"brief":"负责职阶评定、任免与衔级档案。"},{"id":"archive","name":"静渊档案厅","focus":["evasion"],"brief":"负责情报、历史档案与追忆晶格登记。"},{"id":"research","name":"穹理研院","focus":["calibration"],"brief":"研究前沿科技与装备回路。"},{"id":"foreign","name":"异务通联署","focus":["tolerance"],"brief":"负责外星物种事务、通译与跨文明谈判。"},{"id":"fleet","name":"穹卫舰队","focus":["output","mobility"],"brief":"联合指挥部下属的太空防务力量。"}],
-  "CAREER_START_POSITION_ID": "entry",
-  "CAREER_TIER_CLEAR": {"1":"N03","2":"N06","3":"N10"},
-  "CAREER_POSITIONS": [{"id":"entry","department":"central","title":"初序官","tier":0,"attrs":{}},{"id":"order-record","department":"order","title":"录序员","tier":1,"attrs":{"calibration":76}},{"id":"order-examine","department":"order","title":"核序官","tier":2,"attrs":{"calibration":76}},{"id":"order-review","department":"order","title":"衡序审议官","tier":3,"attrs":{"calibration":76}},{"id":"archive-record","department":"archive","title":"渊录员","tier":1,"attrs":{"evasion":8}},{"id":"archive-secret","department":"archive","title":"密档官","tier":2,"attrs":{"evasion":8}},{"id":"archive-counsel","department":"archive","title":"静渊参事","tier":3,"attrs":{"evasion":8}},{"id":"research-study","department":"research","title":"研术员","tier":1,"attrs":{"calibration":76}},{"id":"research-observe","department":"research","title":"观理师","tier":2,"attrs":{"calibration":76}},{"id":"research-chief","department":"research","title":"穹理首席","tier":3,"attrs":{"calibration":73}},{"id":"foreign-translate","department":"foreign","title":"通译员","tier":1,"attrs":{"tolerance":4}},{"id":"foreign-envoy","department":"foreign","title":"异译官","tier":2,"attrs":{"tolerance":5}},{"id":"foreign-counsel","department":"foreign","title":"异务参事","tier":3,"attrs":{"tolerance":5}},{"id":"fleet-service","department":"fleet","title":"舰务员","tier":1,"attrs":{"output":34,"mobility":12}},{"id":"fleet-captain","department":"fleet","title":"分舰长","tier":2,"attrs":{"output":36,"mobility":12}},{"id":"fleet-command","department":"fleet","title":"星域指挥","tier":3,"attrs":{"output":38,"mobility":12}}],
   "CONSUMABLES": [{"id":"steady_ampoule","name":"余息针剂","glyph":"息","tier":"baseline","type":null,"effectText":"下一场关卡战斗：生命稳态 +120","desc":"压缩余息封在针管里，开战前压进颈侧，补上稳态缺口。","bonus":{"hp":120}},{"id":"calibration_patch","name":"折光贴片","glyph":"光","tier":"baseline","type":null,"effectText":"下一场关卡战斗：校准精度 +5","desc":"贴在目镜上的微型折光片，让下一场交手的校准更稳。","bonus":{"calibration":5}},{"id":"buffer_gel","name":"回环凝胶","glyph":"环","tier":"augment","type":null,"effectText":"下一场关卡战斗：缓冲基线 +4","desc":"涂在受力点内侧的缓冲凝胶，形成一层临时护层。","bonus":{"buffer":4}}],
   "INITIAL_CONSUMABLES": {"steady_ampoule":2,"calibration_patch":2,"buffer_gel":1},
-  "TUTORIAL_STEPS": [{"id":"equipment","order":"01","title":"先看装备","action":"去装备","view":"equipment","desc":"打开「装备」页看看槽位。开局没有任何装备，先打副本拿第一件；装备会改变七项属性。"},{"id":"item","order":"02","title":"用好道具","action":"去背包","view":"bag","desc":"到「背包」打开一件道具卡，在详情里点「使用」。它会让下一场关卡战斗更好打。"},{"id":"node","order":"03","title":"打一个副本关卡","action":"去副本","view":"expedition","desc":"到「副本」选一个入口，交手、胜利，再点「确认战果」。星筹和装备掉落都在这里拿到。"},{"id":"career","order":"04","title":"查看晋升门槛","action":"去职阶","view":"career","desc":"到「职阶」选一个目标职位，看看晋升需要的通关进度与属性门槛；装备和强化会提升属性。"}],
+  "TUTORIAL_STEPS": [{"id":"equipment","order":"01","title":"先看装备","action":"去装备","view":"equipment","desc":"打开「装备」页看看槽位。开局没有任何装备，先打副本拿第一件；装备会改变七项属性。"},{"id":"item","order":"02","title":"用好道具","action":"去背包","view":"bag","desc":"到「背包」打开一件道具卡，在详情里点「使用」。它会让下一场关卡战斗更好打。"},{"id":"node","order":"03","title":"打一个副本关卡","action":"去副本","view":"expedition","desc":"到「副本」选一个入口，交手、胜利，再点「确认战果」。星筹和装备掉落都在这里拿到。"},{"id":"objective","order":"04","title":"领一次外勤目标","action":"去目标","view":"objective","desc":"到「角色 → 目标」看已经完成的外勤目标，点一下领取星筹。通关、获得装备、强化装备和放大招都会推进目标。"}],
   "EXPEDITION": {"volume":"副本 · 第九区","title":"铁人叛乱","nodes":[{"id":"N01","name":"锈蚀哨线","gist":"第九区外围警戒哨，最先上报铁人失控，少量巡逻单位已经发起袭击。","foe":{"name":"入口巡哨","hp":96,"output":88,"buffer":4,"mobility":8,"calibration":50,"evasion":4,"tolerance":1},"bounty":80},{"id":"N02","name":"断轨枢纽","gist":"轨道中转站被占领，补给通道切断，铁人依托轨道来回伏击。","foe":{"name":"配电守备","hp":160,"output":140,"buffer":5,"mobility":8,"calibration":52,"evasion":4,"tolerance":1},"bounty":90},{"id":"N03","name":"熔铸工坊","gist":"自动化维修车间，铁人就地抢修机体，持续唤醒更多作战单元。","foe":{"name":"中继守备","hp":120,"output":108,"buffer":6,"mobility":9,"calibration":54,"evasion":5,"tolerance":2},"bounty":120},{"id":"N04","name":"失序配电层","gist":"供电中枢被篡改，线路紊乱，电磁干扰持续干扰我方设备。","foe":{"name":"工坊守卫","hp":156,"output":112,"buffer":7,"mobility":10,"calibration":58,"evasion":5,"tolerance":2},"bounty":160},{"id":"N05","name":"弃置装甲库","gist":"封存战备机甲的库房，沉睡铁人全部被唤醒集结。","foe":{"name":"现场阻力","hp":120,"output":104,"buffer":6,"mobility":9,"calibration":54,"evasion":5,"tolerance":2},"bounty":100},{"id":"N06","name":"信号畸变廊道","gist":"通讯中继走廊，铁人劫持信道，持续推送虚假调度报文。","foe":{"name":"废料场守卫","hp":108,"output":96,"buffer":5,"mobility":8,"calibration":52,"evasion":4,"tolerance":1},"bounty":90},{"id":"N07","name":"沉铁收容舱","gist":"早期试验机体关押区，叛乱指令最早在这里扩散。","foe":{"name":"广播塔守备","hp":126,"output":104,"buffer":6,"mobility":10,"calibration":56,"evasion":6,"tolerance":2},"bounty":130},{"id":"N08","name":"重械封锁台","gist":"重甲铁人驻守，牢牢卡死通往核心区域的必经通道。","foe":{"name":"集会所守卫","hp":180,"output":120,"buffer":8,"mobility":13,"calibration":62,"evasion":6,"tolerance":3},"bounty":220},{"id":"N09","name":"悖序主脉","gist":"通向主核的主干通道，精锐铁人层层布防，抵抗强度持续上升。","foe":{"name":"管廊巡哨","hp":126,"output":120,"buffer":6,"mobility":10,"calibration":56,"evasion":7,"tolerance":2},"bounty":110},{"id":"N10","name":"铁骸权柄","gist":"叛乱主核所在地，所有铁人行动的指令源头。","foe":{"name":"指挥核心","hp":210,"output":136,"buffer":9,"mobility":13,"calibration":66,"evasion":7,"tolerance":4},"bounty":320}]},
   "FOE_TACTICS": {"N01":{"kind":"charge","name":"巡哨示警","first":3,"every":4,"mult":1.6},"N02":{"kind":"charge","name":"过载放电","first":2,"every":4,"mult":1.7},"N03":{"kind":"interference","name":"信号干扰","amount":15},"N04":{"kind":"shield","name":"工坊护板","first":2,"every":4,"ratio":0.18},"N05":{"kind":"shield","name":"人群掩护","first":2,"every":4,"ratio":0.15},"N06":{"kind":"charge","name":"废料冲砸","first":2,"every":4,"mult":1.7},"N07":{"kind":"interference","name":"回声干扰","amount":15},"N08":{"kind":"charge","name":"集结重压","first":2,"every":3,"mult":1.8},"N09":{"kind":"charge","name":"管廊伏击","first":1,"every":4,"mult":1.6},"N10":{"kind":"charge","name":"总攻指令","first":2,"every":3,"mult":1.9}},
-  "CODEX_CATEGORIES": [{"id":"all","label":"全部"},{"id":"attributes","label":"属性"},{"id":"equipment","label":"装备与叠格"},{"id":"career","label":"职阶"},{"id":"bag","label":"背包与道具"},{"id":"expedition","label":"副本与货币"},{"id":"guide","label":"入职指引"},{"id":"world","label":"世界术语"}],
-  "CODEX_ENTRIES": [{"id":"hp","category":"attributes","no":"01","title":"生命稳态","short":"单场战斗中可承受的损耗","body":"个体在关卡战斗中能承受的损耗余量。创伤、过载或长期失衡都会削弱生命稳态；在战斗中耗尽时，本场挑战失败。休养、医疗和部分外设可以恢复它。","uses":["顶部直接显示当前生命稳态值，没有固定上限；只在本场战斗中作为损耗余量，耗尽则本场挑战失败。"],"note":"跨关卡损耗与疗养尚未接入；当前每场战斗从满生命独立结算。","related":["buffer"]},{"id":"output","category":"attributes","no":"02","title":"输出载荷","short":"单次出力的上限","body":"一次动作、器械或外接装置能够施加的有效载荷。它决定单次出力，越高的输出载荷越容易突破对方的缓冲基线，造成更多的生命稳态损耗。","uses":["决定一次动作或外设的出力上限。"],"related":["buffer","hp"]},{"id":"buffer","category":"attributes","no":"03","title":"缓冲基线","short":"先替你承受冲击的基底","body":"个体承受外来作用时的默认缓冲量。每次冲击先由缓冲基线承担，剩余部分才进入生命稳态；基线越高，真正落到稳态上的损耗越少。","uses":["在冲击进入生命稳态之前先承担损耗。"],"related":["hp","output"]},{"id":"mobility","category":"attributes","no":"04","title":"机动幅值","short":"行动节奏与位移幅度","body":"单位行动周期内可完成的动作幅度与位移能力。它决定行动节奏、出手先后，以及一次移动能够抵达的范围。","uses":["决定行动节奏、结算先后与位移范围。"],"related":["calibration","evasion"]},{"id":"calibration","category":"attributes","no":"05","title":"校准精度","short":"决定有效作用能否命中","body":"动作、器械或外设对目标的校准程度。它决定有效作用命中目标的可能；对方的偏移余量会抵消其中一部分。","uses":["与对方偏移余量共同决定命中率：40% + (校准精度 − 偏移余量) ÷ 2。"],"related":["evasion","output"]},{"id":"evasion","category":"attributes","no":"06","title":"偏移余量","short":"让来袭校准落空的余量","body":"在作用抵达之前改变姿态、位置或轨迹的余量。它用于让来袭的校准落空；余量越充足，越容易避开被锁定的结果。","uses":["与对方的校准精度对抗，影响被命中的可能。"],"related":["calibration","mobility"]},{"id":"tolerance","category":"attributes","no":"07","title":"概率容差","short":"提高暴击率","body":"个体对随机偏差的容许范围。概率容差只决定暴击率：暴击率 = 基础 5% + 概率容差 × 2%，不再增加命中率。","uses":["每 1 点提高 2% 暴击率（基础 5%）；普通攻击命中后独立判定，暴击伤害 ×1.5。"],"related":["calibration"]},{"id":"tier_baseline","category":"equipment","no":"E1","title":"基准级","short":"民用量产，随处可购。","body":"民用与量产装备的等阶，在普通安保与工装中最常见。本阶不设型，只按大阶与具体装备区分。","uses":[],"note":"初始可用的大阶；不能由普通叠格产出，是五合一的第一步。","related":["merge_ge"]},{"id":"tier_augment","category":"equipment","no":"E2","title":"扩增级","short":"专业模块化装备。","body":"专业模块化装备，企业技术岗与基层公职的标配。本阶不设型，只按大阶与具体装备区分。","uses":[],"note":"可由五件基准级装备以 100% 成功率叠格产出。","related":["merge_ge"]},{"id":"tier_synergy","category":"equipment","no":"E3","title":"协合级","short":"接入公共数据链路的制式装备。","body":"接入蓝星公共数据链路的制式装备，常见于部队与科研中层。本阶不设型，只按大阶与具体装备区分。","uses":[],"note":"可由五件扩增级装备以 75% 成功率叠格产出。","related":["merge_ge"]},{"id":"tier_vanguard","category":"equipment","no":"E4","title":"锐锋级","short":"前线特化、专项副本装备。","body":"前线特化、专项副本装备，并开始带有专属权限。从这一阶开始才分Ⅰ/Ⅱ/Ⅲ型：Ⅰ型专项改造；Ⅱ型动态调参；Ⅲ型任务环境自适应。","uses":[],"note":"普通叠格能到达的最高大阶；由五件协合级装备以 50% 成功率叠格产出。","related":["merge_ge"]},{"id":"tier_pivot","category":"equipment","no":"E5","title":"枢核级","short":"实验室限量、非流水线成果。","body":"实验室限量、非流水线的成果。能力强，但自带风险，多为秘密项目产出。本阶保留Ⅰ/Ⅱ/Ⅲ型：Ⅰ型初代原型；Ⅱ型稳态修正；Ⅲ型启明改型。","uses":[],"note":"不能由普通叠格产出；需特殊道具或特殊事件。","related":["merge_ge"]},{"id":"tier_reorder","category":"equipment","no":"E6","title":"归序级","short":"与追忆体系绑定的最高规格。","body":"与追忆体系绑定的最高规格，存量极少。本阶保留Ⅰ/Ⅱ/Ⅲ型：Ⅰ型溯痕；Ⅱ型统御；Ⅲ型归一。多为指挥部顶层与秘藏高阶路线奖励。","uses":[],"note":"不能由普通叠格产出；需特殊道具或特殊事件。","related":["merge_ge"]},{"id":"merge_ge","category":"equipment","no":"G1","title":"叠格","short":"五件同大阶装备合一件下一大阶装备。","body":"五件同大阶装备的晶格结构叠合为一件下一大阶装备。五件不分主次，必须同属一个大阶；基准级、扩增级、协合级不设型，从锐锋级起才分Ⅰ/Ⅱ/Ⅲ型。每件素材都有自己的升阶对应，投入的同种越多，它的升阶对应越可能被抽中。","uses":["成功概率：基准→扩增 100%，扩增→协合 75%，协合→锐锋 50%；普通叠格的最高大阶是锐锋级。","装备种类按投入件数加权：同种 5 件 = 100%；4+1 = 80% / 20%；3+2 = 60% / 40%；3+1+1 = 60% / 20% / 20%；2+2+1 = 40% / 40% / 20%。相同升阶目标的权重合并。","每次消耗五件素材与星筹。三个可叠格大阶的基础价是基准→扩增 120、扩增→协合 300、协合→锐锋 800；素材不设型，不再按Ⅰ/Ⅱ/Ⅲ型加权。","失败时五件素材与星筹同样消耗，并按阶位获得随机残晶：扩增→协合 4–6，协合→锐锋 8–12。"],"note":"样机已实际结算成功、失败与残晶。锁序片与快照匣尚未接入。作为素材用尽后，该种装备的强化与升星进度归零，产物不继承。","related":["tier_baseline","tier_augment","item_group_core","merge_instability","item_lockseq","item_snapshot","item_residue","gear_growth"]},{"id":"merge_instability","category":"equipment","no":"G2","title":"叠格失稳","short":"叠格失败。","body":"叠格时晶格结构无法稳定成型。它是结构故障，不是玄学上的失败。","uses":["失败判定在成功概率之后；失败时五件素材与星筹消耗，获得随机残晶。","样机失败返还：扩增→协合 4–6 枚，协合→锐锋 8–12 枚；基础→扩增 100% 成功，不会失稳。"],"related":["merge_ge","item_snapshot","item_residue"]},{"id":"item_lockseq","category":"equipment","no":"G3","title":"锁序片","short":"令本次叠格必定成功。","body":"叠格辅件。锁定本次叠格的产物序列，使本次必定成功。","uses":["获取方式、消耗规则与适用阶位待定。"],"related":["merge_ge","item_snapshot"]},{"id":"item_snapshot","category":"equipment","no":"G4","title":"快照匣","short":"失稳时返还五件装备。","body":"叠格辅件。叠格前保存装备快照；叠格失稳时按照快照还原五件原料。","uses":["返还范围与消耗规则待定。"],"related":["merge_ge","item_lockseq"]},{"id":"item_residue","category":"equipment","no":"G5","title":"残晶","short":"叠格失稳后的回收物。","body":"叠格失稳后回收的残余晶格材料。它是失败后的补偿，数量会随阶位和当次失稳情况变化。","uses":["获得：扩增→协合失败得 4–6 枚；协合→锐锋失败得 8–12 枚。","用途：在残晶工坊兑换淬光晶屑、低阶装备，以及一次性五阶Ⅰ型限定。"],"related":["merge_ge","merge_instability","residue_workshop","gear_growth"]},{"id":"gear_growth","category":"equipment","no":"G6","title":"装备培养","short":"用淬光晶屑做 + 强化，用同名装备突破升星。","body":"每件装备初始为 +0、零星。强化与突破都会提高这件装备自身的基础效果；强化提升较小，升星提升较大。同种装备共享一套培养进度；强化与升星不会改变大阶，锐锋级及以上的型别也不会改变。","uses":["强化上限按大阶：基准 +3、扩增 +5、协合 +7、锐锋 +10、枢核 +15、归序 +20。","每次强化消耗淬光晶屑，数量为「大阶顺序 + 当前强化数」；每点强化使该装备基础效果 +3%。","升星消耗同名装备：一星 1 件、二星 2 件、三星 4 件、四星 7 件、五星 10 件；每次保留 1 件基底。每星使基础效果 +15%，最高五星。","强化与升星只放大该装备自身的效果，按整数向上取整；叠格把同种装备耗尽后，该种培养进度归零，产物不继承。"],"note":"每点 +3%、每星 +15% 与按大阶顺序计材料数是演示占位，不是最终平衡。","related":["merge_ge","residue_workshop","tier_reorder"]},{"id":"residue_workshop","category":"equipment","no":"G7","title":"残晶工坊","short":"用叠格失败得到的残晶兑换材料、装备与五阶Ⅰ型限定。","body":"装备页的残晶工坊提供三类兑换：升级材料、低级装备，以及只能兑换一次的第五级Ⅰ型。它让失败得到的残晶重新进入强化与升星循环。","uses":["淬光晶屑：2 枚残晶换 1 枚，用于装备 + 强化。","低级装备：全部基准级 12 枚残晶、扩增级 36 枚残晶，可重复兑换来凑同名升星素材。","第五级限定：枢核级 · Ⅰ型「静潮记忆核」，180 枚残晶，仅可兑换一次。","入口：装备页「残晶工坊」；叠格失败结算也提供直达入口。"],"note":"兑换价格、限量与材料消耗为演示占位。","related":["item_residue","gear_growth","merge_ge","tier_pivot"]},{"id":"gear_dismantle","category":"equipment","no":"G8","title":"装备分解","short":"分解 1 件装备，换回残晶/星筹或追忆。","body":"装备详情中可将 1 件持有装备分解回收。基准级、扩增级、协合级、锐锋级（第一至第四级）返还残晶与星筹；枢核级、归序级（第五、第六级）返还追忆。分解不是进化路线，不会把低阶装备变成高阶装备。","uses":["基础回收：基准级 残晶2+星筹80；扩增级 残晶5+星筹220；协合级 残晶12+星筹560；锐锋级 残晶25+星筹1200；枢核级 追忆4；归序级 追忆12。","培养加成：该种装备每 +1 使回收提高 3%，每星提高 15%，按整数向上取整。","每次分解 1 件；已装备且仅剩 1 件时须先卸下。最后一件被分解后培养进度清零；还有同名副本时进度保留。","低阶分解所得星筹记入资产账簿；高阶分解所得追忆同时增加可用追忆与累计追忆。"],"note":"第一至第四级给残晶与星筹、第五、六级给追忆为已定方向；具体数额与培养加成为暂填演示值。","related":["item_residue","gear_growth","world_memory","currency_star"]},{"id":"item_shadow_yore","category":"equipment","no":"I1","title":"昔日之影","short":"归序级 · Ⅱ型主核。","body":"一枚没有登记来源的影核。它的前任使用者已从档案中除名，只留下这种先于判断的余响。","uses":["主核位。演示效果：生命稳态 +100、输出载荷 +28、校准精度 +10、概率容差 +2。","归序级是六阶中的最高级，不在第一章普通掉落池；取得途径待后续章节接入。"],"note":"名称已定；五条效果为演示占位，不是最终平衡。","related":["tier_reorder","bag_drop","bag_pack"]},{"id":"item_group_core","category":"equipment","no":"I2","title":"群序共鸣核","short":"协合级主核，可由叠格产出。","body":"由五件扩增级装备叠格得到的协合级主核。它把多组回路耦合在一起，不抢先，只让同一台机架上的部件一起响应。","uses":["主核位。演示效果：输出载荷 +13、校准精度 +5、概率容差 +2。","第一章 N10 首通奖励的随机协合级中可能掉落；也可由五件扩增级装备叠格产出。"],"note":"协合级不设型；名称与数值仍是演示占位。","related":["merge_ge","tier_synergy","bag_drop"]},{"id":"item_fading_light_balance","category":"equipment","no":"I3","title":"逝光之衡","short":"归序级 · Ⅰ型副核。","body":"那些随岁月消散的光，并未真正湮灭。它拾取时序里淡去的辉痕，以此为尺，审阅追忆、校准整条世界链路。所有游离、错位的痕迹，都将在这片余晖下接受归序的终审。","uses":["副核位。演示效果：输出载荷 +10、校准精度 +23、概率容差 +4。","归序级是六阶中的最高大阶，不在第一章普通掉落池；取得途径待后续章节接入。"],"note":"名称与介绍由用户提供；四条效果为演示占位，不是最终平衡。","related":["tier_reorder","item_shadow_yore","bag_drop"]},{"id":"item_firefly_core","category":"equipment","no":"I4","title":"萤火微核","short":"基准级主核（不设型）。","body":"设计它的人没打算让它上战场。这是一种低功率的入门主核，出厂额定只够维持机架最低限度的时序连续 —— 光从壳体缝隙里透出来，薄得像隔着一层纸的灯。","uses":["主核位。基础效果：输出载荷 +2、生命稳态 +20。","专属特效：战斗中生命 +18，第 1 回合命中率 +2%。","第一章普通随机掉落池（基准级）。"],"note":"名称与介绍由用户提供；基础数值与专属特效为演示占位。","related":["tier_baseline","bag_drop","merge_ge"]},{"id":"item_resonance_core","category":"equipment","no":"I5","title":"共鸣核","short":"扩增级主核（不设型）。","body":"一件几乎不做功的主核，只把各自跑时序的部件拉进同一个拍子。早期屏蔽不足，隔壁机架的拍子会从外壳透进来，于是它给出的第一条指令常常是 “先跟着响，再分清是谁”。","uses":["主核位。基础效果：校准精度 +5、概率容差 +1。","专属特效：命中率 +3%，暴击率 +2%。","第一章普通随机掉落池（扩增级）；也能从基准级主核叠格升阶。"],"note":"名称与介绍由用户提供；基础数值与专属特效为演示占位。","related":["tier_augment","bag_drop","merge_ge"]},{"id":"item_late_duet_core","category":"equipment","no":"I6","title":"迟鸣双腔","short":"协合级主核（不设型）。","body":"两块腔体上下叠着。上面那块是延迟腔，下面那块负责输出。灰蓝外壳，协合级刻线绕接缝一圈；线束要顺刻线方向走，反接也能通电，只是读数会跳。","uses":["主核位。基础效果：输出载荷 +9、概率容差 +2。","专属特效：战斗中攻击 +7；每场第一次暴击倍率 +18%。","N10 首通额外奖励的随机协合级之一；也能由扩增级主核叠格升阶。"],"note":"名称与介绍由用户提供；基础数值与专属特效为演示占位。","related":["tier_synergy","bag_drop","merge_ge"]},{"id":"world_memory","category":"world","no":"W2","title":"追忆","short":"长期积累的稀有记录与资源。","body":"在履职、副本与重大事件中凝结成的稀有记忆记录。它是同一份职涯档案内的长期积累，也是高阶兑换与权限的凭证。","uses":["累计追忆：历史获得总量，决定资格与装备位解锁。","可用追忆：尚未花掉的部分，用于追忆晶序等消耗。"],"note":"累计追忆只增不减；花掉可用追忆不会降低累计。","related":["currency_dual"]},{"id":"career_gate","category":"career","no":"C1","title":"晋升门槛","short":"通关进度到点，目标属性也达标。","body":"晋升不再消耗任何点数。要求两条：已经通关对应职等的副本关卡，且目标职位列出的每一项属性都在当前总属性上达标；装备加成计入。","uses":["职等一 / 二 / 三分别要求已通关 N03 / N06 / N10。","目标职位要求的每项属性都达标。","属性按晋升当时的当前总属性检查，装备加成计入。","晋升后不会因换装导致属性下降而降职。"],"note":"只能平级转任或竞聘下一职，不能越级。","related":["career_network","career_entry"]},{"id":"career_network","category":"career","no":"C2","title":"职位网","short":"五部门、各三个独立称号职位。","body":"衡序总署：录序员 → 核序官 → 衡序审议官。静渊档案厅：渊录员 → 密档官 → 静渊参事。穹理研院：研术员 → 观理师 → 穹理首席。异务通联署：通译员 → 异译官 → 异务参事。穹卫舰队：舰务员 → 分舰长 → 星域指挥。","uses":["共同起点是初序官（联合指挥部直属），从那里可竞聘任意部门的起步职位。","在同一职级可平级转任其他部门，也可跨部门竞聘下一职；不能越级。","每个职位都有独立称号；界面不显示数字职级。"],"note":"当前职位网共 15 个部门职位；部门负责人与联合指挥部总指挥还没列入。","related":["career_entry","career_gate"]},{"id":"career_entry","category":"career","no":"C3","title":"初序官","short":"入档后的共同起点，联合指挥部直属。","body":"初序官是进入蓝星联合指挥部档案后的共同起点，不属于五个部门，也没有晋升门槛。你可以从这里开始了解职阶，再竞聘第一份部门职位。","uses":["初始职位。","不属于任一部门；从初序官可以竞聘任意一个部门的起步职位。"],"note":"当前样机中先任初序官，之后才是部门职位。","related":["career_network","career_gate"]},{"id":"career_sources","category":"career","no":"C4","title":"副本内容","short":"副本、精英副本、世界 Boss。","body":"内容入口只有副本、精英副本、世界 Boss。当前开放的是第九区副本；后两者的入口保留，暂未开放。","uses":["副本：第九区 · 铁人叛乱，线性 10 关，一关一关打。","精英副本：后续的更高难度内容，当前未开放。","世界 Boss：后期内容，当前未开放。"],"note":"副本主入口就是第九区；精英副本、世界 Boss 只保留未开放位置。","related":["bag_drop","currency_dual","expedition_dossier"]},{"id":"bag_pack","category":"bag","no":"B1","title":"背包","short":"收纳战前道具与副本掉落装备。","body":"背包是战前道具与掉落装备的归集处。它显示战前道具卡、下一场补给、当前持有的装备与最近掉落。初始没有任何装备，掉落会进入背包和装备页。","uses":["点击任意战前道具卡，打开详情查看等级、介绍与作用。","点击战利品里的装备条，跳到装备页查看该装备详情。","下一场补给：已使用的道具会在这里列出，下一次关卡战斗带入。"],"note":"样机重置行动会保留已经掉进背包的装备与已用道具；完整 reset 才恢复初始。","related":["bag_supply","bag_drop","item_shadow_yore"]},{"id":"bag_supply","category":"bag","no":"B2","title":"战前道具","short":"只在下一场关卡战斗生效的补给。","body":"在背包详情中使用一件道具会扣 1 件，进入下一场补给；它只在下一次关卡战斗生效。同一场同种道具只带一份，不同道具可以同时准备。","uses":["余息针剂：生命稳态 +120。","折光贴片：校准精度 +5。","回环凝胶：缓冲基线 +4。"],"note":"点「进入战斗」自动开打的瞬间清空准备并正式生效；还没进入战斗时准备仍在。效果不改人物永久属性。","related":["bag_pack","bag_item_tier","expedition_node"]},{"id":"bag_item_tier","category":"bag","no":"B3","title":"道具等级","short":"道具与装备共用六大阶；基准到协合不分型。","body":"道具等级沿用六大阶（基准级、扩增级、协合级、锐锋级、枢核级、归序级），作为稀有度、获取门槛与效果强弱的标示。基准级、扩增级、协合级不设Ⅰ/Ⅱ/Ⅲ型；从锐锋级起才分型。道具不能叠格。","uses":["当前三种道具：余息针剂 基准级；折光贴片 基准级；回环凝胶 扩增级。三者均不设型。","背包道具卡与详情弹窗都同时显示大阶与等阶刻度；锐锋级起才会另显示Ⅰ/Ⅱ/Ⅲ型。"],"note":"当前分级是演示值，不是最终数值。","related":["bag_supply","tier_baseline","tier_augment"]},{"id":"bag_drop","category":"bag","no":"B4","title":"装备掉落","short":"每次通关必掉 1 件：基准级 80% / 扩增级 20%。","body":"副本关卡确认战果后，每次必掉 1 件装备。先独立随机大阶（基准级 80% / 扩增级 20%），再在本级里随机具体装备；可能重复，不按顺序。N10 旧锅炉房首通额外给 1 件随机协合级。","uses":["第一章 (N01–N10) 常驻掉落只有基准级与扩增级，协合级及以上不在普通掉落池。","同级内各件等概率；同一件会重复，重复件用于升星、叠格与分解。","关卡胜利但未确认、或中途关闭，不会掉落装备。","初始库存为空，所有装备只能通过副本掉落获得；每次通关还另给该关星筹。N10 首通额外随机协合级 1 件。"],"note":"80% / 20% 与同级等概率是当前演示值；没有保底、没有顺序、没有“下一件”。","related":["bag_pack","item_shadow_yore","tier_baseline","tier_augment"]},{"id":"expedition_dossier","category":"expedition","no":"X1","title":"副本","short":"直线排列的十个关卡。","body":"当前副本是《第九区 · 铁人叛乱》，共 10 关。关卡按顺序逐关解锁，点开一关只显示这一关。","uses":["初始只开放 N01；通关一关后才解锁下一关。","点关卡查看对手、敌方战技与掉落，再进入关卡战斗。","通完 N10 旧锅炉房即十关全部通关。"],"note":"关卡名、对手与数值都是结构试排，不是剧情正文或最终平衡。","related":["expedition_node","currency_star","career_sources"]},{"id":"expedition_node","category":"expedition","no":"X2","title":"关卡战斗","short":"自动战斗；进入关卡后自动打完。","body":"副本按顺序一关一关打。点开一个关卡只显示这一关；点「进入战斗」后，系统按当前装备的属性快照自动完成整场：每场自动使用全部预判次数，其余普通出手。没有手动三行动。胜利后还要点「确认战果」，这一关才会通关并解锁下一关。","uses":["命中率 = 40% + (校准精度 − 偏移余量) ÷ 2，限制 15–95%；机动幅值高者先结算。","伤害 = 输出载荷 − 对方缓冲基线；暴击率 = 基础 5% + 概率容差 × 2%，暴击伤害 ×1.5。","预判：每场自动用 2 次，命中率 +12，命中后伤害 ×1.25 并打断蓄势。"],"note":"失败、未确认或中途关闭都不会完成关卡；跨关卡损耗与疗养未接入。","related":["expedition_dossier","hp","output","calibration"]},{"id":"currency_star","category":"expedition","no":"X3","title":"星筹","short":"通用货币。","body":"星筹是蓝星联合指挥部体系里的通用结算单位。它用于常规周转与之后的商店、物价表、采购等支出；当前样机主要验证副本关卡酬劳入账。","uses":["当前来源：副本关卡胜利并确认战果后的星筹酬劳。","不充值，不与追忆互兑。","样机初始余额 12,840；支出出口尚未接入。"],"note":"关卡酬劳从 80 到 320 不等，都是演示值。","related":["currency_dual","world_memory","expedition_dossier"]},{"id":"currency_dual","category":"expedition","no":"X4","title":"双货币","short":"星筹是通用货币，可用追忆是稀有货币。","body":"当前有两套货币：星筹负责通用结算，可用追忆负责稀有兑换。累计追忆与可用追忆分开计数；累计追忆只决定资格与门槛，它本身不花。","uses":["不互兑：星筹不能换追忆，追忆也不能折算回星筹。","不充值：没有真钱购买的货币。","累计追忆只增不减；可用追忆才是能花的部分。"],"note":"可用追忆作稀有货币，不再另造第三套稀有货币。","related":["currency_star","world_memory"]},{"id":"guide_onboarding","category":"guide","no":"N1","title":"入职指引","short":"首次进入自动弹出的四步上手清单。","body":"入职指引是新手进入样机时看到的目标清单。它用四步把当前循环串起来：认识装备 → 使用战前道具 → 完成并确认副本关卡 → 查看职阶门槛。","uses":["四步顺序不强制；实际操作完成后，对应项会自动打勾。","顶栏「指引 0/4」旁的计数随进度更新，可随时重开。","可用关闭按钮、遮罩或 Esc 关闭；完成后显示后续循环建议。"],"note":"自动弹窗只在页面全新载入时出现；样机内部 reset 不强行重开。","related":["bag_pack","expedition_dossier","career_network","item_shadow_yore"]}],
+  "CODEX_CATEGORIES": [{"id":"all","label":"全部"},{"id":"attributes","label":"属性"},{"id":"equipment","label":"装备与叠格"},{"id":"bag","label":"背包与道具"},{"id":"expedition","label":"副本与货币"},{"id":"guide","label":"入职指引"},{"id":"world","label":"世界术语"}],
+  "CODEX_ENTRIES": [{"id":"hp","category":"attributes","no":"01","title":"生命稳态","short":"单场战斗中可承受的损耗","body":"个体在关卡战斗中能承受的损耗余量。创伤、过载或长期失衡都会削弱生命稳态；在战斗中耗尽时，本场挑战失败。休养、医疗和部分外设可以恢复它。","uses":["顶部直接显示当前生命稳态值，没有固定上限；只在本场战斗中作为损耗余量，耗尽则本场挑战失败。"],"note":"跨关卡损耗与疗养尚未接入；当前每场战斗从满生命独立结算。","related":["buffer"]},{"id":"output","category":"attributes","no":"02","title":"输出载荷","short":"单次出力的上限","body":"一次动作、器械或外接装置能够施加的有效载荷。它决定单次出力，越高的输出载荷越容易突破对方的缓冲基线，造成更多的生命稳态损耗。","uses":["决定一次动作或外设的出力上限。"],"related":["buffer","hp"]},{"id":"buffer","category":"attributes","no":"03","title":"缓冲基线","short":"先替你承受冲击的基底","body":"个体承受外来作用时的默认缓冲量。每次冲击先由缓冲基线承担，剩余部分才进入生命稳态；基线越高，真正落到稳态上的损耗越少。","uses":["在冲击进入生命稳态之前先承担损耗。"],"related":["hp","output"]},{"id":"mobility","category":"attributes","no":"04","title":"机动幅值","short":"行动节奏与位移幅度","body":"单位行动周期内可完成的动作幅度与位移能力。它决定行动节奏、出手先后，以及一次移动能够抵达的范围。","uses":["决定行动节奏、结算先后与位移范围。"],"related":["calibration","evasion"]},{"id":"calibration","category":"attributes","no":"05","title":"校准精度","short":"决定有效作用能否命中","body":"动作、器械或外设对目标的校准程度。它决定有效作用命中目标的可能；对方的偏移余量会抵消其中一部分。","uses":["与对方偏移余量共同决定命中率：40% + (校准精度 − 偏移余量) ÷ 2。"],"related":["evasion","output"]},{"id":"evasion","category":"attributes","no":"06","title":"偏移余量","short":"让来袭校准落空的余量","body":"在作用抵达之前改变姿态、位置或轨迹的余量。它用于让来袭的校准落空；余量越充足，越容易避开被锁定的结果。","uses":["与对方的校准精度对抗，影响被命中的可能。"],"related":["calibration","mobility"]},{"id":"tolerance","category":"attributes","no":"07","title":"概率容差","short":"提高暴击率","body":"个体对随机偏差的容许范围。概率容差只决定暴击率：暴击率 = 基础 5% + 概率容差 × 2%，不再增加命中率。","uses":["每 1 点提高 2% 暴击率（基础 5%）；普通攻击命中后独立判定，暴击伤害 ×1.5。"],"related":["calibration"]},{"id":"tier_baseline","category":"equipment","no":"E1","title":"基准级","short":"民用量产，随处可购。","body":"民用与量产装备的等阶，在普通安保与工装中最常见。本阶不设型，只按大阶与具体装备区分。","uses":[],"note":"初始可用的大阶；不能由普通叠格产出，是五合一的第一步。","related":["merge_ge"]},{"id":"tier_augment","category":"equipment","no":"E2","title":"扩增级","short":"专业模块化装备。","body":"专业模块化装备，企业技术岗与基层公职的标配。本阶不设型，只按大阶与具体装备区分。","uses":[],"note":"可由五件基准级装备以 100% 成功率叠格产出。","related":["merge_ge"]},{"id":"tier_synergy","category":"equipment","no":"E3","title":"协合级","short":"接入公共数据链路的制式装备。","body":"接入蓝星公共数据链路的制式装备，常见于部队与科研中层。本阶不设型，只按大阶与具体装备区分。","uses":[],"note":"可由五件扩增级装备以 75% 成功率叠格产出。","related":["merge_ge"]},{"id":"tier_vanguard","category":"equipment","no":"E4","title":"锐锋级","short":"前线特化、专项副本装备。","body":"前线特化、专项副本装备，并开始带有专属权限。从这一阶开始才分Ⅰ/Ⅱ/Ⅲ型：Ⅰ型专项改造；Ⅱ型动态调参；Ⅲ型任务环境自适应。","uses":[],"note":"普通叠格能到达的最高大阶；由五件协合级装备以 50% 成功率叠格产出。","related":["merge_ge"]},{"id":"tier_pivot","category":"equipment","no":"E5","title":"枢核级","short":"实验室限量、非流水线成果。","body":"实验室限量、非流水线的成果。能力强，但自带风险，多为秘密项目产出。本阶保留Ⅰ/Ⅱ/Ⅲ型：Ⅰ型初代原型；Ⅱ型稳态修正；Ⅲ型启明改型。","uses":[],"note":"不能由普通叠格产出；需特殊道具或特殊事件。","related":["merge_ge"]},{"id":"tier_reorder","category":"equipment","no":"E6","title":"归序级","short":"与追忆体系绑定的最高规格。","body":"与追忆体系绑定的最高规格，存量极少。本阶保留Ⅰ/Ⅱ/Ⅲ型：Ⅰ型溯痕；Ⅱ型统御；Ⅲ型归一。多为指挥部顶层与秘藏高阶路线奖励。","uses":[],"note":"不能由普通叠格产出；需特殊道具或特殊事件。","related":["merge_ge"]},{"id":"merge_ge","category":"equipment","no":"G1","title":"叠格","short":"五件同大阶装备合一件下一大阶装备。","body":"五件同大阶装备的晶格结构叠合为一件下一大阶装备。五件不分主次，必须同属一个大阶；基准级、扩增级、协合级不设型，从锐锋级起才分Ⅰ/Ⅱ/Ⅲ型。每件素材都有自己的升阶对应，投入的同种越多，它的升阶对应越可能被抽中。","uses":["成功概率：基准→扩增 100%，扩增→协合 75%，协合→锐锋 50%；普通叠格的最高大阶是锐锋级。","装备种类按投入件数加权：同种 5 件 = 100%；4+1 = 80% / 20%；3+2 = 60% / 40%；3+1+1 = 60% / 20% / 20%；2+2+1 = 40% / 40% / 20%。相同升阶目标的权重合并。","每次消耗五件素材与星筹。三个可叠格大阶的基础价是基准→扩增 120、扩增→协合 300、协合→锐锋 800；素材不设型，不再按Ⅰ/Ⅱ/Ⅲ型加权。","失败时五件素材与星筹同样消耗，并按阶位获得随机残晶：扩增→协合 4–6，协合→锐锋 8–12。"],"note":"样机已实际结算成功、失败与残晶。锁序片与快照匣尚未接入。作为素材用尽后，该种装备的强化与升星进度归零，产物不继承。","related":["tier_baseline","tier_augment","item_group_core","merge_instability","item_lockseq","item_snapshot","item_residue","gear_growth"]},{"id":"merge_instability","category":"equipment","no":"G2","title":"叠格失稳","short":"叠格失败。","body":"叠格时晶格结构无法稳定成型。它是结构故障，不是玄学上的失败。","uses":["失败判定在成功概率之后；失败时五件素材与星筹消耗，获得随机残晶。","样机失败返还：扩增→协合 4–6 枚，协合→锐锋 8–12 枚；基础→扩增 100% 成功，不会失稳。"],"related":["merge_ge","item_snapshot","item_residue"]},{"id":"item_lockseq","category":"equipment","no":"G3","title":"锁序片","short":"令本次叠格必定成功。","body":"叠格辅件。锁定本次叠格的产物序列，使本次必定成功。","uses":["获取方式、消耗规则与适用阶位待定。"],"related":["merge_ge","item_snapshot"]},{"id":"item_snapshot","category":"equipment","no":"G4","title":"快照匣","short":"失稳时返还五件装备。","body":"叠格辅件。叠格前保存装备快照；叠格失稳时按照快照还原五件原料。","uses":["返还范围与消耗规则待定。"],"related":["merge_ge","item_lockseq"]},{"id":"item_residue","category":"equipment","no":"G5","title":"残晶","short":"叠格失稳后的回收物。","body":"叠格失稳后回收的残余晶格材料。它是失败后的补偿，数量会随阶位和当次失稳情况变化。","uses":["获得：扩增→协合失败得 4–6 枚；协合→锐锋失败得 8–12 枚。","用途：在残晶工坊兑换淬光晶屑、低阶装备，以及一次性五阶Ⅰ型限定。"],"related":["merge_ge","merge_instability","residue_workshop","gear_growth"]},{"id":"gear_growth","category":"equipment","no":"G6","title":"装备培养","short":"用淬光晶屑做 + 强化，用同名装备突破升星。","body":"每件装备初始为 +0、零星。强化与突破都会提高这件装备自身的基础效果；强化提升较小，升星提升较大。同种装备共享一套培养进度；强化与升星不会改变大阶，锐锋级及以上的型别也不会改变。","uses":["强化上限按大阶：基准 +3、扩增 +5、协合 +7、锐锋 +10、枢核 +15、归序 +20。","每次强化消耗淬光晶屑，数量为「大阶顺序 + 当前强化数」；每点强化使该装备基础效果 +3%。","升星消耗同名装备：一星 1 件、二星 2 件、三星 4 件、四星 7 件、五星 10 件；每次保留 1 件基底。每星使基础效果 +15%，最高五星。","强化与升星只放大该装备自身的效果，按整数向上取整；叠格把同种装备耗尽后，该种培养进度归零，产物不继承。"],"note":"每点 +3%、每星 +15% 与按大阶顺序计材料数是演示占位，不是最终平衡。","related":["merge_ge","residue_workshop","tier_reorder"]},{"id":"residue_workshop","category":"equipment","no":"G7","title":"残晶工坊","short":"用叠格失败得到的残晶兑换材料、装备与五阶Ⅰ型限定。","body":"装备页的残晶工坊提供三类兑换：升级材料、低级装备，以及只能兑换一次的第五级Ⅰ型。它让失败得到的残晶重新进入强化与升星循环。","uses":["淬光晶屑：2 枚残晶换 1 枚，用于装备 + 强化。","低级装备：全部基准级 12 枚残晶、扩增级 36 枚残晶，可重复兑换来凑同名升星素材。","第五级限定：枢核级 · Ⅰ型「静潮记忆核」，180 枚残晶，仅可兑换一次。","入口：装备页「残晶工坊」；叠格失败结算也提供直达入口。"],"note":"兑换价格、限量与材料消耗为演示占位。","related":["item_residue","gear_growth","merge_ge","tier_pivot"]},{"id":"gear_dismantle","category":"equipment","no":"G8","title":"装备分解","short":"分解 1 件装备，换回残晶/星筹或追忆。","body":"装备详情中可将 1 件持有装备分解回收。基准级、扩增级、协合级、锐锋级（第一至第四级）返还残晶与星筹；枢核级、归序级（第五、第六级）返还追忆。分解不是进化路线，不会把低阶装备变成高阶装备。","uses":["基础回收：基准级 残晶2+星筹80；扩增级 残晶5+星筹220；协合级 残晶12+星筹560；锐锋级 残晶25+星筹1200；枢核级 追忆4；归序级 追忆12。","培养加成：该种装备每 +1 使回收提高 3%，每星提高 15%，按整数向上取整。","每次分解 1 件；已装备且仅剩 1 件时须先卸下。最后一件被分解后培养进度清零；还有同名副本时进度保留。","低阶分解所得星筹记入资产账簿；高阶分解所得追忆同时增加可用追忆与累计追忆。"],"note":"第一至第四级给残晶与星筹、第五、六级给追忆为已定方向；具体数额与培养加成为暂填演示值。","related":["item_residue","gear_growth","world_memory","currency_star"]},{"id":"item_shadow_yore","category":"equipment","no":"I1","title":"昔日之影","short":"归序级 · Ⅱ型主核。","body":"一枚没有登记来源的影核。它的前任使用者已从档案中除名，只留下这种先于判断的余响。","uses":["主核位。演示效果：生命稳态 +100、输出载荷 +28、校准精度 +10、概率容差 +2。","归序级是六阶中的最高级，不在第一章普通掉落池；取得途径待后续章节接入。"],"note":"名称已定；五条效果为演示占位，不是最终平衡。","related":["tier_reorder","bag_drop","bag_pack"]},{"id":"item_group_core","category":"equipment","no":"I2","title":"群序共鸣核","short":"协合级主核，可由叠格产出。","body":"由五件扩增级装备叠格得到的协合级主核。它把多组回路耦合在一起，不抢先，只让同一台机架上的部件一起响应。","uses":["主核位。演示效果：输出载荷 +13、校准精度 +5、概率容差 +2。","第一章 N10 首通奖励的随机协合级中可能掉落；也可由五件扩增级装备叠格产出。"],"note":"协合级不设型；名称与数值仍是演示占位。","related":["merge_ge","tier_synergy","bag_drop"]},{"id":"item_fading_light_balance","category":"equipment","no":"I3","title":"逝光之衡","short":"归序级 · Ⅰ型副核。","body":"那些随岁月消散的光，并未真正湮灭。它拾取时序里淡去的辉痕，以此为尺，审阅追忆、校准整条世界链路。所有游离、错位的痕迹，都将在这片余晖下接受归序的终审。","uses":["副核位。演示效果：输出载荷 +10、校准精度 +23、概率容差 +4。","归序级是六阶中的最高大阶，不在第一章普通掉落池；取得途径待后续章节接入。"],"note":"名称与介绍由用户提供；四条效果为演示占位，不是最终平衡。","related":["tier_reorder","item_shadow_yore","bag_drop"]},{"id":"item_firefly_core","category":"equipment","no":"I4","title":"萤火微核","short":"基准级主核（不设型）。","body":"设计它的人没打算让它上战场。这是一种低功率的入门主核，出厂额定只够维持机架最低限度的时序连续 —— 光从壳体缝隙里透出来，薄得像隔着一层纸的灯。","uses":["主核位。基础效果：输出载荷 +2、生命稳态 +20。","专属特效：战斗中生命 +18，第 1 回合命中率 +2%。","第一章普通随机掉落池（基准级）。"],"note":"名称与介绍由用户提供；基础数值与专属特效为演示占位。","related":["tier_baseline","bag_drop","merge_ge"]},{"id":"item_resonance_core","category":"equipment","no":"I5","title":"共鸣核","short":"扩增级主核（不设型）。","body":"一件几乎不做功的主核，只把各自跑时序的部件拉进同一个拍子。早期屏蔽不足，隔壁机架的拍子会从外壳透进来，于是它给出的第一条指令常常是 “先跟着响，再分清是谁”。","uses":["主核位。基础效果：校准精度 +5、概率容差 +1。","专属特效：命中率 +3%，暴击率 +2%。","第一章普通随机掉落池（扩增级）；也能从基准级主核叠格升阶。"],"note":"名称与介绍由用户提供；基础数值与专属特效为演示占位。","related":["tier_augment","bag_drop","merge_ge"]},{"id":"item_late_duet_core","category":"equipment","no":"I6","title":"迟鸣双腔","short":"协合级主核（不设型）。","body":"两块腔体上下叠着。上面那块是延迟腔，下面那块负责输出。灰蓝外壳，协合级刻线绕接缝一圈；线束要顺刻线方向走，反接也能通电，只是读数会跳。","uses":["主核位。基础效果：输出载荷 +9、概率容差 +2。","专属特效：战斗中攻击 +7；每场第一次暴击倍率 +18%。","N10 首通额外奖励的随机协合级之一；也能由扩增级主核叠格升阶。"],"note":"名称与介绍由用户提供；基础数值与专属特效为演示占位。","related":["tier_synergy","bag_drop","merge_ge"]},{"id":"world_memory","category":"world","no":"W2","title":"追忆","short":"长期积累的稀有记录与资源。","body":"在履职、副本与重大事件中凝结成的稀有记忆记录。它是同一份职涯档案内的长期积累，也是高阶兑换与权限的凭证。","uses":["累计追忆：历史获得总量，决定资格与装备位解锁。","可用追忆：尚未花掉的部分，用于追忆晶序等消耗。"],"note":"累计追忆只增不减；花掉可用追忆不会降低累计。","related":["currency_dual"]},{"id":"bag_pack","category":"bag","no":"B1","title":"背包","short":"收纳战前道具与副本掉落装备。","body":"背包是战前道具与掉落装备的归集处。它显示战前道具卡、下一场补给、当前持有的装备与最近掉落。初始没有任何装备，掉落会进入背包和装备页。","uses":["点击任意战前道具卡，打开详情查看等级、介绍与作用。","点击战利品里的装备条，跳到装备页查看该装备详情。","下一场补给：已使用的道具会在这里列出，下一次关卡战斗带入。"],"note":"样机重置行动会保留已经掉进背包的装备与已用道具；完整 reset 才恢复初始。","related":["bag_supply","bag_drop","item_shadow_yore"]},{"id":"bag_supply","category":"bag","no":"B2","title":"战前道具","short":"只在下一场关卡战斗生效的补给。","body":"在背包详情中使用一件道具会扣 1 件，进入下一场补给；它只在下一次关卡战斗生效。同一场同种道具只带一份，不同道具可以同时准备。","uses":["余息针剂：生命稳态 +120。","折光贴片：校准精度 +5。","回环凝胶：缓冲基线 +4。"],"note":"点「进入战斗」自动开打的瞬间清空准备并正式生效；还没进入战斗时准备仍在。效果不改人物永久属性。","related":["bag_pack","bag_item_tier","expedition_node"]},{"id":"bag_item_tier","category":"bag","no":"B3","title":"道具等级","short":"道具与装备共用六大阶；基准到协合不分型。","body":"道具等级沿用六大阶（基准级、扩增级、协合级、锐锋级、枢核级、归序级），作为稀有度、获取门槛与效果强弱的标示。基准级、扩增级、协合级不设Ⅰ/Ⅱ/Ⅲ型；从锐锋级起才分型。道具不能叠格。","uses":["当前三种道具：余息针剂 基准级；折光贴片 基准级；回环凝胶 扩增级。三者均不设型。","背包道具卡与详情弹窗都同时显示大阶与等阶刻度；锐锋级起才会另显示Ⅰ/Ⅱ/Ⅲ型。"],"note":"当前分级是演示值，不是最终数值。","related":["bag_supply","tier_baseline","tier_augment"]},{"id":"bag_drop","category":"bag","no":"B4","title":"装备掉落","short":"每次通关必掉 1 件：基准级 80% / 扩增级 20%。","body":"副本关卡确认战果后，每次必掉 1 件装备。先独立随机大阶（基准级 80% / 扩增级 20%），再在本级里随机具体装备；可能重复，不按顺序。N10 旧锅炉房首通额外给 1 件随机协合级。","uses":["第一章 (N01–N10) 常驻掉落只有基准级与扩增级，协合级及以上不在普通掉落池。","同级内各件等概率；同一件会重复，重复件用于升星、叠格与分解。","关卡胜利但未确认、或中途关闭，不会掉落装备。","初始库存为空，所有装备只能通过副本掉落获得；每次通关还另给该关星筹。N10 首通额外随机协合级 1 件。"],"note":"80% / 20% 与同级等概率是当前演示值；没有保底、没有顺序、没有“下一件”。","related":["bag_pack","item_shadow_yore","tier_baseline","tier_augment"]},{"id":"expedition_dossier","category":"expedition","no":"X1","title":"副本","short":"直线排列的十个关卡。","body":"当前副本是《第九区 · 铁人叛乱》，共 10 关。关卡按顺序逐关解锁，点开一关只显示这一关。","uses":["初始只开放 N01；通关一关后才解锁下一关。","点关卡查看对手、敌方战技与掉落，再进入关卡战斗。","通完 N10 旧锅炉房即十关全部通关。"],"note":"关卡名、对手与数值都是结构试排，不是剧情正文或最终平衡。","related":["expedition_node","currency_star"]},{"id":"expedition_node","category":"expedition","no":"X2","title":"关卡战斗","short":"自动战斗；进入关卡后自动打完。","body":"副本按顺序一关一关打。点开一个关卡只显示这一关；点「进入战斗」后，系统按当前装备的属性快照自动完成整场：每场自动使用全部预判次数，其余普通出手。没有手动三行动。胜利后还要点「确认战果」，这一关才会通关并解锁下一关。","uses":["命中率 = 40% + (校准精度 − 偏移余量) ÷ 2，限制 15–95%；机动幅值高者先结算。","伤害 = 输出载荷 − 对方缓冲基线；暴击率 = 基础 5% + 概率容差 × 2%，暴击伤害 ×1.5。","预判：每场自动用 2 次，命中率 +12，命中后伤害 ×1.25 并打断蓄势。"],"note":"失败、未确认或中途关闭都不会完成关卡；跨关卡损耗与疗养未接入。","related":["expedition_dossier","hp","output","calibration"]},{"id":"currency_star","category":"expedition","no":"X3","title":"星筹","short":"通用货币。","body":"星筹是蓝星联合指挥部体系里的通用结算单位。它用于常规周转与之后的商店、物价表、采购等支出；当前样机主要验证副本关卡酬劳入账。","uses":["当前来源：副本关卡胜利并确认战果后的星筹酬劳。","不充值，不与追忆互兑。","样机初始余额 12,840；支出出口尚未接入。"],"note":"关卡酬劳从 80 到 320 不等，都是演示值。","related":["currency_dual","world_memory","expedition_dossier"]},{"id":"currency_dual","category":"expedition","no":"X4","title":"双货币","short":"星筹是通用货币，可用追忆是稀有货币。","body":"当前有两套货币：星筹负责通用结算，可用追忆负责稀有兑换。累计追忆与可用追忆分开计数；累计追忆只决定资格与门槛，它本身不花。","uses":["不互兑：星筹不能换追忆，追忆也不能折算回星筹。","不充值：没有真钱购买的货币。","累计追忆只增不减；可用追忆才是能花的部分。"],"note":"可用追忆作稀有货币，不再另造第三套稀有货币。","related":["currency_star","world_memory"]},{"id":"guide_onboarding","category":"guide","no":"N1","title":"入职指引","short":"首次进入自动弹出的四步上手清单。","body":"入职指引是新手进入样机时看到的目标清单。它用四步把当前循环串起来：认识装备 → 使用战前道具 → 完成并确认副本关卡 → 领取一次外勤目标奖励。","uses":["四步顺序不强制；实际操作完成后，对应项会自动打勾。","顶栏「指引 0/4」旁的计数随进度更新，可随时重开。","可用关闭按钮、遮罩或 Esc 关闭；完成后显示后续循环建议。"],"note":"自动弹窗只在页面全新载入时出现；样机内部 reset 不强行重开。","related":["bag_pack","expedition_dossier","item_shadow_yore"]}],
   "MERGE_UPGRADES": {"core_firefly":"core_resonance","core_resonance":"core_late_duet","core_late_duet":"van_core","guard_mesh":"guard_layer","sense_lens":"sense_focus","sigil_noise":"sigil_badge","b_sense":"sense_focus","b_guard":"guard_layer","b_move":"move_stride","b_sigil":"sigil_badge","b_aux":"aux_fold","aux_shituo":"syn_aux","guard_layer":"syn_guard","move_joint":"syn_move","sigil_badge":"syn_sigil","core_load":"core_synergy_iii","aux_fold":"syn_aux","move_stride":"syn_move","sense_focus":"sense_ring","core_carrier":"van_core","sense_ring":"van_sense","core_steady":"van_core","core_synergy_iii":"van_core","syn_aux":"van_aux","syn_guard":"van_guard","syn_move":"van_move","syn_sigil":"van_sigil"},
   "MERGE_TIERS": ["baseline","augment","synergy"],
   "NEXT_TIER": {"baseline":"augment","augment":"synergy","synergy":"vanguard"},
@@ -1035,9 +1032,9 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.34.0-miniprogram-read-intent-battle';
+const VERSION = 'v0.35.0-miniprogram-simple-battle-goals';
 
-const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'career', 'more', 'archive'];
+const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
   { id: 'expedition', label: '出发' },
   { id: 'character', label: '角色' },
@@ -1066,17 +1063,28 @@ const ENEMY_REBALANCE = {
   N10: { hp: 398, output: 258, buffer: 17, mobility: 25, calibration: 125, evasion: 13, tolerance: 8 }
 };
 for (const node of full.EXPEDITION.nodes) Object.assign(node.foe, ENEMY_REBALANCE[node.id]);
-const CAREER_POSITION_BY_ID = {};
-for (const pos of full.CAREER_POSITIONS) CAREER_POSITION_BY_ID[pos.id] = pos;
-const CAREER_DEPARTMENT_BY_ID = {};
-for (const dept of full.CAREER_DEPARTMENTS) CAREER_DEPARTMENT_BY_ID[dept.id] = dept;
-CAREER_DEPARTMENT_BY_ID.central = { id: 'central', name: '联合指挥部直属', focus: [], brief: '入档后的共同起点，尚未选择部门。' };
-const CAREER_TIER_NAMES = { 0: '入职', 1: '一职等', 2: '二职等', 3: '三职等' };
+
+/* v0.35.0 外勤目标：只做一件事——给下一个看得见的小目标，完成立即领星筹。 */
+const OBJECTIVE_DEFS = [
+  { id: 'first-clear', title: '初战告捷', desc: '通关任意关卡 1 次', kind: 'clearTotal', target: 1, reward: 80 },
+  { id: 'first-gear', title: '第一件装备', desc: '获得任意装备 1 件', kind: 'gearTotal', target: 1, reward: 60 },
+  { id: 'first-enhance', title: '第一次改造', desc: '强化任意装备 1 次', kind: 'enhanceCount', target: 1, reward: 60 },
+  { id: 'first-ult', title: '放个大招', desc: '累计释放大招 1 次', kind: 'ultTotal', target: 1, reward: 50 },
+  { id: 'clears-three', title: '轻车熟路', desc: '累计通关 3 次', kind: 'clearTotal', target: 3, reward: 150 },
+  { id: 'node-N03', title: '熔铸工坊', desc: '通关 N03 熔铸工坊', kind: 'nodeDone', target: 1, nodeId: 'N03', reward: 200 },
+  { id: 'node-N10', title: '第九区结案', desc: '通关 N10 铁骸权柄', kind: 'nodeDone', target: 1, nodeId: 'N10', reward: 500 }
+];
 
 const BATTLE_MAX_ROUNDS = 12;
 const BATTLE_ENERGY_MAX = 3;
 const BATTLE_ULT_PLAYER_MULT = 2.5;
 const BATTLE_ULT_FOE_FALLBACK = 1.55;
+const BATTLE_DAMAGE_REDUCTION_MAX = 0.45;
+
+function battleDamageAfterReduction(amount, gear) {
+  const reduction = Math.max(0, Math.min(BATTLE_DAMAGE_REDUCTION_MAX, (gear && gear.damageReductionBonus) || 0));
+  return Math.max(1, Math.ceil(amount * (1 - reduction)));
+}
 const BATTLE_PRECOG_CHARGES = 2;
 const BATTLE_PRECOG_BONUS = 12;
 const BATTLE_PRECOG_MULT = 1.25;
@@ -1120,7 +1128,7 @@ function emptyGearMods() {
   return {
     attackBonus: 0, hpBonus: 0, hitChanceBonus: 0, critChanceBonus: 0,
     firstRoundHit: 0, firstRoundCrit: 0, firstCritDamageBonus: 0,
-    guardReductionBonus: 0, firstUltBonus: 0, missRecoveryHitBonus: 0
+    damageReductionBonus: 0, firstUltBonus: 0, missRecoveryHitBonus: 0
   };
 }
 
@@ -1153,10 +1161,11 @@ function createDemoState() {
     bag: { consumables: Object.assign({}, full.INITIAL_CONSUMABLES), prepared: [] },
     expedition: { selectedNode: 'N01', done: [], clears: {} },
     expeditionPane: 'list',
-    career: { positionId: 'entry', selectedPositionId: 'entry', departmentId: 'central', history: [] },
+    objectives: { claimed: [] },
+    tally: { ultUses: 0 },
     morePane: 'hub',
     codex: { category: 'attributes', query: '', entryId: 'hp' },
-    tutorial: { flags: { equipment: false, item: false, node: false, career: false } },
+    tutorial: { flags: { equipment: false, item: false, node: false, objective: false } },
     ledger: [],
     battle: null,
     autoBattle: false,
@@ -1190,11 +1199,12 @@ function createFreshState() {
   state.bag.consumables = Object.assign({}, full.INITIAL_CONSUMABLES);
   state.bag.prepared = [];
   state.expedition = { selectedNode: 'N01', done: [], clears: {} };
-  state.career = { positionId: 'entry', selectedPositionId: 'entry', departmentId: 'central', history: [] };
+  state.objectives = { claimed: [] };
+  state.tally = { ultUses: 0 };
   state.ledger = [];
   state.battle = null;
   state.reward = null;
-  state.tutorial.flags = { equipment: false, item: false, node: false, career: false };
+  state.tutorial.flags = { equipment: false, item: false, node: false, objective: false };
   state.merge = { tier: 'baseline', selected: [], lastResult: null, rolls: 0 };
   return state;
 }
@@ -1399,11 +1409,12 @@ function buildView(state) {
   const selected = state.selectedItem ? ITEM_BY_ID[state.selectedItem] : null;
   const detail = buildDetail(state, totals, selected);
   const filterSlot = state.filter === 'all' ? null : SLOT_BY_ID[state.filter];
+  const objectiveView = buildObjectiveView(state);
 
   const charTabs = [
     { id: 'stats', label: '属性', meta: '7 项', active: state.characterPane === 'stats' },
     { id: 'loadout', label: '配装', meta: '已开启 ' + unlockedCount + ' / ' + SLOTS.length, active: state.characterPane === 'loadout' },
-    { id: 'career', label: '职阶', meta: buildCareerView(state).current.title, active: state.characterPane === 'career' }
+    { id: 'objective', label: '目标', meta: objectiveView.claimableCount > 0 ? '可领 ' + objectiveView.claimableCount : objectiveView.claimedCount + ' / ' + objectiveView.total, active: state.characterPane === 'objective' }
   ];
   const equipTabs = [
     { id: 'slots', label: '装备位', meta: unlockedCount + ' / ' + SLOTS.length, active: state.equipPane === 'slots' },
@@ -1411,11 +1422,11 @@ function buildView(state) {
     { id: 'detail', label: '详情', meta: selected ? selected.name : '未选择', active: state.equipPane === 'detail' }
   ];
   const archiveTabs = [
-    { id: 'codex', label: '智库', meta: '41 条', active: state.morePane === 'codex' },
+    { id: 'codex', label: '智库', meta: full.CODEX_ENTRIES.length + ' 条', active: state.morePane === 'codex' },
     { id: 'guide', label: '指引', meta: '4 步', active: state.morePane === 'guide' },
     { id: 'ledger', label: '账簿', meta: '收支', active: state.morePane === 'ledger' }
   ];
-  const activeZone = state.mainView === 'equipment' || state.mainView === 'bag' ? 'more' : state.mainView === 'career' ? 'character' : state.mainView;
+  const activeZone = state.mainView === 'equipment' || state.mainView === 'bag' ? 'more' : state.mainView;
   let battleForView = null;
   if (state.battle) {
     const battle = state.battle;
@@ -1427,27 +1438,21 @@ function buildView(state) {
     const playerEnergy = typeof event.playerEnergy === 'number' ? event.playerEnergy : player.energy;
     const foeEnergy = typeof event.foeEnergy === 'number' ? event.foeEnergy : foe.energy;
     const foeCharging = typeof event.foeCharging === 'boolean' ? event.foeCharging : Boolean(foe.charging);
-    const foeShield = typeof event.foeShield === 'number' ? event.foeShield : (foe.shield || 0);
-    const foeBreak = typeof event.foeBreak === 'number' ? event.foeBreak : (foe.break || 0);
-    const foeBroken = typeof event.foeBroken === 'boolean' ? event.foeBroken : Boolean(foe.broken);
-    const playerGuarding = typeof event.playerGuarding === 'boolean' ? event.playerGuarding : Boolean(player.guarding);
-    const playerHitDown = typeof event.playerHitDown === 'number' ? event.playerHitDown : (player.hitDown || 0);
     const autoMode = Boolean(state.autoBattle);
     const awaitingAction = Boolean(battle.awaitingAction);
+    let actionPrompt = '点「普攻」，攒能量。';
+    if (autoMode) actionPrompt = '省心自动会替你出招。';
+    else if (foeCharging) actionPrompt = playerEnergy >= player.energyMax ? '对手在准备大招 · 现在点大招能打断它！' : '对手在准备大招 · 先攒满 3 格能量！';
+    else if (playerEnergy >= player.energyMax) actionPrompt = '能量满了 · 点「放大招！」。';
     const shownEvent = awaitingAction ? Object.assign({}, event, {
       kind: 'turn', side: 'player', label: '你的回合', round: battle.round,
-      text: autoMode ? '对手下一手已经亮了 · 省心自动会替你出手。' : '对手下一手已经亮了 · 选普攻、格挡，还是大招？',
-      damage: 0, shieldAbsorbed: 0, pauseMs: 420
+      text: actionPrompt, damage: 0, pauseMs: 420
     }) : event;
-    const hitAmount = (shownEvent.damage || 0) + (shownEvent.shieldAbsorbed || 0);
+    const hitAmount = shownEvent.damage || 0;
     const hitSide = hitAmount > 0 ? (shownEvent.side === 'player' ? 'foe' : 'player') : '';
     const step = battle.step || 0;
     const pips = (energy) => [1, 2, 3].map((id) => ({ id, on: id <= energy }));
-    const breakPips = () => Array.from({ length: battle.foeBreakMax || 4 }, (_, index) => ({ id: index + 1, on: index + 1 <= foeBreak }));
-    const foeIntent = getBattleFoeIntent(battle, event);
-    const canGuard = awaitingAction && !battle.outcome && playerEnergy >= 1 && !playerGuarding;
     const canUlt = awaitingAction && !battle.outcome && playerEnergy >= player.energyMax;
-    const gearForView = equippedGearMods(state.equipped);
     battleForView = Object.assign({}, battle, {
       step,
       totalSteps: battle.history.length,
@@ -1460,31 +1465,21 @@ function buildView(state) {
       awaitingAction,
       autoMode,
       foeCharging,
-      foeBroken,
       playerEnergyPips: pips(playerEnergy),
       foeEnergyPips: pips(foeEnergy),
-      foeBreakPips: breakPips(),
-      foeIntent,
-      canGuard,
       canUlt,
-      guardReductionPct: Math.round(battleGuardReduction(gearForView) * 100),
       hitSide,
-      strikeFx: shownEvent.kind === 'strike' ? [{ key: step, side: shownEvent.side, heavy: shownEvent.strikeKind === 'ult' || shownEvent.strikeKind === 'heavy' }] : [],
+      strikeFx: shownEvent.kind === 'strike' ? [{ key: step, side: shownEvent.side, heavy: shownEvent.strikeKind === 'ult' }] : [],
       hitBurst: hitSide ? [{ key: step, damage: hitAmount, label: event.label, side: hitSide }] : [],
       player: Object.assign({}, player, {
         hp: playerHp,
         energy: playerEnergy,
-        guarding: playerGuarding,
-        hitDown: playerHitDown,
         hpPct: player.hpMax ? Math.max(0, Math.min(100, Math.round(playerHp / player.hpMax * 100))) : 0
       }),
       foe: Object.assign({}, foe, {
         hp: foeHp,
         energy: foeEnergy,
         charging: foeCharging,
-        shield: foeShield,
-        break: foeBreak,
-        broken: foeBroken,
         hpPct: foe.hpMax ? Math.max(0, Math.min(100, Math.round(foeHp / foe.hpMax * 100))) : 0
       })
     });
@@ -1495,7 +1490,7 @@ function buildView(state) {
     characterPane: state.characterPane,
     equipPane: state.equipPane,
     mainNav: MAIN_NAV.map((item) => Object.assign({}, item, { active: activeZone === item.id })),
-    subTabs: state.mainView === 'character' || state.mainView === 'career' ? charTabs
+    subTabs: state.mainView === 'character' ? charTabs
       : state.mainView === 'equipment' ? equipTabs
       : state.mainView === 'archive' ? archiveTabs : [],
     attrs,
@@ -1517,7 +1512,7 @@ function buildView(state) {
     walletText: String(state.star).replace(/\B(?=(\d{3})+(?!\d))/g, ','),
     bagView: buildBagView(state),
     expeditionView: buildExpeditionView(state),
-    careerView: buildCareerView(state),
+    objectiveView,
     morePane: state.morePane,
     codexView: buildCodexView(state),
     guideView: buildGuideView(state),
@@ -1544,7 +1539,7 @@ function setMainView(state, view) {
 }
 
 function setCharacterPane(state, pane) {
-  if (pane === 'stats' || pane === 'loadout' || pane === 'career') state.characterPane = pane;
+  if (pane === 'stats' || pane === 'loadout' || pane === 'objective') state.characterPane = pane;
   return state;
 }
 
@@ -1600,7 +1595,7 @@ function showAllItems(state) {
 }
 
 /* ============================================================
-   v0.26.0 补齐网页版的主循环入口：背包 / 副本 / 职阶 / 更多
+   v0.26.0 补齐网页版的主循环入口：背包 / 副本 / 更多
    说明：数值和关卡数据来自 full-data.js 的网页 v0.24.0 快照。
    ============================================================ */
 
@@ -1969,27 +1964,15 @@ function buildBattle(state, nodeId, rng) {
   };
 }
 
-/* v0.34.0：读招战斗。
-   普攻攒能量，同时把 4 格的破绽打出来；破绽满了对手失衡，下一手会白给。
-   3 格能量不是只能点大招：花 1 格格挡能减掉下一手的大部分伤害，花 3 格大招能打断对手的蓄势。
-   对手下一手直接写在 VS 下面：普通攻击 / 重击 / 它自己的招。省心自动默认关。 */
-
-const BATTLE_BREAK_MAX = 4;
-const BATTLE_BREAK_DAMAGE_MULT = 1.5;
-const BATTLE_ULT_BREAK_GAIN = 2;
-const BATTLE_HEAVY_FOE_MULT = 1.5;
-const BATTLE_GUARD_BASE_REDUCTION = 0.6;
-const BATTLE_GUARD_MAX_REDUCTION = 0.85;
+/* v0.35.0：简单能量战斗。
+   普攻或挨打攒 1 格能量；满 3 格可以点大招。对手能量满后会先亮红字，
+   这一手你可以用 3 格大招打断它；不打断，下一手它就放出自己的大招。 */
 
 function battleSnapshot(battle) {
   return {
     playerHp: battle.player.hp, foeHp: battle.foe.hp,
     playerEnergy: battle.player.energy, foeEnergy: battle.foe.energy,
-    foeCharging: Boolean(battle.foe.charging),
-    foeShield: battle.foe.shield || 0, foeBreak: battle.foe.break || 0,
-    foeBroken: Boolean(battle.foe.broken), skipFoeTurn: Boolean(battle.skipFoeTurn),
-    playerGuarding: Boolean(battle.player.guarding), playerHitDown: battle.player.hitDown || 0,
-    round: battle.round
+    foeCharging: Boolean(battle.foe.charging), round: battle.round
   };
 }
 
@@ -2012,33 +1995,9 @@ function battlePlayerIsNext(battle) {
   return battle.turnIndex === 0 ? battle.playerFirst : !battle.playerFirst;
 }
 
-function battleGuardReduction(gear) {
-  const bonus = gear && typeof gear.guardReductionBonus === 'number' ? gear.guardReductionBonus : 0;
-  return Math.min(BATTLE_GUARD_MAX_REDUCTION, BATTLE_GUARD_BASE_REDUCTION + bonus);
-}
-
 function battleAddFoeEnergy(battle) {
   const foe = battle.foe;
   foe.energy = Math.min(foe.energyMax, foe.energy + 1);
-}
-
-function getBattleFoeIntent(battle, snapshot) {
-  const snap = snapshot || battleSnapshot(battle);
-  if (snap.skipFoeTurn) return { kind: 'skip', label: '失衡 · 这手动不了', warning: '' };
-  if (snap.foeCharging) {
-    const name = battle.foeUltName;
-    if (battle.foeTacticKind === 'shield') return { kind: 'shield', label: '护板「' + name + '」', warning: '对手要使出「' + name + '」！' };
-    if (battle.foeTacticKind === 'interference') return { kind: 'interference', label: '干扰「' + name + '」', warning: '对手要使出「' + name + '」！' };
-    return { kind: 'charge', label: '大招「' + name + '」', warning: '对手要放大招啦！' };
-  }
-  if (snap.foeEnergy >= battle.foe.energyMax) {
-    const name = battle.foeUltName;
-    if (battle.foeTacticKind === 'shield') return { kind: 'prep', label: '准备护板「' + name + '」', warning: '对手要使出「' + name + '」！' };
-    if (battle.foeTacticKind === 'interference') return { kind: 'prep', label: '准备干扰「' + name + '」', warning: '对手要使出「' + name + '」！' };
-    return { kind: 'prep', label: '准备大招「' + name + '」', warning: '对手要放大招啦！' };
-  }
-  if (snap.foeEnergy === battle.foe.energyMax - 1) return { kind: 'heavy', label: '重击', warning: '重击来了 · 格挡能全挡下' };
-  return { kind: 'normal', label: '普通攻击', warning: '' };
 }
 
 function createEnergyBattle(state, node, rng) {
@@ -2058,12 +2017,11 @@ function createEnergyBattle(state, node, rng) {
     output: totals.output + prep.output + gear.attackBonus, buffer: totals.buffer + prep.buffer,
     mobility: totals.mobility + prep.mobility, calibration: totals.calibration + prep.calibration,
     evasion: totals.evasion + prep.evasion, tolerance: totals.tolerance + prep.tolerance,
-    energy: 0, energyMax: BATTLE_ENERGY_MAX, guarding: false, hitDown: 0
+    energy: 0, energyMax: BATTLE_ENERGY_MAX
   };
   player.hp = player.hpMax;
   const foe = Object.assign({}, node.foe, {
-    hpMax: node.foe.hp, hp: node.foe.hp, energy: 0, energyMax: BATTLE_ENERGY_MAX,
-    charging: false, break: 0, broken: false, shield: 0
+    hpMax: node.foe.hp, hp: node.foe.hp, energy: 0, energyMax: BATTLE_ENERGY_MAX, charging: false
   });
   const tactic = full.FOE_TACTICS[node.id] || null;
   const battle = {
@@ -2072,17 +2030,9 @@ function createEnergyBattle(state, node, rng) {
     playerFirst: player.mobility >= foe.mobility,
     round: 1, turnIndex: 0,
     outcome: null, awaitingAction: false, pending: [], history: [], step: 0,
-    stats: {
-      normalAttacks: 0, critHits: 0, foeCritHits: 0, ultUses: 0, interrupts: 0, gearTriggers: 0,
-      guards: 0, perfectGuards: 0, breaks: 0, exploits: 0
-    },
-    foeUltName: tactic && tactic.name ? tactic.name : '重击',
+    stats: { critHits: 0, foeCritHits: 0, ultUses: 0, interrupts: 0, gearTriggers: 0 },
+    foeUltName: tactic && tactic.name ? tactic.name : '大招',
     foeUltMult: tactic && tactic.mult ? tactic.mult : BATTLE_ULT_FOE_FALLBACK,
-    foeTacticKind: tactic && tactic.kind ? tactic.kind : 'charge',
-    foeTacticRatio: tactic && typeof tactic.ratio === 'number' ? tactic.ratio : 0.15,
-    foeTacticAmount: tactic && typeof tactic.amount === 'number' ? tactic.amount : 15,
-    foeBreakMax: BATTLE_BREAK_MAX,
-    skipFoeTurn: false,
     missRecoveryUsed: false, missRecoveryReady: false, firstCritUsed: false, firstUltBonusUsed: false,
     reachedRoundLimit: false
   };
@@ -2095,41 +2045,6 @@ function createEnergyBattle(state, node, rng) {
   return battle;
 }
 
-function applyBattleDamageToFoe(battle, requested) {
-  const foe = battle.foe;
-  const beforeHp = foe.hp;
-  const shieldBefore = foe.shield || 0;
-  const absorbed = Math.min(shieldBefore, requested);
-  foe.shield = shieldBefore - absorbed;
-  const remaining = requested - absorbed;
-  foe.hp = Math.max(0, foe.hp - remaining);
-  return { hpDamage: beforeHp - foe.hp, absorbed: absorbed, total: absorbed + (beforeHp - foe.hp) };
-}
-
-function gainBattleBreak(battle, amount) {
-  if (battle.outcome || amount <= 0) return null;
-  const foe = battle.foe;
-  foe.break = (foe.break || 0) + amount;
-  if (foe.break < battle.foeBreakMax) return null;
-  foe.break = 0;
-  foe.broken = true;
-  battle.skipFoeTurn = true;
-  battle.stats.breaks += 1;
-  let canceledCharge = false;
-  if (foe.charging || foe.energy >= foe.energyMax) {
-    canceledCharge = Boolean(foe.charging);
-    foe.charging = false;
-    foe.energy = 0;
-    if (canceledCharge) battle.stats.interrupts += 1;
-  }
-  return { canceledCharge: canceledCharge };
-}
-
-function battleBreakText(info) {
-  if (!info) return '';
-  return info.canceledCharge ? ' 破绽打满，对手失衡，大招也被打散了。' : ' 破绽打满，对手失衡！';
-}
-
 function beginPlayerNormalAction(state) {
   const battle = state.battle;
   const gear = equippedGearMods(state.equipped);
@@ -2137,17 +2052,13 @@ function beginPlayerNormalAction(state) {
   const foe = battle.foe;
   const before = battleSnapshot(battle);
   const actionRound = battle.round;
-  let threshold = 40 + Math.round((player.calibration - foe.evasion) / 2)
+  const threshold = battleClamp(40 + Math.round((player.calibration - foe.evasion) / 2)
     + gear.hitChanceBonus + (battle.round === 1 ? gear.firstRoundHit : 0)
-    + (battle.missRecoveryReady ? gear.missRecoveryHitBonus : 0) - player.hitDown;
-  threshold = battleClamp(threshold, 15, 95);
-  const hadHitDown = player.hitDown > 0;
-  player.hitDown = 0;
+    + (battle.missRecoveryReady ? gear.missRecoveryHitBonus : 0), 15, 95);
   battle.missRecoveryReady = false;
   const strike = Object.assign({}, before, {
     kind: 'strike', side: 'player', round: battle.round, label: '你出手',
-    text: '你发动普攻 · 命中率 ' + threshold + '%' + (hadHitDown ? '（被干扰）' : ''),
-    damage: 0, pauseMs: 260, strikeKind: 'normal'
+    text: '你发动普攻 · 命中率 ' + threshold + '%', damage: 0, pauseMs: 260, strikeKind: 'normal'
   });
   battle.awaitingAction = false;
   let result;
@@ -2165,37 +2076,21 @@ function beginPlayerNormalAction(state) {
       crit = true;
       battle.stats.critHits += 1;
     }
-    const exploited = Boolean(foe.broken);
-    if (exploited) {
-      damage = Math.ceil(damage * BATTLE_BREAK_DAMAGE_MULT);
-      foe.broken = false;
-      battle.stats.exploits += 1;
-    }
-    const hit = applyBattleDamageToFoe(battle, damage);
-    battle.stats.normalAttacks += 1;
-    let breakInfo = null;
-    if (foe.hp <= 0) {
-      battle.outcome = 'victory';
-    } else {
+    const beforeHp = foe.hp;
+    foe.hp = Math.max(0, foe.hp - damage);
+    const dealt = beforeHp - foe.hp;
+    if (foe.hp > 0) {
       battleAddFoeEnergy(battle);
-      if (foe.hp > 0) breakInfo = gainBattleBreak(battle, crit ? 2 : 1);
+    } else {
+      battle.outcome = 'victory';
     }
     player.energy = Math.min(player.energyMax, player.energy + 1);
-    const label = hit.hpDamage > 0 ? (crit ? '暴击' : '命中') : (hit.absorbed > 0 ? '护盾挡住' : '命中');
-    const parts = [];
-    if (exploited) parts.push('打中破绽！');
-    if (hit.hpDamage > 0) {
-      parts.push((crit ? '暴击！' : '打中了！') + '造成 ' + hit.hpDamage + ' 点伤害');
-      if (hit.absorbed > 0) parts.push('护盾吸收了 ' + hit.absorbed + ' 点伤害');
-    } else if (hit.absorbed > 0) {
-      parts.push((crit ? '暴击！' : '') + '护盾吸收了 ' + hit.absorbed + ' 点伤害');
-    }
-    const text = parts.join(' · ') + battleBreakText(breakInfo) + (exploited ? ' 这一手 +50%。' : '');
     if (!battle.outcome) finishBattleActorTurn(battle);
     result = Object.assign({}, battleSnapshot(battle), {
       kind: crit ? 'crit' : 'hit', side: 'player', round: actionRound,
-      label: label, text: text, damage: hit.hpDamage, shieldAbsorbed: hit.absorbed,
-      breakTriggered: Boolean(breakInfo), exploited: exploited, pauseMs: crit ? 760 : 600
+      label: crit ? '暴击' : '命中',
+      text: (crit ? '暴击！' : '打中了！') + '造成 ' + dealt + ' 点伤害',
+      damage: dealt, pauseMs: crit ? 760 : 620
     });
   } else {
     let missText = '普攻打空了！';
@@ -2209,33 +2104,11 @@ function beginPlayerNormalAction(state) {
     if (!battle.outcome) finishBattleActorTurn(battle);
     result = Object.assign({}, battleSnapshot(battle), {
       kind: 'miss', side: 'player', round: actionRound, label: '没打中',
-      text: missText, damage: 0, shieldAbsorbed: 0, pauseMs: 620
+      text: missText, damage: 0, pauseMs: 620
     });
   }
   showBattleBeat(battle, strike);
   battle.pending.push(result);
-  return { ok: true, msg: '' };
-}
-
-function useBattleGuard(state) {
-  const battle = state.battle;
-  const player = battle.player;
-  const gear = equippedGearMods(state.equipped);
-  const reduction = Math.round(battleGuardReduction(gear) * 100);
-  const before = battleSnapshot(battle);
-  player.energy -= 1;
-  player.guarding = true;
-  battle.awaitingAction = false;
-  battle.stats.guards += 1;
-  const intent = getBattleFoeIntent(battle, before);
-  const perfectHint = intent.kind === 'heavy' ? ' 对手下一手是重击：完美格挡可完全挡下。' : '';
-  const event = Object.assign({}, battleSnapshot(battle), {
-    kind: 'guard', side: 'player', round: battle.round, label: '格挡',
-    text: '你摆好格挡架势 · 下一手受到的伤害降低 ' + reduction + '%。' + perfectHint,
-    damage: 0, pauseMs: 480
-  });
-  if (!battle.outcome) finishBattleActorTurn(battle);
-  showBattleBeat(battle, event);
   return { ok: true, msg: '' };
 }
 
@@ -2245,10 +2118,9 @@ function useBattleUlt(state) {
   const player = battle.player;
   const foe = battle.foe;
   const before = battleSnapshot(battle);
-  const ultRound = battle.currentEvent && battle.currentEvent.round ? battle.currentEvent.round : battle.round;
-  const wasCharging = Boolean(foe.charging);
-  const wasThreat = wasCharging || foe.energy >= foe.energyMax;
-  const wasBroken = Boolean(foe.broken);
+  const ultRound = battle.currentEvent && typeof battle.currentEvent.round === 'number'
+    ? battle.currentEvent.round : battle.round;
+  const wasThreat = Boolean(foe.charging || foe.energy >= foe.energyMax);
   battle.awaitingAction = false;
   player.energy = 0;
   let damage = Math.ceil(Math.max(1, player.output - foe.buffer) * BATTLE_ULT_PLAYER_MULT);
@@ -2257,37 +2129,28 @@ function useBattleUlt(state) {
     battle.stats.gearTriggers += 1;
     damage = Math.ceil(damage * (1 + gear.firstUltBonus / 100));
   }
-  if (wasBroken) {
-    damage = Math.ceil(damage * BATTLE_BREAK_DAMAGE_MULT);
-    foe.broken = false;
-    battle.stats.exploits += 1;
-  }
-  const hit = applyBattleDamageToFoe(battle, damage);
-  battle.stats.ultUses += 1;
-  let breakInfo = null;
+  const beforeHp = foe.hp;
+  foe.hp = Math.max(0, foe.hp - damage);
+  const dealt = beforeHp - foe.hp;
   if (wasThreat) {
     foe.charging = false;
     foe.energy = 0;
     battle.stats.interrupts += 1;
   }
+  battle.stats.ultUses += 1;
+  state.tally = state.tally || { ultUses: 0 };
+  state.tally.ultUses = (state.tally.ultUses || 0) + 1;
   if (foe.hp <= 0) battle.outcome = 'victory';
-  else breakInfo = gainBattleBreak(battle, BATTLE_ULT_BREAK_GAIN);
-  const parts = [];
-  if (wasThreat) parts.push('打断成功！');
-  if (wasBroken) parts.push('击中破绽！');
-  if (hit.hpDamage > 0) parts.push('大招造成 ' + hit.hpDamage + ' 点伤害');
-  if (hit.absorbed > 0) parts.push('护盾吸收了 ' + hit.absorbed + ' 点伤害');
-  const text = parts.join(' · ') + battleBreakText(breakInfo) + (wasBroken ? ' 这一手 +50%。' : '');
-  if (!battle.outcome) finishBattleActorTurn(battle);
+  const text = (wasThreat ? '打断成功！' : '') + '大招命中，造成 ' + dealt + ' 点伤害';
   const strike = Object.assign({}, before, {
     kind: 'strike', side: 'player', round: ultRound, label: '大招',
     text: wasThreat ? '大招出手 · 打断它！' : '大招来了！', damage: 0, pauseMs: 360, strikeKind: 'ult'
   });
   const result = Object.assign({}, battleSnapshot(battle), {
     kind: 'ult', side: 'player', round: ultRound, label: '大招',
-    text: text, damage: hit.hpDamage, shieldAbsorbed: hit.absorbed,
-    breakTriggered: Boolean(breakInfo), pauseMs: 840
+    text: text, damage: dealt, pauseMs: 840
   });
+  if (!battle.outcome) finishBattleActorTurn(battle);
   showBattleBeat(battle, strike);
   battle.pending.push(result);
   return { ok: true, msg: '' };
@@ -2295,78 +2158,16 @@ function useBattleUlt(state) {
 
 function beginFoeBattleAction(state) {
   const battle = state.battle;
-  const gear = equippedGearMods(state.equipped);
   const player = battle.player;
   const foe = battle.foe;
-
-  if (battle.skipFoeTurn) {
-    battle.skipFoeTurn = false;
-    const skipped = Object.assign({}, battleSnapshot(battle), {
-      kind: 'skip', side: 'foe', round: battle.round, label: '失衡',
-      text: '对手失去平衡，这一手动不了。轮到你了。', damage: 0, pauseMs: 760
-    });
-    finishBattleActorTurn(battle);
-    showBattleBeat(battle, skipped);
-    return;
-  }
-
+  const gear = equippedGearMods(state.equipped);
   const before = battleSnapshot(battle);
-  if (!foe.charging && foe.energy >= foe.energyMax) {
-    foe.charging = true;
-    const prepared = Object.assign({}, battleSnapshot(battle), {
-      kind: 'charge', side: 'foe', round: battle.round, label: '准备出招',
-      text: '对手正在准备「' + battle.foeUltName + '」 · 下一手才会用出来。', damage: 0, pauseMs: 680
-    });
-    finishBattleActorTurn(battle);
-    showBattleBeat(battle, prepared);
-    return;
-  }
-  const intent = getBattleFoeIntent(battle, before);
-  if (foe.broken) foe.broken = false;
-  const guarding = Boolean(player.guarding);
-  const reduction = battleGuardReduction(gear);
 
   if (foe.charging) {
     foe.charging = false;
     foe.energy = 0;
-    if (battle.foeTacticKind === 'shield') {
-      const gain = Math.max(1, Math.round(foe.hpMax * battle.foeTacticRatio));
-      foe.shield = Math.min(foe.hpMax, (foe.shield || 0) + gain);
-      const strike = Object.assign({}, before, {
-        kind: 'strike', side: 'foe', round: battle.round, label: '护板',
-        text: '「' + battle.foeUltName + '」来了！', damage: 0, pauseMs: 360, strikeKind: 'special'
-      });
-      const result = Object.assign({}, battleSnapshot(battle), {
-        kind: 'shield', side: 'foe', round: battle.round, label: '护盾',
-        text: '「' + battle.foeUltName + '」：对手架起 ' + gain + ' 点护盾。', damage: 0, shieldAbsorbed: 0, pauseMs: 760
-      });
-      finishBattleActorTurn(battle);
-      showBattleBeat(battle, strike);
-      battle.pending.push(result);
-      return;
-    }
-    if (battle.foeTacticKind === 'interference') {
-      const amount = Math.max(1, battle.foeTacticAmount);
-      player.hitDown = Math.min(50, (player.hitDown || 0) + amount);
-      const strike = Object.assign({}, before, {
-        kind: 'strike', side: 'foe', round: battle.round, label: '干扰',
-        text: '「' + battle.foeUltName + '」来了！', damage: 0, pauseMs: 360, strikeKind: 'special'
-      });
-      const result = Object.assign({}, battleSnapshot(battle), {
-        kind: 'interference', side: 'foe', round: battle.round, label: '干扰',
-        text: '「' + battle.foeUltName + '」：你的下一次普攻命中率 −' + amount + '%。', damage: 0, pauseMs: 760
-      });
-      finishBattleActorTurn(battle);
-      showBattleBeat(battle, strike);
-      battle.pending.push(result);
-      return;
-    }
-    let damage = Math.ceil(Math.max(1, foe.output - player.buffer) * battle.foeUltMult);
-    player.guarding = false;
-    if (guarding) {
-      const blocked = Math.ceil(damage * reduction);
-      damage = Math.max(1, damage - blocked);
-    }
+    const base = Math.max(1, foe.output - player.buffer);
+    const damage = battleDamageAfterReduction(Math.ceil(base * battle.foeUltMult), gear);
     const beforeHp = player.hp;
     player.hp = Math.max(0, player.hp - damage);
     const dealt = beforeHp - player.hp;
@@ -2377,8 +2178,7 @@ function beginFoeBattleAction(state) {
     });
     const result = Object.assign({}, battleSnapshot(battle), {
       kind: 'ult', side: 'foe', round: battle.round, label: '大招',
-      text: '「' + battle.foeUltName + '」命中，' + (guarding ? '格挡后只受 ' : '你受到 ') + dealt + ' 点伤害。',
-      damage: dealt, shieldAbsorbed: 0, pauseMs: 820
+      text: '「' + battle.foeUltName + '」命中，你受到 ' + dealt + ' 点伤害。', damage: dealt, pauseMs: 820
     });
     if (!battle.outcome) finishBattleActorTurn(battle);
     showBattleBeat(battle, strike);
@@ -2386,63 +2186,54 @@ function beginFoeBattleAction(state) {
     return;
   }
 
-  const heavy = intent.kind === 'heavy';
-  const actionRound = battle.round;
-  player.guarding = false;
+  if (foe.energy >= foe.energyMax) {
+    foe.charging = true;
+    const prepared = Object.assign({}, battleSnapshot(battle), {
+      kind: 'charge', side: 'foe', round: battle.round, label: '准备大招',
+      text: '对手正在准备「' + battle.foeUltName + '」 · 下回合放大招。', damage: 0, pauseMs: 680
+    });
+    finishBattleActorTurn(battle);
+    showBattleBeat(battle, prepared);
+    return;
+  }
+
   const threshold = battleClamp(40 + Math.round((foe.calibration - player.evasion) / 2), 15, 95);
   const strike = Object.assign({}, before, {
-    kind: 'strike', side: 'foe', round: battle.round, label: heavy ? '重击' : '对手出手',
-    text: (heavy ? '对手发动重击' : '对手发动攻击') + ' · 命中率 ' + threshold + '%',
-    damage: 0, pauseMs: 300, strikeKind: heavy ? 'heavy' : 'normal'
+    kind: 'strike', side: 'foe', round: battle.round, label: '对手出手',
+    text: '对手发动攻击 · 命中率 ' + threshold + '%', damage: 0, pauseMs: 280, strikeKind: 'normal'
   });
   const roll = battleRoll(battle.rngFn);
   let result;
   if (roll <= threshold) {
-    let base = Math.max(1, foe.output - player.buffer);
-    if (heavy) base = Math.ceil(base * BATTLE_HEAVY_FOE_MULT);
+    const base = Math.max(1, foe.output - player.buffer);
     const critChance = battleClamp(BATTLE_CRIT_BASE + foe.tolerance * BATTLE_CRIT_PER_TOLERANCE, 5, 60);
     const crit = battleRoll(battle.rngFn) <= critChance;
-    let damage = Math.ceil(base * (crit ? BATTLE_CRIT_MULT : 1));
-    let perfect = false;
-    if (guarding) {
-      if (heavy) {
-        damage = 0;
-        perfect = true;
-        battle.stats.perfectGuards += 1;
-      } else {
-        const blocked = Math.ceil(damage * reduction);
-        damage = Math.max(1, damage - blocked);
-      }
-    }
+    const damage = battleDamageAfterReduction(Math.ceil(base * (crit ? BATTLE_CRIT_MULT : 1)), gear);
     const beforeHp = player.hp;
     player.hp = Math.max(0, player.hp - damage);
     const dealt = beforeHp - player.hp;
     if (crit) battle.stats.foeCritHits += 1;
     if (player.hp <= 0) battle.outcome = 'defeat';
-    let breakInfo = null;
+    if (!battle.outcome) player.energy = Math.min(player.energyMax, player.energy + (dealt > 0 ? 1 : 0));
     if (!battle.outcome) {
-      if (dealt > 0) player.energy = Math.min(player.energyMax, player.energy + 1);
       battleAddFoeEnergy(battle);
-      if (perfect) breakInfo = gainBattleBreak(battle, 1);
+      if (foe.energy >= foe.energyMax) foe.charging = true;
+      finishBattleActorTurn(battle);
     }
-    const label = perfect ? '完美格挡' : crit ? '暴击' : heavy ? '重击' : '命中';
-    let text;
-    if (perfect) text = '完美格挡！重击被全部挡下。';
-    else if (guarding) text = (crit ? '暴击！' : '') + '格挡后只受 ' + dealt + ' 点伤害。';
-    else text = (crit ? '暴击！' : '') + '你受到 ' + dealt + ' 点伤害。';
-    text += battleBreakText(breakInfo);
-    if (!battle.outcome) finishBattleActorTurn(battle);
     result = Object.assign({}, battleSnapshot(battle), {
-      kind: perfect ? 'guard' : crit ? 'crit' : 'hit', side: 'foe', round: actionRound,
-      label: label, text: text, damage: dealt, shieldAbsorbed: 0,
-      perfectGuard: perfect, breakTriggered: Boolean(breakInfo), pauseMs: perfect ? 760 : crit ? 760 : heavy ? 680 : 620
+      kind: crit ? 'crit' : 'hit', side: 'foe', round: battle.round,
+      label: crit ? '暴击' : '命中', text: (crit ? '暴击！' : '') + '你受到 ' + dealt + ' 点伤害。',
+      damage: dealt, pauseMs: crit ? 760 : 620
     });
   } else {
-    battleAddFoeEnergy(battle);
-    if (!battle.outcome) finishBattleActorTurn(battle);
+    if (!battle.outcome) {
+      battleAddFoeEnergy(battle);
+      if (foe.energy >= foe.energyMax) foe.charging = true;
+      finishBattleActorTurn(battle);
+    }
     result = Object.assign({}, battleSnapshot(battle), {
-      kind: 'miss', side: 'foe', round: actionRound, label: '没打中',
-      text: '对手打空了，好险', damage: 0, shieldAbsorbed: 0, pauseMs: 620
+      kind: 'miss', side: 'foe', round: battle.round, label: '没打中',
+      text: '对手打空了，好险', damage: 0, pauseMs: 620
     });
   }
   showBattleBeat(battle, strike);
@@ -2477,11 +2268,6 @@ function usePlayerAction(state, action) {
   if (battle.outcome) return { ok: false, msg: '战斗已经结束。' };
   if (!battle.awaitingAction) return { ok: false, msg: '等这一手演完。' };
   if (action === 'normal') return beginPlayerNormalAction(state);
-  if (action === 'guard') {
-    if (battle.player.energy < 1) return { ok: false, msg: '能量不够，格挡要 1 格。' };
-    if (battle.player.guarding) return { ok: false, msg: '格挡已经架好了，先挡完下一手。' };
-    return useBattleGuard(state);
-  }
   if (action === 'ult') {
     if (battle.player.energy < battle.player.energyMax) return { ok: false, msg: '能量还没满 3 格。' };
     return useBattleUlt(state);
@@ -2495,20 +2281,7 @@ function usePlayerUlt(state) {
 
 function chooseAutoBattleAction(battle) {
   if (!battle || !battle.awaitingAction || battle.outcome) return null;
-  const energy = battle.player.energy;
-  const max = battle.player.energyMax;
-  if (battle.foe.charging || battle.foe.energy >= battle.foe.energyMax) {
-    if (energy >= max) return 'ult';
-    if (!battle.player.guarding && energy >= 1) return 'guard';
-    return 'normal';
-  }
-  if (battle.foe.energy === battle.foe.energyMax - 1) {
-    if (!battle.player.guarding && energy >= 1) return 'guard';
-    return 'normal';
-  }
-  if (battle.foe.broken && energy >= max) return 'ult';
-  if (energy >= max) return 'ult';
-  return 'normal';
+  return battle.player.energy >= battle.player.energyMax ? 'ult' : 'normal';
 }
 
 function autoPlayerAction(state) {
@@ -2609,106 +2382,52 @@ function setExpeditionResultClosed(state) {
   return state;
 }
 
-/* ---------- 职阶：网页 v0.24.0 的 16 职位 / 五部门规则 ---------- */
+/* ---------- v0.35.0 外勤目标：看得懂，有奖励。 ---------- */
 
-function careerCurrent(state) {
-  return CAREER_POSITION_BY_ID[state.career.positionId] || CAREER_POSITION_BY_ID.entry;
-}
-
-function careerRequirementsMet(state, position) {
-  if (!position) return false;
-  const need = full.CAREER_TIER_CLEAR[position.tier];
-  if (need && state.expedition.done.indexOf(need) === -1) return false;
-  const totals = computeTotals(state.equipped, state);
-  return Object.keys(position.attrs || {}).every((attrId) => (totals[attrId] || 0) >= position.attrs[attrId]);
-}
-
-function careerIsNextAllowed(state, position) {
-  const current = careerCurrent(state);
-  if (!position || position.id === current.id) return false;
-  if (current.tier === 0) return position.tier === 1;
-  if (position.tier === current.tier) return position.department !== current.department;
-  return position.tier === current.tier + 1;
-}
-
-function careerRequirementRows(state, position) {
-  const totals = computeTotals(state.equipped, state);
-  const need = full.CAREER_TIER_CLEAR[position.tier];
-  const rows = [];
-  if (need) rows.push({ key: 'clear-' + need, label: '通关 ' + need, value: state.expedition.done.indexOf(need) !== -1 ? '已通关' : '未通关', met: state.expedition.done.indexOf(need) !== -1 });
-  for (const attrId of Object.keys(position.attrs || {})) {
-    const value = totals[attrId] || 0;
-    rows.push({ key: attrId, label: attrLabel(attrId), value: value + ' / ' + position.attrs[attrId], met: value >= position.attrs[attrId] });
+function objectiveProgress(state, objective) {
+  const expedition = state.expedition || { done: [], clears: {} };
+  if (objective.kind === 'clearTotal') return Object.values(expedition.clears || {}).reduce((sum, value) => sum + (value || 0), 0);
+  if (objective.kind === 'gearTotal') return Object.values(state.inventory || {}).reduce((sum, value) => sum + (value || 0), 0);
+  if (objective.kind === 'enhanceCount') {
+    return Object.keys(state.growth || {}).filter((id) => state.growth[id] && state.growth[id].plus > 0).length;
   }
-  return rows;
+  if (objective.kind === 'ultTotal') return Number((state.tally && state.tally.ultUses) || 0);
+  if (objective.kind === 'nodeDone') return (expedition.done || []).indexOf(objective.nodeId) !== -1 ? 1 : 0;
+  return 0;
 }
 
-function buildCareerView(state) {
-  const current = careerCurrent(state);
-  const selected = CAREER_POSITION_BY_ID[state.career.selectedPositionId] || current;
-  const deptId = state.career.departmentId || current.department;
-  const departments = [CAREER_DEPARTMENT_BY_ID.central].concat(full.CAREER_DEPARTMENTS).map((dept) => ({
-    id: dept.id, name: dept.name, brief: dept.brief,
-    active: dept.id === deptId,
-    count: full.CAREER_POSITIONS.filter((p) => p.department === dept.id).length
-  }));
-  const positions = full.CAREER_POSITIONS.filter((p) => p.department === deptId).map((p) => {
-    const allowed = careerIsNextAllowed(state, p);
-    const met = careerRequirementsMet(state, p);
-    const isCurrent = p.id === current.id;
-    return {
-      id: p.id, title: p.title, tier: p.tier, tierName: CAREER_TIER_NAMES[p.tier],
-      isCurrent, selected: p.id === selected.id, canApply: allowed && met,
-      label: isCurrent ? '现职' : allowed && met ? (p.tier > current.tier ? '可竞聘' : '可转任') : !allowed ? '不能越级' : '门槛未达'
-    };
+function buildObjectiveView(state) {
+  const claimed = (state.objectives && state.objectives.claimed) || [];
+  const items = OBJECTIVE_DEFS.map((objective) => {
+    const progress = objectiveProgress(state, objective);
+    const done = progress >= objective.target;
+    const isClaimed = claimed.indexOf(objective.id) !== -1;
+    return Object.assign({}, objective, {
+      progress: Math.min(progress, objective.target),
+      progressText: Math.min(progress, objective.target) + ' / ' + objective.target,
+      done, claimed: isClaimed, canClaim: done && !isClaimed,
+      status: isClaimed ? '已领取' : done ? '可领取' : '进行中',
+      rewardText: '星筹 +' + objective.reward
+    });
   });
-  const allowed = careerIsNextAllowed(state, selected);
-  const met = careerRequirementsMet(state, selected);
-  const requirementRows = careerRequirementRows(state, selected);
-  const canApply = allowed && met && selected.id !== current.id;
-  const dept = CAREER_DEPARTMENT_BY_ID[selected.department] || CAREER_DEPARTMENT_BY_ID.central;
   return {
-    current: { id: current.id, title: current.title, deptName: CAREER_DEPARTMENT_BY_ID[current.department].name, tierName: CAREER_TIER_NAMES[current.tier] },
-    departmentId: deptId, departments, positions,
-    selected: {
-      id: selected.id, title: selected.title, deptName: dept.name, deptBrief: dept.brief,
-      tierName: CAREER_TIER_NAMES[selected.tier],
-      canApply, requirementRows,
-      blockedText: selected.id === current.id ? '这是你当前的职位。' : canApply ? '' : !allowed ? '不能越级：只能平级转任或向上一职竞聘。' : '通关进度或属性门槛尚未达标。'
-    },
-    history: (state.career.history || []).slice(0, 3)
+    items, total: items.length,
+    claimedCount: items.filter((item) => item.claimed).length,
+    claimableCount: items.filter((item) => item.canClaim).length
   };
 }
 
-function selectCareerDepartment(state, deptId) {
-  const found = full.CAREER_POSITIONS.filter((p) => p.department === deptId);
-  if (!found.length) return { ok: false, msg: '这个部门没有职位。' };
-  state.career.departmentId = deptId;
-  state.career.selectedPositionId = found[0].id;
-  return { ok: true, msg: '' };
-}
-
-function selectCareerPosition(state, positionId) {
-  const pos = CAREER_POSITION_BY_ID[positionId];
-  if (!pos) return { ok: false, msg: '没有这个职位。' };
-  state.career.selectedPositionId = positionId;
-  state.career.departmentId = pos.department;
-  return { ok: true, msg: '' };
-}
-
-function promoteCareer(state, positionId) {
-  const current = careerCurrent(state);
-  const target = CAREER_POSITION_BY_ID[positionId || state.career.selectedPositionId];
-  if (!target || target.id === current.id) return { ok: false, msg: '你现在就是这个职位。' };
-  if (!careerIsNextAllowed(state, target)) return { ok: false, msg: '只能平级转任或晋升到下一职，不能越级。' };
-  if (!careerRequirementsMet(state, target)) return { ok: false, msg: '所选职位的通关进度或属性门槛尚未达标。' };
-  state.career.positionId = target.id;
-  state.career.selectedPositionId = target.id;
-  state.career.departmentId = target.department;
-  state.career.history.unshift({ from: current.title, to: target.title, how: target.tier > current.tier ? '晋升' : '转任' });
-  state.career.history = state.career.history.slice(0, 12);
-  markFlag(state, 'career');
-  return { ok: true, msg: '已' + (target.tier > current.tier ? '晋升' : '转任') + '为「' + target.title + '」· ' + CAREER_DEPARTMENT_BY_ID[target.department].name + '。' };
+function claimObjective(state, objectiveId) {
+  const objective = OBJECTIVE_DEFS.find((item) => item.id === objectiveId);
+  if (!objective) return { ok: false, msg: '没有这个外勤目标。' };
+  state.objectives = state.objectives || { claimed: [] };
+  state.objectives.claimed = state.objectives.claimed || [];
+  if (state.objectives.claimed.indexOf(objective.id) !== -1) return { ok: false, msg: '这个目标的奖励已经领过了。' };
+  if (objectiveProgress(state, objective) < objective.target) return { ok: false, msg: '这个目标还没完成。' };
+  state.objectives.claimed.push(objective.id);
+  addStarLedger(state, objective.reward, '外勤目标 · ' + objective.title);
+  markFlag(state, 'objective');
+  return { ok: true, msg: '已领取「' + objective.title + '」 · 星筹 +' + objective.reward };
 }
 
 /* ---------- 更多：智库 / 入职指引 / 资产账簿 ---------- */
@@ -3176,7 +2895,7 @@ module.exports = {
   MAIN_VIEWS,
   CONSUMABLES: full.CONSUMABLES,
   EXPEDITION: full.EXPEDITION,
-  CAREER_POSITIONS: full.CAREER_POSITIONS,
+  OBJECTIVES: OBJECTIVE_DEFS,
   CODEX_ENTRIES: full.CODEX_ENTRIES,
   createDemoState,
   createFreshState,
@@ -3208,10 +2927,8 @@ module.exports = {
   sweepExpedition,
   dismissReward,
   setExpeditionResultClosed,
-  buildCareerView,
-  selectCareerDepartment,
-  selectCareerPosition,
-  promoteCareer,
+  buildObjectiveView,
+  claimObjective,
   setMorePane,
   buildCodexView,
   setCodexCategory,
@@ -3549,25 +3266,14 @@ Page({
     this.sync();
   },
 
-  onCareerDept(event) {
-    const result = domain.selectCareerDepartment(this.state, event.currentTarget.dataset.dept);
-    if (!result.ok) wx.showToast({ title: result.msg, icon: 'none', duration: 1400 });
-    this.sync();
-  },
-
-  onCareerPosition(event) {
-    domain.selectCareerPosition(this.state, event.currentTarget.dataset.position);
-    this.sync();
-  },
-
-  onCareerApply() {
-    const result = domain.promoteCareer(this.state);
+  onObjectiveClaim(event) {
+    const result = domain.claimObjective(this.state, event.currentTarget.dataset.objective);
     if (!result.ok) {
-      wx.showToast({ title: result.msg, icon: 'none', duration: 1600 });
+      wx.showToast({ title: result.msg, icon: 'none', duration: 1400 });
       return;
     }
     this.sync();
-    wx.showToast({ title: result.msg, icon: 'none', duration: 1800 });
+    wx.showToast({ title: result.msg, icon: 'none', duration: 1700 });
   },
 
   onMorePane(event) {
@@ -3592,9 +3298,9 @@ Page({
 
   onGuideGo(event) {
     const view = event.currentTarget.dataset.view;
-    if (view === 'career') {
+    if (view === 'objective') {
       domain.setMainView(this.state, 'character');
-      domain.setCharacterPane(this.state, 'career');
+      domain.setCharacterPane(this.state, 'objective');
     } else {
       domain.setMainView(this.state, view);
     }
@@ -3704,5 +3410,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:4aa4098b31","data/full-data.js:1cd08e8fba","utils/domain.js:3462999aaa","pages/index/index.js:96bf6ee321"],"version":"v0.34.0-miniprogram-read-intent-battle"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:d5f8e68887","data/full-data.js:4b7bdc05b2","utils/domain.js:e2a49a550b","pages/index/index.js:1e2da411ac"],"version":"v0.35.0-miniprogram-simple-battle-goals"};
 })();
