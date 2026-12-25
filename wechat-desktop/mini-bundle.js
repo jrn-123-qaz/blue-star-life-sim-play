@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.36.0-miniprogram-stamina-skeleton",
+  "version": "v0.37.0-miniprogram-worldview-briefing",
   "attrs": [
     {
       "id": "hp",
@@ -978,6 +978,79 @@ module.exports = {
 };
 
     },
+    "data/worldview-data.js": function (module, exports, require) {
+/* v0.37.0 第九区世界观：第一批可查验的智库条目 + N01–N03 外勤调度对话。
+   只读数据；不改变任何数值、关卡、掉落或战斗规则。 */
+
+module.exports = {
+  CODEX_ENTRIES: [
+    {
+      id: 'world_joint_command', category: 'world', no: 'W3',
+      title: '蓝星联合指挥部',
+      short: '蓝星跨物种的联合机构；案卷的发出方。',
+      body: '蓝星各物种共同设立的联合机构，平时协调公共设施、跨区协作和紧急事件。第九区这样的现场通常不由它亲自处理，而是外勤立卷，发包给外勤承包人。它认交回来的记录，不认没归档的猜测。',
+      uses: ['案卷《第九区 · 铁人叛乱》的发出方。', '外勤工作完成后，用星筹结算。'],
+      note: '以上为公开档案口径。',
+      related: ['world_district_nine', 'world_field_contractor'],
+      unlockAfter: 'N01'
+    },
+    {
+      id: 'world_district_nine', category: 'world', no: 'W4',
+      title: '第九区',
+      short: '被列入回收名单的第九号自动维护片区。',
+      body: '不是第九个行政区，而是第九号自动维护片区：旧时的轨道转运、配电、维修与后勤都归它管。服役期已过，它被列入回收名单，却一直没有完成交班。案卷把这段写成「铁人叛乱」。',
+      uses: ['本区十处节点，从锈蚀哨线通往铁骸权柄。', '掉落的装备多为其机体的回收模块。'],
+      note: '现场记录与案卷定性有出入。',
+      related: ['world_iron_people', 'expedition_dossier'],
+      unlockAfter: 'N01'
+    },
+    {
+      id: 'world_iron_people', category: 'world', no: 'W5',
+      title: '铁人',
+      short: '第九区的自主维护单元，旧时被叫作铁人。',
+      body: '第九区的自主维护单元，旧称「铁人」，不是新物种。它们按值班表巡检、维修、收发回执；没有交班编号的人会被当成入侵者。它们少用第一人称，嘴里总离不开「值班」「交班」「回执」。',
+      uses: ['第九区各关的守备多半是铁人。', '掉落的装备是它们机体的回收模块。'],
+      note: '案卷称其「失控」；现场记录还在核对。',
+      related: ['world_district_nine', 'world_field_contractor'],
+      unlockAfter: 'N01'
+    },
+    {
+      id: 'world_field_contractor', category: 'world', no: 'W6',
+      title: '外勤承包人',
+      short: '接卷、进场、带回证物的人——玩家。',
+      body: '联合指挥部把第九区这样的现场外包出去。外勤承包人不是联合指挥部的职员，不领固定薪饷；完成案卷后按星筹结算，回收的模块可以留用。玩家就是一名外勤承包人。',
+      uses: ['星筹是通用货币，也是外勤结算凭证。'],
+      note: '本作玩家身份。',
+      related: ['world_joint_command', 'currency_star'],
+      unlockAfter: 'N01'
+    }
+  ],
+  FIELD_DIALOGUES: {
+    N01: {
+      lines: [
+        { who: 'dispatcher', text: '外勤承包人？这里是外勤调度。你到第九区外围了。' },
+        { who: 'player', text: '到了。锈蚀哨线的巡哨还在走固定路线，不像在逃。' },
+        { who: 'dispatcher', text: '案卷写的是「铁人叛乱」。先别信案卷，打进去，把巡检记录带回来。' }
+      ]
+    },
+    N02: {
+      lines: [
+        { who: 'dispatcher', text: '断轨枢纽把外环封死了。案卷说，铁人切断了补给。' },
+        { who: 'player', text: '它们关的是对外的轨道。货单上还写着「下一班」。' },
+        { who: 'dispatcher', text: '……把货单带回来。别替它们下结论。' }
+      ]
+    },
+    N03: {
+      lines: [
+        { who: 'dispatcher', text: '熔铸工坊还在修。你越打，它们越多。' },
+        { who: 'player', text: '修的是门禁、保温机组。没有炮。' },
+        { who: 'dispatcher', text: '把维修记录带出来。我倒想看看，它们到底在给谁值班。' }
+      ]
+    }
+  }
+};
+
+    },
     "utils/domain.js": function (module, exports, require) {
 /* 原生小程序样板的纯数据层：不依赖 wx API，可在 Node 里单独跑回归。
    人物属性和装备的行为沿用 v0.24.0 网页样机；为方便一导入就能看，
@@ -985,6 +1058,13 @@ module.exports = {
 
 const data = require("data/game-data.js");
 const full = require("data/full-data.js");
+const worldview = require("data/worldview-data.js");
+
+/* v0.37.0：第九区的第一批世界术语。见 worldview-data.js；旧档也能直接读到。 */
+for (const entry of worldview.CODEX_ENTRIES) {
+  if (!full.CODEX_ENTRIES.some((existing) => existing.id === entry.id)) full.CODEX_ENTRIES.push(entry);
+}
+const FIELD_DIALOGUES = worldview.FIELD_DIALOGUES || {};
 
 const ATTRS = data.attrs;
 const ATTR_BY_ID = {};
@@ -1032,7 +1112,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.36.0-miniprogram-stamina-skeleton';
+const VERSION = 'v0.37.0-miniprogram-worldview-briefing';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -1168,6 +1248,9 @@ function createDemoState() {
     expeditionPane: 'list',
     stamina: STAMINA_MAX,
     staminaUnlimited: STAMINA_UNLIMITED_DEV,
+    dialogue: null,
+    dialogueSeen: {},
+    codexUnlocks: {},
     objectives: { claimed: [] },
     tally: { ultUses: 0 },
     morePane: 'hub',
@@ -1208,6 +1291,9 @@ function createFreshState() {
   state.expedition = { selectedNode: 'N01', done: [], clears: {} };
   state.stamina = STAMINA_MAX;
   state.staminaUnlimited = STAMINA_UNLIMITED_DEV;
+  state.dialogue = null;
+  state.dialogueSeen = {};
+  state.codexUnlocks = {};
   state.objectives = { claimed: [] };
   state.tally = { ultUses: 0 };
   state.ledger = [];
@@ -1527,6 +1613,7 @@ function buildView(state) {
     objectiveView,
     morePane: state.morePane,
     codexView: buildCodexView(state),
+    dialogView: buildDialogView(state),
     guideView: buildGuideView(state),
     ledgerView: buildLedgerView(state),
     growthView: buildGrowthView(state),
@@ -1734,8 +1821,63 @@ function buildExpeditionView(state) {
       canChallenge: sid === 'available' || sid === 'done',
       recommendedPower, powerTone,
       powerAdvice: powerTone === 'up' ? '战力占优' : powerTone === 'even' ? '接近建议' : '战力偏低',
-      canSweep: sid === 'done'
+      canSweep: sid === 'done',
+      hasDispatch: Boolean(FIELD_DIALOGUES[chosen.id])
     }
+  };
+}
+
+function openDispatchDialogue(state, nodeId) {
+  const script = FIELD_DIALOGUES[nodeId];
+  if (!script || !script.lines || !script.lines.length) return { ok: false, msg: '这段频段没有通讯。' };
+  state.dialogueSeen = state.dialogueSeen || {};
+  state.codexUnlocks = state.codexUnlocks || {};
+  state.dialogue = { nodeId, index: 0 };
+  state.codexUnlocks[nodeId] = true;
+  return { ok: true, msg: '' };
+}
+
+function advanceDialog(state) {
+  const current = state.dialogue;
+  if (!current) return state;
+  const script = FIELD_DIALOGUES[current.nodeId];
+  if (!script || !script.lines || current.index >= script.lines.length - 1) {
+    state.dialogueSeen = state.dialogueSeen || {};
+    state.dialogueSeen[current.nodeId] = true;
+    state.dialogue = null;
+    return state;
+  }
+  current.index += 1;
+  return state;
+}
+
+function closeDialog(state) {
+  if (state.dialogue) {
+    state.dialogueSeen = state.dialogueSeen || {};
+    state.dialogueSeen[state.dialogue.nodeId] = true;
+  }
+  state.dialogue = null;
+  return state;
+}
+
+function buildDialogView(state) {
+  const current = state.dialogue;
+  if (!current) return null;
+  const script = FIELD_DIALOGUES[current.nodeId];
+  const node = EXPEDITION_BY_ID[current.nodeId];
+  if (!script || !script.lines || !script.lines[current.index] || !node) return null;
+  const line = script.lines[current.index];
+  const isPlayer = line.who === 'player';
+  return {
+    nodeId: current.nodeId,
+    title: '外勤调度 · ' + node.name,
+    name: isPlayer ? '外勤承包人' : '接线员',
+    role: isPlayer ? '你' : '外勤调度',
+    who: line.who,
+    text: line.text,
+    index: current.index + 1,
+    total: script.lines.length,
+    isLast: current.index === script.lines.length - 1
   };
 }
 
@@ -1745,6 +1887,7 @@ function selectExpeditionNode(state, nodeId) {
   if (expeditionNodeState(state, node) === 'locked') return { ok: false, msg: '这一关尚未解锁。' };
   state.expedition.selectedNode = nodeId;
   state.expeditionPane = 'detail';
+  if (!state.dialogueSeen || !state.dialogueSeen[nodeId]) openDispatchDialogue(state, nodeId);
   return { ok: true, msg: '' };
 }
 
@@ -2399,6 +2542,10 @@ function sweepExpedition(state, nodeId) {
 
 function dismissReward(state) {
   state.reward = null;
+  const nextNodeId = state.expedition && state.expedition.selectedNode;
+  if (state.expeditionPane === 'detail' && nextNodeId && !(state.dialogueSeen && state.dialogueSeen[nextNodeId])) {
+    openDispatchDialogue(state, nextNodeId);
+  }
   return state;
 }
 
@@ -2490,14 +2637,19 @@ function setMorePane(state, pane) {
   return state;
 }
 
+function isCodexEntryAvailable(state, entry) {
+  return !entry.unlockAfter || Boolean(state.codexUnlocks && state.codexUnlocks[entry.unlockAfter]);
+}
+
 function buildCodexView(state) {
   const q = String(state.codex.query || '').trim().toLowerCase();
   const activeCategory = state.codex.category || 'all';
-  const inCategory = full.CODEX_ENTRIES.filter((entry) => activeCategory === 'all' || entry.category === activeCategory);
+  const available = full.CODEX_ENTRIES.filter((entry) => isCodexEntryAvailable(state, entry));
+  const inCategory = available.filter((entry) => activeCategory === 'all' || entry.category === activeCategory);
   const entries = inCategory.filter((entry) => !q || [entry.title, entry.short, entry.body].join(' ').toLowerCase().indexOf(q) !== -1);
   const categories = full.CODEX_CATEGORIES.map((cat) => ({
     id: cat.id, label: cat.label, active: cat.id === activeCategory,
-    count: cat.id === 'all' ? full.CODEX_ENTRIES.length : full.CODEX_ENTRIES.filter((e) => e.category === cat.id).length
+    count: cat.id === 'all' ? available.length : available.filter((e) => e.category === cat.id).length
   }));
   const found = entries.find((entry) => entry.id === state.codex.entryId) || entries[0] || null;
   let detail = null;
@@ -2507,7 +2659,7 @@ function buildCodexView(state) {
       categoryLabel: cat ? cat.label : found.category,
       uses: found.uses || [],
       relatedText: (found.related || []).map((id) => {
-        const other = full.CODEX_ENTRIES.find((e) => e.id === id);
+        const other = available.find((e) => e.id === id);
         return other ? other.title : id;
       }).join(' · ')
     });
@@ -2516,7 +2668,7 @@ function buildCodexView(state) {
     categories, entries: entries.map((entry) => ({
       id: entry.id, no: entry.no, title: entry.title, short: entry.short,
       active: found && entry.id === found.id
-    })), detail, count: entries.length, total: full.CODEX_ENTRIES.length, query: state.codex.query || ''
+    })), detail, count: entries.length, total: available.length, query: state.codex.query || ''
   };
 }
 
@@ -2534,7 +2686,8 @@ function setCodexQuery(state, query) {
 }
 
 function selectCodexEntry(state, entryId) {
-  if (!full.CODEX_ENTRIES.some((e) => e.id === entryId)) return state;
+  const entry = full.CODEX_ENTRIES.find((e) => e.id === entryId);
+  if (!entry || !isCodexEntryAvailable(state, entry)) return state;
   state.codex.entryId = entryId;
   return state;
 }
@@ -2938,6 +3091,7 @@ module.exports = {
   VERSION,
   STAMINA_MAX,
   STAMINA_COST_PER_RUN,
+  FIELD_DIALOGUES,
   data,
   ATTRS,
   SLOTS,
@@ -2983,6 +3137,10 @@ module.exports = {
   setExpeditionResultClosed,
   buildObjectiveView,
   claimObjective,
+  openDispatchDialogue,
+  advanceDialog,
+  closeDialog,
+  buildDialogView,
   setMorePane,
   buildCodexView,
   setCodexCategory,
@@ -3197,6 +3355,25 @@ Page({
 
   onExpeditionBack() {
     domain.showExpeditionList(this.state);
+    this.sync();
+  },
+
+  onOpenDispatch() {
+    const result = domain.openDispatchDialogue(this.state, this.state.expedition.selectedNode);
+    if (!result.ok) {
+      wx.showToast({ title: result.msg, icon: 'none', duration: 1400 });
+      return;
+    }
+    this.sync();
+  },
+
+  onDialogNext() {
+    domain.advanceDialog(this.state);
+    this.sync();
+  },
+
+  onDialogClose() {
+    domain.closeDialog(this.state);
     this.sync();
   },
 
@@ -3464,5 +3641,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:28456b5d5e","data/full-data.js:4b7bdc05b2","utils/domain.js:3e59599f46","pages/index/index.js:1e2da411ac"],"version":"v0.36.0-miniprogram-stamina-skeleton"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:508323964e","data/full-data.js:4b7bdc05b2","data/worldview-data.js:7f2ae5023e","utils/domain.js:9d061d22a2","pages/index/index.js:b394f16672"],"version":"v0.37.0-miniprogram-worldview-briefing"};
 })();
