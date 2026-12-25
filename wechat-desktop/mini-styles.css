@@ -1158,9 +1158,9 @@ view {
 .battle-recent-row.side-player { color: #e5c58e; }
 .battle-recent-row.side-foe { color: #d99683; }
 
-/* v0.28.0：逐回合播放。血条按事件推进，中心跳伤害数字，下方只显示当前这一手。 */
+/* v0.28.0：逐回合播放。中心跳伤害数字，下方只显示当前这一手。 */
+/* v0.35.2：血条不再做宽度过渡、入场缩放或受击位移；血量数字和条宽是同一拍，直接到位。 */
 .battle-arena { position: relative; }
-.battle-hp-fill { transition: width 0.30s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .battle-result.is-playing { color: #ffb454; }
 .battle-badge.is-playing { border-color: #7e6a44; color: #e5c58e; background: rgba(255, 180, 84, 0.07); }
 .battle-progress { flex: 0 0 auto; height: 3px; margin: 0 1px; overflow: hidden; background: #241e2a; }
@@ -1183,25 +1183,19 @@ view {
 .battle-now-text { flex: 1; margin-top: 2px; overflow: hidden; color: #c8bbac; font-size: 10.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
 @keyframes hitBurst { 0% { opacity: 0; transform: translateY(-25%) scale(0.55); } 28% { opacity: 1; transform: translateY(-52%) scale(1.18); } 58% { opacity: 1; transform: translateY(-50%) scale(1); } 100% { opacity: 0; transform: translateY(-72%) scale(0.94); } }
 
-/* v0.31.0：先把「出手」和「结算」拆开，出手位移、受击抖动、细报算式。 */
-.battle-fighter { will-change: transform; }
-.battle-fighter.is-acting.is-you { animation: battleLungeRight 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.battle-fighter.is-acting.is-foe { animation: battleLungeLeft 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.battle-fighter.is-hit { animation: battleHitShake 0.34s ease-out both; }
+/* v0.31.0：先把「出手」和「结算」拆开，细报算式。 */
+/* v0.35.2：受击只闪底色，不再横移/抖整个战斗面板，血条和数字保持原位。 */
+.battle-fighter.is-hit { animation: battleHitFlash 0.30s ease-out both; }
 .battle-strike-fx { position: absolute; top: 46%; z-index: 4; width: 38%; height: 2px; opacity: 0; pointer-events: none; }
 .battle-strike-fx.is-player { left: 25%; transform: rotate(-7deg); background: linear-gradient(90deg, rgba(158, 224, 203, 0), #e1fff1 50%, #ffb454); box-shadow: 0 0 10px rgba(255, 180, 84, 0.7); animation: battleStrikeRight 0.28s ease-out both; }
 .battle-strike-fx.is-foe { right: 25%; transform: rotate(7deg); background: linear-gradient(90deg, #ffb454, #ffd1bb 50%, rgba(240, 162, 143, 0)); box-shadow: 0 0 10px rgba(224, 139, 121, 0.7); animation: battleStrikeLeft 0.28s ease-out both; }
 .battle-strike-fx.is-heavy { height: 5px; box-shadow: 0 0 18px rgba(255, 180, 84, 1); }
-@keyframes battleLungeRight { 0% { transform: translateX(0); } 48% { transform: translateX(13px) scale(1.025); } 100% { transform: translateX(0); } }
-@keyframes battleLungeLeft { 0% { transform: translateX(0); } 48% { transform: translateX(-13px) scale(1.025); } 100% { transform: translateX(0); } }
-@keyframes battleHitShake { 0% { transform: translateX(0); background: rgba(26, 23, 34, 0.55); } 22% { transform: translateX(5px); background: rgba(255, 180, 84, 0.16); } 48% { transform: translateX(-5px); } 72% { transform: translateX(3px); background: rgba(255, 180, 84, 0.1); } 100% { transform: translateX(0); background: rgba(26, 23, 34, 0.55); } }
+@keyframes battleHitFlash { 0% { background: rgba(26, 23, 34, 0.55); } 30% { background: rgba(255, 180, 84, 0.16); } 100% { background: rgba(26, 23, 34, 0.55); } }
 @keyframes battleStrikeRight { 0% { opacity: 0; transform: rotate(-7deg) scaleX(0.2); } 30% { opacity: 1; transform: rotate(-7deg) scaleX(0.9); } 100% { opacity: 0; transform: rotate(-7deg) scaleX(1); } }
 @keyframes battleStrikeLeft { 0% { opacity: 0; transform: rotate(7deg) scaleX(0.2); } 30% { opacity: 1; transform: rotate(7deg) scaleX(0.9); } 100% { opacity: 0; transform: rotate(7deg) scaleX(1); } }
 
-@keyframes hpIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes resultIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes lineIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
-.battle-hp-fill { transform-origin: left center; animation: hpIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .battle-result { animation: resultIn 0.32s ease-out both; }
 .battle-recent-row { animation: lineIn 0.22s ease-out both; }
 
