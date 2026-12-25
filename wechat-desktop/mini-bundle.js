@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.37.0-miniprogram-worldview-briefing",
+  "version": "v0.37.1-miniprogram-dialogue-revision",
   "attrs": [
     {
       "id": "hp",
@@ -979,17 +979,18 @@ module.exports = {
 
     },
     "data/worldview-data.js": function (module, exports, require) {
-/* v0.37.0 第九区世界观：第一批可查验的智库条目 + N01–N03 外勤调度对话。
-   只读数据；不改变任何数值、关卡、掉落或战斗规则。 */
+/* v0.37.1 第九区世界观：第一批可查验的智库条目 + N01–N03 战前/战后/失利调度对话。
+   只读数据；不改数值、关卡、掉落或战斗规则。
+   「卷宗」是玩家界面叫法；调度员只说「你的单子」「这次外勤」「通知」。 */
 
 module.exports = {
   CODEX_ENTRIES: [
     {
       id: 'world_joint_command', category: 'world', no: 'W3',
       title: '蓝星联合指挥部',
-      short: '蓝星跨物种的联合机构；案卷的发出方。',
-      body: '蓝星各物种共同设立的联合机构，平时协调公共设施、跨区协作和紧急事件。第九区这样的现场通常不由它亲自处理，而是外勤立卷，发包给外勤承包人。它认交回来的记录，不认没归档的猜测。',
-      uses: ['案卷《第九区 · 铁人叛乱》的发出方。', '外勤工作完成后，用星筹结算。'],
+      short: '蓝星跨物种的联合机构；这次外勤的派出方。',
+      body: '蓝星各物种共同设立的联合机构，平时协调公共设施、跨区协作和紧急事件。第九区这样的现场通常不由它亲自处理，而是发包给外勤承包人。它认交回来的记录，不认没归档的猜测。',
+      uses: ['《第九区 · 铁人叛乱》这次外勤的派出方。', '外勤工作完成后，用星筹结算。'],
       note: '以上为公开档案口径。',
       related: ['world_district_nine', 'world_field_contractor'],
       unlockAfter: 'N01'
@@ -998,9 +999,9 @@ module.exports = {
       id: 'world_district_nine', category: 'world', no: 'W4',
       title: '第九区',
       short: '被列入回收名单的第九号自动维护片区。',
-      body: '不是第九个行政区，而是第九号自动维护片区：旧时的轨道转运、配电、维修与后勤都归它管。服役期已过，它被列入回收名单，却一直没有完成交班。案卷把这段写成「铁人叛乱」。',
+      body: '不是第九个行政区，而是第九号自动维护片区：旧时的轨道转运、配电、维修与后勤都归它管。服役期已过，它被列入回收名单，却一直没有完成交班。通报把这段写成「铁人叛乱」。',
       uses: ['本区十处节点，从锈蚀哨线通往铁骸权柄。', '掉落的装备多为其机体的回收模块。'],
-      note: '现场记录与案卷定性有出入。',
+      note: '现场记录与通报的定性有出入。',
       related: ['world_iron_people', 'expedition_dossier'],
       unlockAfter: 'N01'
     },
@@ -1010,15 +1011,15 @@ module.exports = {
       short: '第九区的自主维护单元，旧时被叫作铁人。',
       body: '第九区的自主维护单元，旧称「铁人」，不是新物种。它们按值班表巡检、维修、收发回执；没有交班编号的人会被当成入侵者。它们少用第一人称，嘴里总离不开「值班」「交班」「回执」。',
       uses: ['第九区各关的守备多半是铁人。', '掉落的装备是它们机体的回收模块。'],
-      note: '案卷称其「失控」；现场记录还在核对。',
+      note: '通报称其「失控」；现场记录还在核对。',
       related: ['world_district_nine', 'world_field_contractor'],
       unlockAfter: 'N01'
     },
     {
       id: 'world_field_contractor', category: 'world', no: 'W6',
       title: '外勤承包人',
-      short: '接卷、进场、带回证物的人——玩家。',
-      body: '联合指挥部把第九区这样的现场外包出去。外勤承包人不是联合指挥部的职员，不领固定薪饷；完成案卷后按星筹结算，回收的模块可以留用。玩家就是一名外勤承包人。',
+      short: '接单、进场、带回证物的人——玩家。',
+      body: '联合指挥部把第九区这样的现场外包出去。外勤承包人不是联合指挥部的职员，不领固定薪饷；完成外勤后按星筹结算，回收的模块可以留用。玩家就是一名外勤承包人。',
       uses: ['星筹是通用货币，也是外勤结算凭证。'],
       note: '本作玩家身份。',
       related: ['world_joint_command', 'currency_star'],
@@ -1027,24 +1028,114 @@ module.exports = {
   ],
   FIELD_DIALOGUES: {
     N01: {
-      lines: [
-        { who: 'dispatcher', text: '外勤承包人？这里是外勤调度。你到第九区外围了。' },
-        { who: 'player', text: '到了。锈蚀哨线的巡哨还在走固定路线，不像在逃。' },
-        { who: 'dispatcher', text: '案卷写的是「铁人叛乱」。先别信案卷，打进去，把巡检记录带回来。' }
+      pre: [
+        { who: 'dispatcher', text: '喂，听得见吗？我这边显示你到锈蚀哨线了。' },
+        { who: 'player', text: '刚下车。门口就一个巡哨，围着我转了两圈。' },
+        { who: 'dispatcher', text: '开火了吗？' },
+        { who: 'player', text: '没。它抬枪，对着我旁边那堵墙。又放下了。' },
+        { who: 'dispatcher', text: '……行。它再抬枪，你就当它要打。' },
+        { who: 'player', text: '它离岗亭有二十米。哪有门卫站这么远的。' },
+        { who: 'dispatcher', text: '我上哪儿知道。记录：目标持械，拒绝核验。照这个办。' },
+        { who: 'player', text: '行。' },
+        { who: 'dispatcher', text: '巡检表记得拿。别只拍照片。' }
+      ],
+      post: [
+        { who: 'dispatcher', text: '喂？还喘气吗？' },
+        { who: 'player', text: '还喘。巡哨趴下了。它后背的灯还亮着。' },
+        { who: 'dispatcher', text: '别碰灯。巡检表呢？' },
+        { who: 'player', text: '找到了。夹在枪架下面，还烫手。' },
+        { who: 'dispatcher', text: '上面写的什么？' },
+        { who: 'player', text: '前几页都是打勾。最后一行不一样。「交班未回执」。' },
+        { who: 'dispatcher', text: '交班未回执……' },
+        { who: 'player', text: '旁边有签名栏。空的。' },
+        { who: 'dispatcher', text: '别在上面写字。装好，带回来。' },
+        { who: 'player', text: '这就完了？' },
+        { who: 'dispatcher', text: '先把东西带回来。' }
+      ],
+      fail: [
+        { who: 'dispatcher', text: '喂？信号断了。还活着吗？' },
+        { who: 'player', text: '还活着。它那一下比我预想的快。' },
+        { who: 'dispatcher', text: '先退回路边。它追了吗？' },
+        { who: 'player', text: '没追。还站在原位，绕它的圈。' },
+        { who: 'dispatcher', text: '那就行。喘口气，再来一趟。' }
       ]
     },
     N02: {
-      lines: [
-        { who: 'dispatcher', text: '断轨枢纽把外环封死了。案卷说，铁人切断了补给。' },
-        { who: 'player', text: '它们关的是对外的轨道。货单上还写着「下一班」。' },
-        { who: 'dispatcher', text: '……把货单带回来。别替它们下结论。' }
+      pre: [
+        { who: 'dispatcher', text: '断轨枢纽。到站台了吗？' },
+        { who: 'player', text: '到了。风大，一地都是货箱。' },
+        { who: 'dispatcher', text: '通知上说它们切断了补给线。' },
+        { who: 'player', text: '嗯。道岔锁着。箱子上贴着今天的卸货单。' },
+        { who: 'dispatcher', text: '今天？' },
+        { who: 'player', text: '对。货没卸完，里头还停着一辆空车，门开着。' },
+        { who: 'dispatcher', text: '看看单子。' },
+        { who: 'player', text: '单子不在箱子上。守备手里攥着，一直拍。' },
+        { who: 'dispatcher', text: '拍什么？' },
+        { who: 'player', text: '不知道。它一会儿看我，一会儿看手里。' },
+        { who: 'dispatcher', text: '你带章了吗？' },
+        { who: 'player', text: '没带。' },
+        { who: 'dispatcher', text: '那估计还得打。' }
+      ],
+      post: [
+        { who: 'player', text: '清完了。' },
+        { who: 'dispatcher', text: '货单拿到没？' },
+        { who: 'player', text: '拿到了。最底下一张，纸不一样。「下一班」三个字是手写的。' },
+        { who: 'dispatcher', text: '谁写的？' },
+        { who: 'player', text: '看不出来。机油糊了一片。只能认出一个「三」字。' },
+        { who: 'dispatcher', text: '三号？三班？' },
+        { who: 'player', text: '不知道。' },
+        { who: 'dispatcher', text: '先带回来。别自己下结论。' },
+        { who: 'player', text: '它倒下之前还伸手跟我要签字。' },
+        { who: 'dispatcher', text: '你签了？' },
+        { who: 'player', text: '没签。这字签了算谁的？' },
+        { who: 'dispatcher', text: '……算你的。快走。' }
+      ],
+      fail: [
+        { who: 'dispatcher', text: '退回来了？' },
+        { who: 'player', text: '嗯。轨道口那个过不去。' },
+        { who: 'dispatcher', text: '别空着手硬顶。该弄装备弄装备。' },
+        { who: 'player', text: '我带了装备。' },
+        { who: 'dispatcher', text: '那就再带好一点。' },
+        { who: 'player', text: '……行。' }
       ]
     },
     N03: {
-      lines: [
-        { who: 'dispatcher', text: '熔铸工坊还在修。你越打，它们越多。' },
-        { who: 'player', text: '修的是门禁、保温机组。没有炮。' },
-        { who: 'dispatcher', text: '把维修记录带出来。我倒想看看，它们到底在给谁值班。' }
+      pre: [
+        { who: 'dispatcher', text: '熔铸工坊。有动静吗？' },
+        { who: 'player', text: '有。整栋楼都在响。' },
+        { who: 'dispatcher', text: '在造新的？' },
+        { who: 'player', text: '在修。机械臂夹着胳膊腿，往一排铁人身上装。' },
+        { who: 'dispatcher', text: '你看得清？' },
+        { who: 'player', text: '这会儿看得清。再往前就过不去了。' },
+        { who: 'dispatcher', text: '等等。是修铁人，还是修房子？' },
+        { who: 'player', text: '修门禁。修保温机组。还有值班的胳膊。' },
+        { who: 'dispatcher', text: '什么？' },
+        { who: 'player', text: '一列都在排队换零件。它们还互相点名。' },
+        { who: 'dispatcher', text: '……你小心点，别让它们把你当零件。' },
+        { who: 'player', text: '这算关心？' },
+        { who: 'dispatcher', text: '算工伤提醒。上吧。' }
+      ],
+      post: [
+        { who: 'dispatcher', text: '工坊里还剩什么？' },
+        { who: 'player', text: '机械臂停了，维修屏还亮着。' },
+        { who: 'dispatcher', text: '念。' },
+        { who: 'player', text: '「保温机组优先。门禁次之。三号岗缺员，等候补。」' },
+        { who: 'dispatcher', text: '三号岗？' },
+        { who: 'player', text: '下面署名「值班长」。日期是今天。' },
+        { who: 'dispatcher', text: '……你等等。' },
+        { who: 'player', text: '怎么了？' },
+        { who: 'dispatcher', text: '我这边查不到三号岗。系统里没有这个编号。' },
+        { who: 'player', text: '那它给谁留的缺？' },
+        { who: 'dispatcher', text: '先回来。有人问，你就说没看清。' },
+        { who: 'player', text: '我确实没看清。' },
+        { who: 'dispatcher', text: '那就好。走。' }
+      ],
+      fail: [
+        { who: 'dispatcher', text: '喂？刚才什么声音？' },
+        { who: 'player', text: '被它推下来了。工坊里还在修。' },
+        { who: 'dispatcher', text: '它没追出来？' },
+        { who: 'player', text: '没。还在原位。' },
+        { who: 'dispatcher', text: '修东西的，不追人。先歇口气吧。' }
       ]
     }
   }
@@ -1112,7 +1203,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.37.0-miniprogram-worldview-briefing';
+const VERSION = 'v0.37.1-miniprogram-dialogue-revision';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -1822,18 +1913,27 @@ function buildExpeditionView(state) {
       recommendedPower, powerTone,
       powerAdvice: powerTone === 'up' ? '战力占优' : powerTone === 'even' ? '接近建议' : '战力偏低',
       canSweep: sid === 'done',
-      hasDispatch: Boolean(FIELD_DIALOGUES[chosen.id])
+      hasDispatch: Boolean(FIELD_DIALOGUES[chosen.id]),
+      dispatchPhase: FIELD_DIALOGUES[chosen.id] ? (sid === 'done' && FIELD_DIALOGUES[chosen.id].post ? 'post' : 'pre') : ''
     }
   };
 }
 
-function openDispatchDialogue(state, nodeId) {
+const DIALOGUE_PHASE_LABEL = { pre: '战前', post: '战后', fail: '失手' };
+
+function dialogueKey(nodeId, phase) {
+  return nodeId + ':' + phase;
+}
+
+function openDispatchDialogue(state, nodeId, phase) {
   const script = FIELD_DIALOGUES[nodeId];
-  if (!script || !script.lines || !script.lines.length) return { ok: false, msg: '这段频段没有通讯。' };
+  const actualPhase = phase || 'pre';
+  const lines = script && script[actualPhase];
+  if (!lines || !lines.length) return { ok: false, msg: '这段频段没有通讯。' };
   state.dialogueSeen = state.dialogueSeen || {};
   state.codexUnlocks = state.codexUnlocks || {};
-  state.dialogue = { nodeId, index: 0 };
-  state.codexUnlocks[nodeId] = true;
+  state.dialogue = { nodeId, phase: actualPhase, index: 0 };
+  if (actualPhase === 'pre') state.codexUnlocks[nodeId] = true;
   return { ok: true, msg: '' };
 }
 
@@ -1841,9 +1941,10 @@ function advanceDialog(state) {
   const current = state.dialogue;
   if (!current) return state;
   const script = FIELD_DIALOGUES[current.nodeId];
-  if (!script || !script.lines || current.index >= script.lines.length - 1) {
+  const lines = script && script[current.phase];
+  if (!lines || current.index >= lines.length - 1) {
     state.dialogueSeen = state.dialogueSeen || {};
-    state.dialogueSeen[current.nodeId] = true;
+    state.dialogueSeen[dialogueKey(current.nodeId, current.phase)] = true;
     state.dialogue = null;
     return state;
   }
@@ -1854,7 +1955,7 @@ function advanceDialog(state) {
 function closeDialog(state) {
   if (state.dialogue) {
     state.dialogueSeen = state.dialogueSeen || {};
-    state.dialogueSeen[state.dialogue.nodeId] = true;
+    state.dialogueSeen[dialogueKey(state.dialogue.nodeId, state.dialogue.phase)] = true;
   }
   state.dialogue = null;
   return state;
@@ -1865,19 +1966,22 @@ function buildDialogView(state) {
   if (!current) return null;
   const script = FIELD_DIALOGUES[current.nodeId];
   const node = EXPEDITION_BY_ID[current.nodeId];
-  if (!script || !script.lines || !script.lines[current.index] || !node) return null;
-  const line = script.lines[current.index];
+  const lines = script && script[current.phase];
+  if (!lines || !lines[current.index] || !node) return null;
+  const line = lines[current.index];
   const isPlayer = line.who === 'player';
   return {
     nodeId: current.nodeId,
-    title: '外勤调度 · ' + node.name,
+    phase: current.phase,
+    phaseLabel: DIALOGUE_PHASE_LABEL[current.phase] || '',
+    title: '外勤调度 · ' + node.name + ' · ' + (DIALOGUE_PHASE_LABEL[current.phase] || ''),
     name: isPlayer ? '外勤承包人' : '接线员',
     role: isPlayer ? '你' : '外勤调度',
     who: line.who,
     text: line.text,
     index: current.index + 1,
-    total: script.lines.length,
-    isLast: current.index === script.lines.length - 1
+    total: lines.length,
+    isLast: current.index === lines.length - 1
   };
 }
 
@@ -1887,7 +1991,7 @@ function selectExpeditionNode(state, nodeId) {
   if (expeditionNodeState(state, node) === 'locked') return { ok: false, msg: '这一关尚未解锁。' };
   state.expedition.selectedNode = nodeId;
   state.expeditionPane = 'detail';
-  if (!state.dialogueSeen || !state.dialogueSeen[nodeId]) openDispatchDialogue(state, nodeId);
+  if (!state.dialogueSeen || !state.dialogueSeen[dialogueKey(nodeId, 'pre')]) openDispatchDialogue(state, nodeId, 'pre');
   return { ok: true, msg: '' };
 }
 
@@ -2525,6 +2629,10 @@ function confirmExpeditionBattle(state) {
   grantExpeditionClearReward(state, node, 'battle');
   state.battle = null;
   state.expeditionPane = 'detail';
+  const postKey = dialogueKey(node.id, 'post');
+  if (FIELD_DIALOGUES[node.id] && FIELD_DIALOGUES[node.id].post && !(state.dialogueSeen && state.dialogueSeen[postKey])) {
+    openDispatchDialogue(state, node.id, 'post');
+  }
   return { ok: true, msg: '' };
 }
 
@@ -2543,14 +2651,23 @@ function sweepExpedition(state, nodeId) {
 function dismissReward(state) {
   state.reward = null;
   const nextNodeId = state.expedition && state.expedition.selectedNode;
-  if (state.expeditionPane === 'detail' && nextNodeId && !(state.dialogueSeen && state.dialogueSeen[nextNodeId])) {
-    openDispatchDialogue(state, nextNodeId);
+  const preKey = nextNodeId && dialogueKey(nextNodeId, 'pre');
+  if (!state.dialogue && state.expeditionPane === 'detail' && nextNodeId && !(state.dialogueSeen && state.dialogueSeen[preKey])) {
+    openDispatchDialogue(state, nextNodeId, 'pre');
   }
   return state;
 }
 
 function setExpeditionResultClosed(state) {
-  if (state.battle && state.battle.outcome !== 'victory') state.battle = null;
+  const battle = state.battle;
+  if (battle && battle.outcome !== 'victory') {
+    const script = FIELD_DIALOGUES[battle.nodeId];
+    const failKey = dialogueKey(battle.nodeId, 'fail');
+    if (script && script.fail && !(state.dialogueSeen && state.dialogueSeen[failKey])) {
+      openDispatchDialogue(state, battle.nodeId, 'fail');
+    }
+    state.battle = null;
+  }
   return state;
 }
 
@@ -3359,7 +3476,8 @@ Page({
   },
 
   onOpenDispatch() {
-    const result = domain.openDispatchDialogue(this.state, this.state.expedition.selectedNode);
+    const phase = (this.data.expeditionView && this.data.expeditionView.selected.dispatchPhase) || 'pre';
+    const result = domain.openDispatchDialogue(this.state, this.state.expedition.selectedNode, phase);
     if (!result.ok) {
       wx.showToast({ title: result.msg, icon: 'none', duration: 1400 });
       return;
@@ -3641,5 +3759,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:508323964e","data/full-data.js:4b7bdc05b2","data/worldview-data.js:7f2ae5023e","utils/domain.js:9d061d22a2","pages/index/index.js:b394f16672"],"version":"v0.37.0-miniprogram-worldview-briefing"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:189d3472dd","data/full-data.js:4b7bdc05b2","data/worldview-data.js:6d5f1d3437","utils/domain.js:bf4a42fcd7","pages/index/index.js:5af9c162bd"],"version":"v0.37.1-miniprogram-dialogue-revision"};
 })();
