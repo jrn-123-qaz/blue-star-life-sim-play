@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.35.1-miniprogram-balance-and-rewards",
+  "version": "v0.35.2-miniprogram-still-health-bars",
   "attrs": [
     {
       "id": "hp",
@@ -1032,7 +1032,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.35.1-miniprogram-balance-and-rewards';
+const VERSION = 'v0.35.2-miniprogram-still-health-bars';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -3438,5 +3438,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:e0fae5abd4","data/full-data.js:4b7bdc05b2","utils/domain.js:384ad9f2a6","pages/index/index.js:1e2da411ac"],"version":"v0.35.1-miniprogram-balance-and-rewards"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:cbe408f355","data/full-data.js:4b7bdc05b2","utils/domain.js:b602e33051","pages/index/index.js:1e2da411ac"],"version":"v0.35.2-miniprogram-still-health-bars"};
 })();
