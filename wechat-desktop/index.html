@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="蓝星人生模拟微信小程序当前版本的电脑端同步预览：不用扫码，直接点。">
+  <title>蓝星人生模拟 · 电脑端同步预览</title>
+  <link rel="stylesheet" href="mini-styles.css">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <div class="preview-shell">
+    <header class="preview-bar">
+      <div class="preview-brand">
+        <span class="preview-brand-mark">蓝</span>
+        <span>蓝星人生模拟</span>
+        <span class="preview-tag">电脑端同步预览</span>
+      </div>
+      <div class="preview-device-tabs" role="group" aria-label="预览尺寸">
+        <button type="button" class="preview-device-btn is-active" data-device="k70">K70 835×360</button>
+        <button type="button" class="preview-device-btn" data-device="dev">844×390</button>
+      </div>
+      <span class="preview-version" id="preview-version">微信版</span>
+      <button type="button" class="preview-reset" id="preview-reset" title="重新载入新档">重开一档</button>
+    </header>
+
+    <main class="preview-stage">
+      <div class="preview-slot" id="preview-slot">
+        <div class="preview-frame" id="preview-frame">
+          <div id="app-root"></div>
+          <div class="desktop-toast" id="desktop-toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="preview-foot">
+      与微信小程序共用同一份 WXML、WXSS、<code>domain.js</code> 与页面事件；这里只是把微信运行环境换成浏览器壳。
+      战斗里普攻自动走，满 3 格会亮【放大招！】，不点 3 秒后也会自动放。刷新或重开一档即新档。
+    </footer>
+  </div>
+
+  <script src="mini-bundle.js"></script>
+  <script src="wxml-ast.js"></script>
+  <script src="preview.js"></script>
+</body>
+</html>
