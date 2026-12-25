@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.35.2-miniprogram-still-health-bars",
+  "version": "v0.36.0-miniprogram-stamina-skeleton",
   "attrs": [
     {
       "id": "hp",
@@ -1032,7 +1032,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.35.2-miniprogram-still-health-bars';
+const VERSION = 'v0.36.0-miniprogram-stamina-skeleton';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -1080,6 +1080,10 @@ const BATTLE_MAX_ROUNDS = 12;
 const BATTLE_ENERGY_MAX = 3;
 const BATTLE_ULT_PLAYER_MULT = 2.5;
 const BATTLE_ULT_FOE_FALLBACK = 1.55;
+/* v0.36.0 体力：开发期不用真扣；上架前把 staminaUnlimited 关掉即可启用。 */
+const STAMINA_MAX = 30;
+const STAMINA_COST_PER_RUN = 1;
+const STAMINA_UNLIMITED_DEV = true;
 const BATTLE_DAMAGE_REDUCTION_MAX = 0.45;
 
 function battleDamageAfterReduction(amount, gear) {
@@ -1162,6 +1166,8 @@ function createDemoState() {
     bag: { consumables: Object.assign({}, full.INITIAL_CONSUMABLES), prepared: [] },
     expedition: { selectedNode: 'N01', done: [], clears: {} },
     expeditionPane: 'list',
+    stamina: STAMINA_MAX,
+    staminaUnlimited: STAMINA_UNLIMITED_DEV,
     objectives: { claimed: [] },
     tally: { ultUses: 0 },
     morePane: 'hub',
@@ -1200,6 +1206,8 @@ function createFreshState() {
   state.bag.consumables = Object.assign({}, full.INITIAL_CONSUMABLES);
   state.bag.prepared = [];
   state.expedition = { selectedNode: 'N01', done: [], clears: {} };
+  state.stamina = STAMINA_MAX;
+  state.staminaUnlimited = STAMINA_UNLIMITED_DEV;
   state.objectives = { claimed: [] };
   state.tally = { ultUses: 0 };
   state.ledger = [];
@@ -1511,6 +1519,9 @@ function buildView(state) {
     unlockedCount,
     memoryTotal: state.memoryTotal,
     walletText: String(state.star).replace(/\B(?=(\d{3})+(?!\d))/g, ','),
+    staminaText: state.staminaUnlimited ? '∞' : String(state.stamina || 0),
+    staminaUnlimited: Boolean(state.staminaUnlimited),
+    staminaCost: STAMINA_COST_PER_RUN,
     bagView: buildBagView(state),
     expeditionView: buildExpeditionView(state),
     objectiveView,
@@ -2291,11 +2302,23 @@ function autoPlayerAction(state) {
   return usePlayerAction(state, action);
 }
 
+function canSpendStamina(state) {
+  return Boolean(state.staminaUnlimited) || (Number(state.stamina) || 0) >= STAMINA_COST_PER_RUN;
+}
+
+function spendStamina(state) {
+  if (state.staminaUnlimited) return true;
+  if (!canSpendStamina(state)) return false;
+  state.stamina = (Number(state.stamina) || 0) - STAMINA_COST_PER_RUN;
+  return true;
+}
+
 function startExpeditionBattle(state, nodeId, rng) {
   const node = EXPEDITION_BY_ID[nodeId || state.expedition.selectedNode];
   if (!node) return { ok: false, msg: '没有这个关卡。' };
   const sid = expeditionNodeState(state, node);
   if (sid !== 'available' && sid !== 'done') return { ok: false, msg: '这一关现在还不能挑战。' };
+  if (!spendStamina(state)) return { ok: false, msg: '体力不足：每次挑战要 ' + STAMINA_COST_PER_RUN + ' 点体力。' };
   const battle = createEnergyBattle(state, node, rng);
   battle.firstClear = sid === 'available';
   battle.canSkip = !battle.firstClear;
@@ -2367,6 +2390,7 @@ function sweepExpedition(state, nodeId) {
   if (!node) return { ok: false, msg: '没有这个关卡。' };
   if (state.expedition.done.indexOf(node.id) === -1) return { ok: false, msg: '首次挑战必须实际打一遍，通关后才能扫荡。' };
   if (state.battle) return { ok: false, msg: '先把当前战斗打完。' };
+  if (!spendStamina(state)) return { ok: false, msg: '体力不足：每次扫荡要 ' + STAMINA_COST_PER_RUN + ' 点体力。' };
   state.expedition.selectedNode = node.id;
   state.expeditionPane = 'detail';
   grantExpeditionClearReward(state, node, 'sweep');
@@ -2912,6 +2936,8 @@ function buyResidueGear(state, itemId) {
 
 module.exports = {
   VERSION,
+  STAMINA_MAX,
+  STAMINA_COST_PER_RUN,
   data,
   ATTRS,
   SLOTS,
@@ -3438,5 +3464,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:cbe408f355","data/full-data.js:4b7bdc05b2","utils/domain.js:b602e33051","pages/index/index.js:1e2da411ac"],"version":"v0.35.2-miniprogram-still-health-bars"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:28456b5d5e","data/full-data.js:4b7bdc05b2","utils/domain.js:3e59599f46","pages/index/index.js:1e2da411ac"],"version":"v0.36.0-miniprogram-stamina-skeleton"};
 })();
