@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.35.0-miniprogram-simple-battle-goals",
+  "version": "v0.35.1-miniprogram-balance-and-rewards",
   "attrs": [
     {
       "id": "hp",
@@ -1032,7 +1032,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.35.0-miniprogram-simple-battle-goals';
+const VERSION = 'v0.35.1-miniprogram-balance-and-rewards';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -1045,34 +1045,35 @@ const CONSUMABLE_BY_ID = {};
 for (const item of full.CONSUMABLES) CONSUMABLE_BY_ID[item.id] = item;
 const EXPEDITION_BY_ID = {};
 for (const node of full.EXPEDITION.nodes) EXPEDITION_BY_ID[node.id] = node;
-/* v0.30.0：敌人真正的属性重排，不是改建议值。
-   原网页数据并不是递进曲线：N02 输出 140，N03/N05/N06 反而回落。
-   现在逐关重写敌人的七项属性：血量/输出/防御递增，命中/闪避/暴击也随之抬升；
-   N10 指挥核心是明确 Boss 跃升（建议战力 1195 → 1453，而不是 +35）。
+/* v0.30.0 曾经重排敌人七项属性；v0.35.1 战斗简化后再按现引擎校准。
    建议战力仍由敌人这七项属实战分 ×0.55 算出来，没有额外的显示补丁。 */
+/* v0.35.1：战斗简化后，N04–N10 的血量与 N10 速度重新按现引擎校准；
+   前3关与其它属性保留。基准：前两阶六件扩增装自动 N01–N09 97–100%、N10 70%；
+   正常三件掉落装打 N04 约六成。 */
 const ENEMY_REBALANCE = {
   N01: { hp: 72, output: 88, buffer: 4, mobility: 8, calibration: 50, evasion: 4, tolerance: 1 },
   N02: { hp: 95, output: 110, buffer: 5, mobility: 8, calibration: 50, evasion: 4, tolerance: 1 },
   N03: { hp: 105, output: 118, buffer: 6, mobility: 9, calibration: 54, evasion: 5, tolerance: 2 },
-  N04: { hp: 180, output: 130, buffer: 8, mobility: 11, calibration: 60, evasion: 6, tolerance: 2 },
-  N05: { hp: 165, output: 145, buffer: 8, mobility: 13, calibration: 68, evasion: 7, tolerance: 3 },
-  N06: { hp: 182, output: 160, buffer: 8, mobility: 14, calibration: 75, evasion: 7, tolerance: 2 },
-  N07: { hp: 215, output: 177, buffer: 10, mobility: 17, calibration: 85, evasion: 10, tolerance: 3 },
-  N08: { hp: 290, output: 192, buffer: 13, mobility: 21, calibration: 95, evasion: 11, tolerance: 5 },
-  N09: { hp: 230, output: 219, buffer: 11, mobility: 18, calibration: 102, evasion: 13, tolerance: 4 },
-  N10: { hp: 398, output: 258, buffer: 17, mobility: 25, calibration: 125, evasion: 13, tolerance: 8 }
+  N04: { hp: 110, output: 130, buffer: 8, mobility: 11, calibration: 60, evasion: 6, tolerance: 2 },
+  N05: { hp: 110, output: 145, buffer: 8, mobility: 13, calibration: 68, evasion: 7, tolerance: 3 },
+  N06: { hp: 105, output: 160, buffer: 8, mobility: 14, calibration: 75, evasion: 7, tolerance: 2 },
+  N07: { hp: 90, output: 177, buffer: 10, mobility: 17, calibration: 85, evasion: 10, tolerance: 3 },
+  N08: { hp: 70, output: 192, buffer: 13, mobility: 21, calibration: 95, evasion: 11, tolerance: 5 },
+  N09: { hp: 70, output: 219, buffer: 11, mobility: 18, calibration: 102, evasion: 13, tolerance: 4 },
+  N10: { hp: 63, output: 258, buffer: 17, mobility: 28, calibration: 125, evasion: 13, tolerance: 8 }
 };
 for (const node of full.EXPEDITION.nodes) Object.assign(node.foe, ENEMY_REBALANCE[node.id]);
 
-/* v0.35.0 外勤目标：只做一件事——给下一个看得见的小目标，完成立即领星筹。 */
+/* v0.35.0 外勤目标：给下一个看得见的小目标，完成立即领奖。 */
+/* v0.35.1：奖励不再全是星筹：星筹/淬光晶屑/残晶/扩增级装备/协合级装备各有用处。 */
 const OBJECTIVE_DEFS = [
-  { id: 'first-clear', title: '初战告捷', desc: '通关任意关卡 1 次', kind: 'clearTotal', target: 1, reward: 80 },
-  { id: 'first-gear', title: '第一件装备', desc: '获得任意装备 1 件', kind: 'gearTotal', target: 1, reward: 60 },
-  { id: 'first-enhance', title: '第一次改造', desc: '强化任意装备 1 次', kind: 'enhanceCount', target: 1, reward: 60 },
-  { id: 'first-ult', title: '放个大招', desc: '累计释放大招 1 次', kind: 'ultTotal', target: 1, reward: 50 },
-  { id: 'clears-three', title: '轻车熟路', desc: '累计通关 3 次', kind: 'clearTotal', target: 3, reward: 150 },
-  { id: 'node-N03', title: '熔铸工坊', desc: '通关 N03 熔铸工坊', kind: 'nodeDone', target: 1, nodeId: 'N03', reward: 200 },
-  { id: 'node-N10', title: '第九区结案', desc: '通关 N10 铁骸权柄', kind: 'nodeDone', target: 1, nodeId: 'N10', reward: 500 }
+  { id: 'first-clear', title: '初战告捷', desc: '通关任意关卡 1 次', kind: 'clearTotal', target: 1, reward: { star: 80 } },
+  { id: 'first-gear', title: '第一件装备', desc: '获得任意装备 1 件', kind: 'gearTotal', target: 1, reward: { upgradeMaterials: 2 } },
+  { id: 'first-enhance', title: '第一次改造', desc: '强化任意装备 1 次', kind: 'enhanceCount', target: 1, reward: { residue: 12 } },
+  { id: 'first-ult', title: '放个大招', desc: '累计释放大招 1 次', kind: 'ultTotal', target: 1, reward: { star: 50 } },
+  { id: 'clears-three', title: '轻车熟路', desc: '累计通关 3 次', kind: 'clearTotal', target: 3, reward: { gearTier: 'augment' } },
+  { id: 'node-N03', title: '熔铸工坊', desc: '通关 N03 熔铸工坊', kind: 'nodeDone', target: 1, nodeId: 'N03', reward: { upgradeMaterials: 5 } },
+  { id: 'node-N10', title: '第九区结案', desc: '通关 N10 铁骸权柄', kind: 'nodeDone', target: 1, nodeId: 'N10', reward: { gearTier: 'synergy' } }
 ];
 
 const BATTLE_MAX_ROUNDS = 12;
@@ -2396,6 +2397,16 @@ function objectiveProgress(state, objective) {
   return 0;
 }
 
+function objectiveRewardParts(reward) {
+  const parts = [];
+  if (!reward) return parts;
+  if (reward.star) parts.push('星筹 +' + reward.star);
+  if (reward.upgradeMaterials) parts.push('淬光晶屑 ×' + reward.upgradeMaterials);
+  if (reward.residue) parts.push('残晶 ×' + reward.residue);
+  if (reward.gearTier) parts.push((SHORT_TIER_NAME[reward.gearTier] || '') + '装备 ×1');
+  return parts;
+}
+
 function buildObjectiveView(state) {
   const claimed = (state.objectives && state.objectives.claimed) || [];
   const items = OBJECTIVE_DEFS.map((objective) => {
@@ -2407,7 +2418,7 @@ function buildObjectiveView(state) {
       progressText: Math.min(progress, objective.target) + ' / ' + objective.target,
       done, claimed: isClaimed, canClaim: done && !isClaimed,
       status: isClaimed ? '已领取' : done ? '可领取' : '进行中',
-      rewardText: '星筹 +' + objective.reward
+      rewardText: objectiveRewardParts(objective.reward).join(' · ')
     });
   });
   return {
@@ -2424,10 +2435,27 @@ function claimObjective(state, objectiveId) {
   state.objectives.claimed = state.objectives.claimed || [];
   if (state.objectives.claimed.indexOf(objective.id) !== -1) return { ok: false, msg: '这个目标的奖励已经领过了。' };
   if (objectiveProgress(state, objective) < objective.target) return { ok: false, msg: '这个目标还没完成。' };
+  const reward = objective.reward || {};
+  const parts = [];
+  if (reward.star) {
+    addStarLedger(state, reward.star, '外勤目标 · ' + objective.title);
+    parts.push('星筹 +' + reward.star);
+  }
+  if (reward.upgradeMaterials) {
+    state.upgradeMaterials = (state.upgradeMaterials || 0) + reward.upgradeMaterials;
+    parts.push('淬光晶屑 ×' + reward.upgradeMaterials);
+  }
+  if (reward.residue) {
+    state.residue = (state.residue || 0) + reward.residue;
+    parts.push('残晶 ×' + reward.residue);
+  }
+  if (reward.gearTier) {
+    const drop = rollEquipmentDrop(state, '外勤目标 · ' + objective.title, reward.gearTier);
+    parts.push(drop.tierName + '「' + drop.name + '」×1');
+  }
   state.objectives.claimed.push(objective.id);
-  addStarLedger(state, objective.reward, '外勤目标 · ' + objective.title);
   markFlag(state, 'objective');
-  return { ok: true, msg: '已领取「' + objective.title + '」 · 星筹 +' + objective.reward };
+  return { ok: true, msg: '已领取「' + objective.title + '」 · ' + parts.join(' · '), rewards: parts };
 }
 
 /* ---------- 更多：智库 / 入职指引 / 资产账簿 ---------- */
@@ -3410,5 +3438,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:d5f8e68887","data/full-data.js:4b7bdc05b2","utils/domain.js:e2a49a550b","pages/index/index.js:1e2da411ac"],"version":"v0.35.0-miniprogram-simple-battle-goals"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:e0fae5abd4","data/full-data.js:4b7bdc05b2","utils/domain.js:384ad9f2a6","pages/index/index.js:1e2da411ac"],"version":"v0.35.1-miniprogram-balance-and-rewards"};
 })();
