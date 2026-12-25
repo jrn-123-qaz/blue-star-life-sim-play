@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.38.0-miniprogram-first-clear-tutorial",
+  "version": "v0.38.1-miniprogram-tutorial-voice",
   "attrs": [
     {
       "id": "hp",
@@ -1041,47 +1041,46 @@ module.exports = {
         { who: 'dispatcher', text: '巡检表记得拿。别只拍照片。' }
       ],
       post: [
-        { who: 'dispatcher', text: '喂？还喘气吗？' },
-        { who: 'player', text: '还喘。巡哨趴下了。它后背的灯还亮着。' },
-        { who: 'dispatcher', text: '别碰灯。巡检表呢？' },
-        { who: 'player', text: '找到了。夹在枪架下面，还烫手。' },
-        { who: 'dispatcher', text: '上面写的什么？' },
-        { who: 'player', text: '前几页都是打勾。最后一行不一样。「交班未回执」。' },
-        { who: 'dispatcher', text: '交班未回执……' },
-        { who: 'player', text: '旁边有签名栏。空的。' },
-        { who: 'dispatcher', text: '别在上面写字。装好，带回来。' },
-        { who: 'player', text: '这就完了？' },
-        { who: 'dispatcher', text: '先把东西带回来。' },
-        { who: 'dispatcher', text: '等等。' },
-        { who: 'player', text: '又怎么了？' },
-        { who: 'dispatcher', text: '你的第一笔外勤经费。星筹一千，淬光晶屑十枚。签个字。' },
-        { who: 'player', text: '还要签字？' },
-        { who: 'dispatcher', text: '签收。' },
-        { who: 'player', text: '……行。' },
-        { who: 'dispatcher', text: '钱和晶屑只有第一单有。别乱花。' },
-        { who: 'dispatcher', text: '刚才掉的那件「{item}」，打开整备，进「培养」。就升它。' },
-        { who: 'player', text: '怎么升？' },
-        { who: 'dispatcher', text: '点「强化 +1」。一枚晶屑，涨百分之三。先按一次给我看看。' },
-        { who: 'player', text: '现在？' },
-        { who: 'dispatcher', text: '现在。我等着看数。' }
+        { who: 'dispatcher', text: '喂。完事了？' },
+        { who: 'player', text: '完了。巡哨不动了。它背后的灯还亮着。' },
+        { who: 'dispatcher', text: '别碰。巡检表呢？' },
+        { who: 'player', text: '枪架底下压着。刚摸了一把，烫手。' },
+        { who: 'dispatcher', text: '最后一行。念。' },
+        { who: 'player', text: '前头全是勾。最后一行写着「交班未回执」。' },
+        { who: 'dispatcher', text: '……交班未回执。' },
+        { who: 'player', text: '签名栏空着。' },
+        { who: 'dispatcher', text: '别签。照原样装好，带回来。' },
+        { who: 'player', text: '它在等谁签？' },
+        { who: 'dispatcher', text: '我要知道就不在这儿接你电话了。回来再说。' },
+        { who: 'dispatcher', text: '账上多了一笔，看见没有？' },
+        { who: 'player', text: '一千星筹。谁这么大方？' },
+        { who: 'dispatcher', text: '指挥部。首单的启动费，另搭十个淬光晶屑。就这一回。' },
+        { who: 'player', text: '十个。够干吗？' },
+        { who: 'dispatcher', text: '够你把刚掉的那件「{item}」练一下。整备，培养，点「强化 +1」。' },
+        { who: 'player', text: '这也算带教？' },
+        { who: 'dispatcher', text: '上面给的单子就这几行。你先按，我这边还得勾「已带教」。' },
+        { who: 'player', text: '行。' },
+        { who: 'dispatcher', text: '我等着。' }
       ],
       followup: [
         { who: 'dispatcher', text: '成了？' },
         { who: 'player', text: '成了。+1。' },
-        { who: 'dispatcher', text: '这一下叫强化。晶屑只花在这里。每点让基础效果多百分之三，升到本阶上限就停。' },
-        { who: 'player', text: '那星星呢？' },
-        { who: 'dispatcher', text: '升星。同名装备多出一件，去「培养」里点。每星多百分之十五，最多五星。别拿你唯一的一件去填。' },
-        { who: 'player', text: '记下了。' },
-        { who: 'dispatcher', text: '还有「叠格」。五件同阶放上去，花星筹，换一件下一阶。成了就升，炸了给点残晶。' },
-        { who: 'player', text: '听起来不怎么稳。' },
-        { who: 'dispatcher', text: '本来就不稳。' },
-        { who: 'dispatcher', text: '「残晶工坊」用两枚残晶换一枚晶屑，也能换装备。五阶那件每账号只换一次。' },
-        { who: 'player', text: '不要的装备呢？' },
-        { who: 'dispatcher', text: '在「培养」里分解，换残晶。正穿着又只剩一件的，先脱下来。' },
-        { who: 'player', text: '还有别的吗？' },
-        { who: 'dispatcher', text: '装备位、库存、详情都在「整备 → 装备」。词条、槽位合不合适，自己看。' },
-        { who: 'player', text: '好。' },
-        { who: 'dispatcher', text: '讲完了。去第二段吧。' }
+        { who: 'dispatcher', text: '行，第一项算过了。先别挂，剩下几项我得念完。' },
+        { who: 'player', text: '还有？' },
+        { who: 'dispatcher', text: '有。上头说少念一项，这趟就不算带教。' },
+        { who: 'dispatcher', text: '「强化」吃淬光晶屑，一点加百分之三，到顶就按不动了。晶屑留点底，别都喂一件。' },
+        { who: 'dispatcher', text: '「升星」得拿同名装备凑。一星多百分之十五，最多五星。同名不够就别点，免得把你那件也填进去。' },
+        { who: 'player', text: '叠格呢？' },
+        { who: 'dispatcher', text: '五件同阶押进去，交星筹，成了换一件下一阶的。' },
+        { who: 'player', text: '不成呢？' },
+        { who: 'dispatcher', text: '给残晶。' },
+        { who: 'dispatcher', text: '残晶别扔。残晶工坊里两枚换一枚晶屑，也能换装备。五阶那件一个人只能兑一次。' },
+        { who: 'dispatcher', text: '不要的装备在「培养」里分解，也出残晶。正穿着又只剩一件的，得先卸。' },
+        { who: 'player', text: '装备那儿呢？' },
+        { who: 'dispatcher', text: '「整备 → 装备」。八个装备位，库存，详情，都在那一页。词条自己看。' },
+        { who: 'player', text: '讲完了？' },
+        { who: 'dispatcher', text: '完了。培训记录我交了。' },
+        { who: 'dispatcher', text: '去断轨枢纽。别磨蹭。' }
       ],
       fail: [
         { who: 'dispatcher', text: '喂？信号断了。还活着吗？' },
@@ -1235,7 +1234,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.38.0-miniprogram-first-clear-tutorial';
+const VERSION = 'v0.38.1-miniprogram-tutorial-voice';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -2950,7 +2949,7 @@ function buildGrowthView(state) {
   const tutorialItem = tutorialActive ? ITEM_BY_ID[state.upgradeTutorial.targetId] : null;
   const tutorialView = tutorialItem ? {
     targetId: tutorialItem.id, name: tutorialItem.name,
-    text: '就这件「' + tutorialItem.name + '」。点下面的「强化 +1」。只升这一件。'
+    text: '先拿「' + tutorialItem.name + '」练手。点下面的「强化 +1」。'
   } : null;
   const chosen = state.selectedItem && ITEM_BY_ID[state.selectedItem] && inventoryCount(state, state.selectedItem) > 0
     ? ITEM_BY_ID[state.selectedItem] : owned[0] || null;
@@ -3844,5 +3843,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:e1069b9ef3","data/full-data.js:4b7bdc05b2","data/worldview-data.js:d2ebcf138a","utils/domain.js:d3ad0109f0","pages/index/index.js:5af9c162bd"],"version":"v0.38.0-miniprogram-first-clear-tutorial"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:335c8ca3a0","data/full-data.js:4b7bdc05b2","data/worldview-data.js:3decc9e5dc","utils/domain.js:e702512d79","pages/index/index.js:5af9c162bd"],"version":"v0.38.1-miniprogram-tutorial-voice"};
 })();
