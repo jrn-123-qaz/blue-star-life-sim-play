@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.37.1-miniprogram-dialogue-revision",
+  "version": "v0.38.0-miniprogram-first-clear-tutorial",
   "attrs": [
     {
       "id": "hp",
@@ -979,11 +979,12 @@ module.exports = {
 
     },
     "data/worldview-data.js": function (module, exports, require) {
-/* v0.37.1 第九区世界观：第一批可查验的智库条目 + N01–N03 战前/战后/失利调度对话。
+/* v0.38.0 第九区世界观：第一批可查验的智库条目 + N01–N03 战前/战后/失利调度对话。
    只读数据；不改数值、关卡、掉落或战斗规则。
    「卷宗」是玩家界面叫法；调度员只说「你的单子」「这次外勤」「通知」。 */
 
 module.exports = {
+  N01_STARTER_GRANT: { id: 'n01-first-clear', star: 1000, upgradeMaterials: 10 },
   CODEX_ENTRIES: [
     {
       id: 'world_joint_command', category: 'world', no: 'W3',
@@ -1050,7 +1051,37 @@ module.exports = {
         { who: 'player', text: '旁边有签名栏。空的。' },
         { who: 'dispatcher', text: '别在上面写字。装好，带回来。' },
         { who: 'player', text: '这就完了？' },
-        { who: 'dispatcher', text: '先把东西带回来。' }
+        { who: 'dispatcher', text: '先把东西带回来。' },
+        { who: 'dispatcher', text: '等等。' },
+        { who: 'player', text: '又怎么了？' },
+        { who: 'dispatcher', text: '你的第一笔外勤经费。星筹一千，淬光晶屑十枚。签个字。' },
+        { who: 'player', text: '还要签字？' },
+        { who: 'dispatcher', text: '签收。' },
+        { who: 'player', text: '……行。' },
+        { who: 'dispatcher', text: '钱和晶屑只有第一单有。别乱花。' },
+        { who: 'dispatcher', text: '刚才掉的那件「{item}」，打开整备，进「培养」。就升它。' },
+        { who: 'player', text: '怎么升？' },
+        { who: 'dispatcher', text: '点「强化 +1」。一枚晶屑，涨百分之三。先按一次给我看看。' },
+        { who: 'player', text: '现在？' },
+        { who: 'dispatcher', text: '现在。我等着看数。' }
+      ],
+      followup: [
+        { who: 'dispatcher', text: '成了？' },
+        { who: 'player', text: '成了。+1。' },
+        { who: 'dispatcher', text: '这一下叫强化。晶屑只花在这里。每点让基础效果多百分之三，升到本阶上限就停。' },
+        { who: 'player', text: '那星星呢？' },
+        { who: 'dispatcher', text: '升星。同名装备多出一件，去「培养」里点。每星多百分之十五，最多五星。别拿你唯一的一件去填。' },
+        { who: 'player', text: '记下了。' },
+        { who: 'dispatcher', text: '还有「叠格」。五件同阶放上去，花星筹，换一件下一阶。成了就升，炸了给点残晶。' },
+        { who: 'player', text: '听起来不怎么稳。' },
+        { who: 'dispatcher', text: '本来就不稳。' },
+        { who: 'dispatcher', text: '「残晶工坊」用两枚残晶换一枚晶屑，也能换装备。五阶那件每账号只换一次。' },
+        { who: 'player', text: '不要的装备呢？' },
+        { who: 'dispatcher', text: '在「培养」里分解，换残晶。正穿着又只剩一件的，先脱下来。' },
+        { who: 'player', text: '还有别的吗？' },
+        { who: 'dispatcher', text: '装备位、库存、详情都在「整备 → 装备」。词条、槽位合不合适，自己看。' },
+        { who: 'player', text: '好。' },
+        { who: 'dispatcher', text: '讲完了。去第二段吧。' }
       ],
       fail: [
         { who: 'dispatcher', text: '喂？信号断了。还活着吗？' },
@@ -1156,6 +1187,7 @@ for (const entry of worldview.CODEX_ENTRIES) {
   if (!full.CODEX_ENTRIES.some((existing) => existing.id === entry.id)) full.CODEX_ENTRIES.push(entry);
 }
 const FIELD_DIALOGUES = worldview.FIELD_DIALOGUES || {};
+const N01_STARTER_GRANT = worldview.N01_STARTER_GRANT || { star: 1000, upgradeMaterials: 10 };
 
 const ATTRS = data.attrs;
 const ATTR_BY_ID = {};
@@ -1203,7 +1235,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.37.1-miniprogram-dialogue-revision';
+const VERSION = 'v0.38.0-miniprogram-first-clear-tutorial';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -1342,6 +1374,8 @@ function createDemoState() {
     dialogue: null,
     dialogueSeen: {},
     codexUnlocks: {},
+    starterGranted: false,
+    upgradeTutorial: null,
     objectives: { claimed: [] },
     tally: { ultUses: 0 },
     morePane: 'hub',
@@ -1385,6 +1419,8 @@ function createFreshState() {
   state.dialogue = null;
   state.dialogueSeen = {};
   state.codexUnlocks = {};
+  state.starterGranted = false;
+  state.upgradeTutorial = null;
   state.objectives = { claimed: [] };
   state.tally = { ultUses: 0 };
   state.ledger = [];
@@ -1919,7 +1955,7 @@ function buildExpeditionView(state) {
   };
 }
 
-const DIALOGUE_PHASE_LABEL = { pre: '战前', post: '战后', fail: '失手' };
+const DIALOGUE_PHASE_LABEL = { pre: '战前', post: '战后', fail: '失手', followup: '带教' };
 
 function dialogueKey(nodeId, phase) {
   return nodeId + ':' + phase;
@@ -1970,6 +2006,8 @@ function buildDialogView(state) {
   if (!lines || !lines[current.index] || !node) return null;
   const line = lines[current.index];
   const isPlayer = line.who === 'player';
+  const targetItem = state.upgradeTutorial && ITEM_BY_ID[state.upgradeTutorial.targetId];
+  const text = targetItem ? line.text.replace(/\{item\}/g, targetItem.name) : line.text.replace(/\{item\}/g, '刚掉落的那件装备');
   return {
     nodeId: current.nodeId,
     phase: current.phase,
@@ -1978,7 +2016,7 @@ function buildDialogView(state) {
     name: isPlayer ? '外勤承包人' : '接线员',
     role: isPlayer ? '你' : '外勤调度',
     who: line.who,
-    text: line.text,
+    text,
     index: current.index + 1,
     total: lines.length,
     isLast: current.index === lines.length - 1
@@ -2626,7 +2664,15 @@ function confirmExpeditionBattle(state) {
   if (battle.outcome !== 'victory') return { ok: false, msg: '本场挑战失败。' };
   const node = EXPEDITION_BY_ID[battle.nodeId];
   if (!node) return { ok: false, msg: '关卡档案缺失。' };
-  grantExpeditionClearReward(state, node, 'battle');
+  const reward = grantExpeditionClearReward(state, node, 'battle');
+  if (node.id === 'N01' && reward.firstClear && !state.starterGranted) {
+    state.starterGranted = true;
+    addStarLedger(state, N01_STARTER_GRANT.star, 'N01 首通 · 外勤启动经费');
+    state.upgradeMaterials = (state.upgradeMaterials || 0) + N01_STARTER_GRANT.upgradeMaterials;
+    reward.starterGrant = { star: N01_STARTER_GRANT.star, upgradeMaterials: N01_STARTER_GRANT.upgradeMaterials };
+    state.selectedItem = reward.drop.id;
+    state.upgradeTutorial = { targetId: reward.drop.id, active: true, completed: false };
+  }
   state.battle = null;
   state.expeditionPane = 'detail';
   const postKey = dialogueKey(node.id, 'post');
@@ -2650,6 +2696,16 @@ function sweepExpedition(state, nodeId) {
 
 function dismissReward(state) {
   state.reward = null;
+  if (isUpgradeTutorialActive(state)) {
+    const target = ITEM_BY_ID[state.upgradeTutorial.targetId];
+    if (target && inventoryCount(state, target.id) > 0) {
+      state.selectedItem = target.id;
+      state.mainView = 'more';
+      state.morePane = 'growth';
+      state.dismantleConfirmId = null;
+      return state;
+    }
+  }
   const nextNodeId = state.expedition && state.expedition.selectedNode;
   const preKey = nextNodeId && dialogueKey(nextNodeId, 'pre');
   if (!state.dialogue && state.expeditionPane === 'detail' && nextNodeId && !(state.dialogueSeen && state.dialogueSeen[preKey])) {
@@ -2884,8 +2940,18 @@ function ownedForGrowth(state) {
   });
 }
 
+function isUpgradeTutorialActive(state) {
+  return Boolean(state.upgradeTutorial && state.upgradeTutorial.active);
+}
+
 function buildGrowthView(state) {
   const owned = ownedForGrowth(state);
+  const tutorialActive = isUpgradeTutorialActive(state);
+  const tutorialItem = tutorialActive ? ITEM_BY_ID[state.upgradeTutorial.targetId] : null;
+  const tutorialView = tutorialItem ? {
+    targetId: tutorialItem.id, name: tutorialItem.name,
+    text: '就这件「' + tutorialItem.name + '」。点下面的「强化 +1」。只升这一件。'
+  } : null;
   const chosen = state.selectedItem && ITEM_BY_ID[state.selectedItem] && inventoryCount(state, state.selectedItem) > 0
     ? ITEM_BY_ID[state.selectedItem] : owned[0] || null;
   const items = owned.map((item) => {
@@ -2896,7 +2962,7 @@ function buildGrowthView(state) {
       selected: chosen && chosen.id === item.id
     };
   });
-  if (!chosen) return { items, selected: null, residue: state.residue || 0, upgradeMaterials: state.upgradeMaterials || 0 };
+  if (!chosen) return { items, selected: null, residue: state.residue || 0, upgradeMaterials: state.upgradeMaterials || 0, tutorial: tutorialView };
   const growth = growthFor(state, chosen.id);
   const cap = enhanceCap(chosen);
   const nextEnhanceCost = enhanceMaterialCost(state, chosen);
@@ -2904,16 +2970,18 @@ function buildGrowthView(state) {
   const copies = inventoryCount(state, chosen.id);
   const reward = dismantleReward(state, chosen);
   const blocked = dismantleBlocked(state, chosen);
+  const tutorialBlocksEnhance = tutorialActive && tutorialItem && chosen.id !== state.upgradeTutorial.targetId;
   return {
-    items, residue: state.residue || 0, upgradeMaterials: state.upgradeMaterials || 0,
+    items, residue: state.residue || 0, upgradeMaterials: state.upgradeMaterials || 0, tutorial: tutorialView,
     selected: {
       id: chosen.id, name: chosen.name, desc: chosen.desc, tierText: itemTierText(chosen),
       effects: effectRows(chosen, state), growthPlus: growth.plus, growthStars: growth.stars,
       starsText: '★'.repeat(growth.stars) + '☆'.repeat(5 - growth.stars),
       cap, copies, nextEnhanceCost, nextStarCost,
-      canEnhance: growth.plus < cap && (state.upgradeMaterials || 0) >= nextEnhanceCost,
+      canEnhance: !tutorialBlocksEnhance && growth.plus < cap && (state.upgradeMaterials || 0) >= nextEnhanceCost,
       canStar: nextStarCost !== null && copies >= nextStarCost + 1,
-      enhanceText: growth.plus >= cap ? '已达本大阶强化上限' : '需要淬光晶屑 ×' + nextEnhanceCost + '（持有 ' + (state.upgradeMaterials || 0) + '）',
+      enhanceText: tutorialBlocksEnhance ? '先升接线员指的那件「' + tutorialItem.name + '」。'
+        : growth.plus >= cap ? '已达本大阶强化上限' : '需要淬光晶屑 ×' + nextEnhanceCost + '（持有 ' + (state.upgradeMaterials || 0) + '）',
       starText: nextStarCost === null ? '已到五星' : '需要同名装备 ×' + nextStarCost + '（持有 ' + copies + '）',
       dismantleText: dismantleRewardText(reward), dismantleBlocked: blocked,
       confirmDismantle: state.dismantleConfirmId === chosen.id
@@ -2931,6 +2999,12 @@ function selectGrowthItem(state, itemId) {
 function enhanceSelectedGear(state) {
   const item = ITEM_BY_ID[state.selectedItem];
   if (!item || inventoryCount(state, item.id) <= 0) return { ok: false, msg: '请选择一件拥有的装备。' };
+  const tutorial = state.upgradeTutorial;
+  const inTutorial = tutorial && tutorial.active;
+  if (inTutorial && item.id !== tutorial.targetId) {
+    const target = ITEM_BY_ID[tutorial.targetId];
+    return { ok: false, msg: '先按接线员说的，把刚掉落的那件「' + (target ? target.name : '装备') + '」强化一次。' };
+  }
   const growth = growthFor(state, item.id);
   const cap = enhanceCap(item);
   if (growth.plus >= cap) return { ok: false, msg: '「' + item.name + '」已达到本大阶强化上限 +' + cap + '。' };
@@ -2939,6 +3013,13 @@ function enhanceSelectedGear(state) {
   state.upgradeMaterials -= cost;
   growth.plus += 1;
   state.dismantleConfirmId = null;
+  if (inTutorial && item.id === tutorial.targetId) {
+    tutorial.active = false;
+    tutorial.completed = true;
+    if (!(state.dialogueSeen && state.dialogueSeen[dialogueKey('N01', 'followup')])) {
+      openDispatchDialogue(state, 'N01', 'followup');
+    }
+  }
   return { ok: true, msg: '「' + item.name + '」强化至 +' + growth.plus + '。基础效果现在按 +3%/点 放大。' };
 }
 
@@ -2986,6 +3067,10 @@ function confirmDismantleSelected(state) {
 function askDismantleSelected(state) {
   const item = ITEM_BY_ID[state.selectedItem];
   if (!item || inventoryCount(state, item.id) <= 0) return { ok: false, msg: '请选择一件拥有的装备。' };
+  if (isUpgradeTutorialActive(state)) {
+    const target = ITEM_BY_ID[state.upgradeTutorial.targetId];
+    return { ok: false, msg: '先按接线员说的，把刚掉落的那件「' + (target ? target.name : '装备') + '」强化一次。' };
+  }
   if (dismantleBlocked(state, item)) return { ok: false, msg: '「' + item.name + '」正装备着且仅剩 1 件；先卸下再分解。' };
   state.dismantleConfirmId = item.id;
   if (item.tierOrder <= 3) return confirmDismantleSelected(state);
@@ -3759,5 +3844,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:189d3472dd","data/full-data.js:4b7bdc05b2","data/worldview-data.js:6d5f1d3437","utils/domain.js:bf4a42fcd7","pages/index/index.js:5af9c162bd"],"version":"v0.37.1-miniprogram-dialogue-revision"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:e1069b9ef3","data/full-data.js:4b7bdc05b2","data/worldview-data.js:d2ebcf138a","utils/domain.js:d3ad0109f0","pages/index/index.js:5af9c162bd"],"version":"v0.38.0-miniprogram-first-clear-tutorial"};
 })();
