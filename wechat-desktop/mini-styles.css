@@ -1256,3 +1256,30 @@ view {
 .primary-action.ult-action { height: 34px; padding: 0 20px; border-color: #ffd18b; color: #1b1319; background: linear-gradient(90deg, #ffb454, #ffe1a8); font-size: 15px; font-weight: 700; letter-spacing: 0.06em; box-shadow: 0 0 16px rgba(255, 180, 84, 0.55); animation: ultButtonPulse 0.7s ease-in-out infinite alternate; }
 @keyframes foeChargePulse { from { border-color: #4d3a46; box-shadow: inset 0 0 0 rgba(224, 139, 121, 0); } to { border-color: #d57e6b; box-shadow: inset 0 0 18px rgba(224, 139, 121, 0.16), 0 0 8px rgba(224, 139, 121, 0.25); } }
 @keyframes ultButtonPulse { from { box-shadow: 0 0 4px rgba(255, 180, 84, 0.28); } to { box-shadow: 0 0 22px rgba(255, 180, 84, 0.85); } }
+
+/* v0.34.0：读招战斗。下一手、破绽、三种行动都摆在台面上。 */
+.battle-next { flex: 0 1 auto; max-width: 64%; overflow: hidden; color: #c8bbac; font-size: 8.5px; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
+.battle-next.is-heavy { color: #ffd08b; }
+.battle-next.is-charge, .battle-next.is-shield, .battle-next.is-interference, .battle-next.is-prep { color: #f0a28f; }
+.battle-next.is-skip { color: #ffb454; }
+.battle-shield { flex: 0 0 auto; margin-right: auto; padding: 0 4px; border: 1px solid #4a6785; color: #a9c9e8; font-size: 8px; line-height: 1.35; }
+.battle-break-row { margin-top: 2px; }
+.battle-break-pips { display: flex; flex: 1; gap: 2px; height: 5px; }
+.battle-break-pip { flex: 1; box-sizing: border-box; border: 1px solid #5a4248; background: #281d25; transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+.battle-break-pip.is-on { border-color: #e69b86; background: #b96152; box-shadow: 0 0 6px rgba(224, 139, 121, 0.42); }
+.battle-now-head { align-items: center; justify-content: flex-start; }
+.battle-now-label { margin-left: 2px; }
+.battle-now-tools { display: flex; align-items: center; gap: 5px; margin-left: auto; }
+.battle-tool { padding: 1px 5px; box-sizing: border-box; border: 1px solid #393447; color: #9c918c; font-size: 8.5px; line-height: 1.25; white-space: nowrap; }
+.battle-tool.is-on, .battle-auto-link.is-on { border-color: #a87038; color: #ffe1ad; background: rgba(255, 180, 84, 0.11); }
+.battle-skip-link { color: #c8bbac; }
+.battle-commands { display: flex; width: 100%; gap: 5px; }
+.battle-command { display: flex; flex: 1 1 0; flex-direction: column; justify-content: center; min-width: 0; height: 38px; padding: 0 9px; box-sizing: border-box; border: 1px solid #393447; background: rgba(26, 23, 34, 0.55); }
+.battle-command-title { overflow: hidden; color: #f5ecdd; font-size: 12px; font-weight: 700; line-height: 1.1; white-space: nowrap; text-overflow: ellipsis; }
+.battle-command-note { overflow: hidden; margin-top: 1px; color: #9c918c; font-size: 8px; line-height: 1.15; white-space: nowrap; text-overflow: ellipsis; }
+.battle-command.is-normal { border-left: 2px solid #7ac8b4; }
+.battle-command.is-guard { border-left: 2px solid #8c91c5; }
+.battle-command.is-ult { border-color: #b57a37; border-left: 2px solid #ffb454; background: rgba(255, 180, 84, 0.10); }
+.battle-command.is-ult .battle-command-title { color: #ffe1ad; }
+.battle-command.is-disabled { border-color: #393447; background: rgba(26, 23, 34, 0.3); opacity: 0.38; }
+.battle-command.is-disabled .battle-command-title { color: #b9ada1; }
