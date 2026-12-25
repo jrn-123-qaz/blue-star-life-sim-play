@@ -8,8 +8,10 @@
 
 ## 电脑端同步预览（新版小程序）
 
-这个目录保留 v0.24.0 网页样机；微信小程序当前 `v0.33.2-miniprogram-desktop-sync` 的同源电脑版放在子目录：
+这个目录保留 v0.24.0 网页样机；微信小程序当前 `v0.34.0-miniprogram-read-intent-battle` 的同源电脑版放在子目录：
 
 https://jrn-123-qaz.github.io/blue-star-life-sim-play/wechat-desktop/
 
 它和微信小程序共用 WXML / WXSS / `domain.js` / 页面事件，不用扫码；默认按 K70 835×360 展示，可切 844×390。
+
+战斗默认手动：看敌人名字旁的「下一手」，再选普攻 / 格挡 / 大招。破绽打满会失衡，重击能被完美格挡，3 格大招能打断对手准备的大招；省心自动默认关，回合条里可开。
