@@ -1846,6 +1846,83 @@ view {
 .primary-action.is-pressed { transform: translateY(1px); opacity: 0.9; }
 
 /* ============================================================
+   v0.42.0 角色主视觉重做
+   属性不是一排数字卡：左右各四块，中间是外勤承包人主图。
+   属性字段、数值、事件全部沿用原有数据；这里只重组展示。
+   ============================================================ */
+.char-pane { justify-content: flex-start; }
+.char-pane .pane-head { flex: 0 0 auto; margin-bottom: 6px; }
+.char-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 214px minmax(0, 1fr);
+  gap: 10px;
+  flex: 1 1 auto;
+  align-items: stretch;
+  min-height: 0;
+  width: 100%;
+}
+.char-stat-col { display: flex; flex-direction: column; justify-content: center; gap: 5px; min-width: 0; }
+.char-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 52px;
+  box-sizing: border-box;
+  padding: 4px 21px 4px 15px;
+  overflow: hidden;
+  border: 1px solid rgba(92, 137, 157, 0.27);
+  border-left: 2px solid var(--char-tone, #63dfff);
+  background: linear-gradient(90deg, var(--char-soft, rgba(87, 208, 244, 0.1)), rgba(4, 15, 24, 0.86) 62%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.char-stat::before { position: absolute; top: 50%; right: 8px; width: 4px; height: 4px; border: 1px solid var(--char-tone, #63dfff); transform: translateY(-50%) rotate(45deg); content: ""; opacity: 0.48; }
+.char-stat-head { display: flex; align-items: baseline; gap: 6px; min-width: 0; line-height: 1.1; }
+.char-stat-code { flex: 0 0 auto; color: var(--char-tone, #63dfff); font-family: "Consolas", "SFMono-Regular", monospace; font-size: 8px; letter-spacing: 0.08em; line-height: 1; }
+.char-stat-name { overflow: hidden; color: #e2eff2; font-size: 14px; font-weight: 600; letter-spacing: 0.035em; line-height: 1.1; white-space: nowrap; text-overflow: ellipsis; }
+.char-stat-bonus { flex: 0 0 auto; margin-left: auto; padding: 0 4px; border: 1px solid rgba(255, 208, 127, 0.36); background: rgba(255, 185, 87, 0.1); color: #ffd68b; font-family: "Consolas", "SFMono-Regular", monospace; font-size: 7.5px; line-height: 1.4; white-space: nowrap; }
+.char-stat-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; margin-top: 1px; }
+.char-stat-value-wrap { display: flex; flex: 0 0 auto; align-items: baseline; gap: 2px; }
+.char-stat-value { color: #f8f5e9; font-family: "DIN Alternate", "Bahnschrift", sans-serif; font-size: 27px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; text-shadow: 0 0 10px rgba(115, 216, 243, 0.16); }
+.char-stat-unit { color: #95afbb; font-size: 10px; }
+.char-stat-help { overflow: hidden; min-width: 0; color: #8ea5af; font-size: 9px; line-height: 1.2; text-align: right; white-space: nowrap; text-overflow: ellipsis; }
+
+.char-stat-hp { --char-tone: #ff9d8a; --char-soft: rgba(255, 137, 110, 0.14); }
+.char-stat-output { --char-tone: #ffbb66; --char-soft: rgba(255, 170, 84, 0.12); }
+.char-stat-buffer { --char-tone: #77d3ff; --char-soft: rgba(94, 190, 239, 0.12); }
+.char-stat-mobility { --char-tone: #79e6c0; --char-soft: rgba(94, 215, 174, 0.12); }
+.char-stat-calibration { --char-tone: #7cdcff; --char-soft: rgba(84, 191, 238, 0.12); }
+.char-stat-evasion { --char-tone: #ad9cff; --char-soft: rgba(150, 130, 230, 0.12); }
+.char-stat-tolerance { --char-tone: #ffd17b; --char-soft: rgba(255, 190, 85, 0.12); }
+.char-stat-power { --char-tone: #ffe3a6; --char-soft: rgba(255, 190, 98, 0.15); border-color: rgba(255, 198, 112, 0.36); }
+.char-stat-power .char-stat-value { color: #ffe6ad; text-shadow: 0 0 12px rgba(255, 187, 91, 0.28); }
+
+.char-figure {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid rgba(92, 216, 249, 0.26);
+  border-top: 2px solid rgba(103, 229, 255, 0.7);
+  background:
+    radial-gradient(56% 64% at 50% 39%, rgba(44, 148, 181, 0.31), rgba(4, 14, 24, 0.15) 72%),
+    repeating-linear-gradient(90deg, transparent 0, transparent 35px, rgba(113, 217, 248, 0.05) 35px, rgba(113, 217, 248, 0.05) 36px),
+    linear-gradient(180deg, rgba(8, 26, 38, 0.87), rgba(3, 10, 18, 0.95));
+  box-shadow: inset 0 0 28px rgba(65, 186, 224, 0.08);
+}
+.char-figure::before { position: absolute; top: 9px; right: 9px; bottom: 9px; left: 9px; border: 1px solid rgba(108, 222, 250, 0.13); content: ""; pointer-events: none; }
+.char-figure-art { position: absolute; top: 0; right: 0; bottom: 25px; left: 0; background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMzIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuWkluWLpOaJv+WMheS6uuS4reaOp+ijheeUsuiCluWDjyI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImhhbG8iIGN4PSI1MCUiIGN5PSI0MiUiIHI9IjU4JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJhOTRiOCIgc3RvcC1vcGFjaXR5PSIuNSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NiIgc3RvcC1jb2xvcj0iIzBiMzM0OCIgc3RvcC1vcGFjaXR5PSIuMjIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDQxMTFiIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNob3VsZGVyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzI2NDU1NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40MiIgc3RvcC1jb2xvcj0iIzEwMWUyYiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNTBkMTYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImhlbG1ldCIgeDE9Ii4xMiIgeTE9IjAiIHgyPSIuODIiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNTE3YjhlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjMyIiBzdG9wLWNvbG9yPSIjMjMzZTUwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjc2IiBzdG9wLWNvbG9yPSIjMGQxZDJhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MTExYiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idmlzb3IiIHgxPSIwIiB5MT0iMCIgeDI9Ii4zIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2M0ZmFmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40MiIgc3RvcC1jb2xvcj0iIzYzZGRmNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxYjg2YWMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNoZXN0IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFhMzU0NyIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41MiIgc3RvcC1jb2xvcj0iIzBjMTkyNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNjBmMTgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImVkZ2UiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYTU2YzM4IiBzdG9wLW9wYWNpdHk9Ii4xMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2ZmYzM2YSIgc3RvcC1vcGFjaXR5PSIuODgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2Y1MTI3IiBzdG9wLW9wYWNpdHk9Ii4xOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CgogIDwhLS0g6IOM5ZCO55qE6K+G5Yir546v5ZKM5Yi75bqmIC0tPgogIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjEzMiIgcj0iMTA4IiBmaWxsPSJ1cmwoI2hhbG8pIi8+CiAgPGNpcmNsZSBjeD0iMTIwIiBjeT0iMTMyIiByPSIxMDEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkZGNmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4yNyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPGNpcmNsZSBjeD0iMTIwIiBjeT0iMTMyIiByPSI4OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmRkY2ZmIiBzdHJva2Utb3BhY2l0eT0iLjMyIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWRhc2hhcnJheT0iMiA5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTIwIDE4VjM0TTEyMCAyMjlWMjQ3TTEwIDEzMkgyN00yMTMgMTMySDIzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2RlNmZmIiBzdHJva2Utb3BhY2l0eT0iLjQ4IiBzdHJva2Utd2lkdGg9IjEuMyIvPgogIDxwYXRoIGQ9Ik0zNyA2MWwxMiAxMk0yMDMgNjFsLTEyIDEyTTM3IDIwM2wxMi0xMk0yMDMgMjAzbC0xMi0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZjMzZhIiBzdHJva2Utb3BhY2l0eT0iLjQ4IiBzdHJva2Utd2lkdGg9IjEuMiIvPgoKICA8IS0tIOiCqeeUsuWSjOi6r+W5siAtLT4KICA8cGF0aCBkPSJNMTggMzIwTDI0IDI3OCAzMyAyNDlRNDcgMjI1IDczIDIxNEw5MiAyMDdIMTQ4TDE2NyAyMTRRMTkzIDIyNSAyMDcgMjQ5TDIxNiAyNzggMjIyIDMyMFoiIGZpbGw9InVybCgjc2hvdWxkZXIpIiBzdHJva2U9IiMyZDYwNzQiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgPHBhdGggZD0iTTMzIDI0OWwxMC02IDE3LTYtMyAxOC0xOSA4ek0yMDcgMjQ5bC0xMC02LTE3LTYgMyAxOCAxOSA4eiIgZmlsbD0iI2JkN2EzYSIgZmlsbC1vcGFjaXR5PSIuNjIiLz4KICA8cGF0aCBkPSJNNDMgMjQzbDQ5LTE2TTE5NyAyNDNsLTQ5LTE2IiBmaWxsPSJub25lIiBzdHJva2U9IiM4MmU0ZmEiIHN0cm9rZS1vcGFjaXR5PSIuMzgiIHN0cm9rZS13aWR0aD0iMSIvPgogIDxwYXRoIGQ9Ik01OCAyODBsMjQtMTRNMTgyIDI4MGwtMjQtMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNlN2M5MSIgc3Ryb2tlLW9wYWNpdHk9Ii42IiBzdHJva2Utd2lkdGg9IjEiLz4KCiAgPCEtLSDpoojpg6jkuI7pooblj6MgLS0+CiAgPHBhdGggZD0iTTEwNSAxNTVoMzB2MzFoLTMweiIgZmlsbD0iIzA4MTMxYyIvPgogIDxwYXRoIGQ9Ik05MiAxOTRsOC0xNGg0MGw5IDE0LTE3IDE4aC0yNHoiIGZpbGw9IiMxNDJiM2EiIHN0cm9rZT0iIzRmOGRhMiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHBhdGggZD0iTTEwMSAxODFoMzgiIHN0cm9rZT0iIzc2ZGRmNSIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KCiAgPCEtLSDog7jlj6PmiqTmnb8gLS0+CiAgPHBhdGggZD0iTTkyIDIwN2g1NmwxMSAzNS04IDc4SDg5bC04LTc4eiIgZmlsbD0idXJsKCNjaGVzdCkiIHN0cm9rZT0iIzMxNWQ3MCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8cGF0aCBkPSJNOTcgMjE5aDQ2bDYgMjBIOTF6IiBmaWxsPSIjMDgxNzIxIiBzdHJva2U9IiMzZTdmOTUiIHN0cm9rZS13aWR0aD0iMSIvPgogIDxwYXRoIGQ9Ik0xMDEgMjI2aDI0TTEwMSAyMzFoMzciIHN0cm9rZT0iIzY4ZDhmNCIgc3Ryb2tlLW9wYWNpdHk9Ii40NyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIxMjAsMjQzIDEzNCwyNTEgMTM0LDI2OCAxMjAsMjc2IDEwNiwyNjggMTA2LDI1MSIgZmlsbD0iIzA4MTcyMiIgc3Ryb2tlPSIjNjZkZWZhIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iMTIwIiB5PSIyNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYmZlZWZlIj4wOTwvdGV4dD4KICA8Y2lyY2xlIGN4PSIxMDMiIGN5PSIyODYiIHI9IjIuMiIgZmlsbD0iI2ZmYzM2YSIvPgogIDxwYXRoIGQ9Ik0xMzggMjg0aDE2TTEzOCAyOTBoMjJNMTM4IDI5NmgxMiIgc3Ryb2tlPSIjNDM4OGExIiBzdHJva2Utb3BhY2l0eT0iLjgiIHN0cm9rZS13aWR0aD0iMSIvPgoKICA8IS0tIOWktOeblOWkluWjsyAtLT4KICA8cGF0aCBkPSJNODIgODRRODIgNTQgMTAzIDQ3UTEyMiA0MCAxNDIgNThRMTUyIDY4IDE1NCA5NEwxNTUgMTE2UTE1MyAxMzkgMTM4IDE1M0wxMjMgMTYzTDEwNCAxNjJMODcgMTUxUTczIDEzOCA3MyAxMTVaIiBmaWxsPSJ1cmwoI2hlbG1ldCkiIHN0cm9rZT0iIzQ5Nzg4ZSIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KICA8cGF0aCBkPSJNOTggNTBRMTExIDQ0IDEyNiA0OUwxMjggNjFIOTZ6IiBmaWxsPSIjMmQ1MTYxIiBzdHJva2U9IiM2YmE0YmEiIHN0cm9rZS1vcGFjaXR5PSIuNiIgc3Ryb2tlLXdpZHRoPSIuOCIvPgogIDxwYXRoIGQ9Ik04NyA3OVExMTAgNjcgMTM5IDc5TDE0NSA5NVExMTIgODUgODEgOTZaIiBmaWxsPSIjMTEyNjM0IiBzdHJva2U9IiM0ZDgxOTYiIHN0cm9rZS1vcGFjaXR5PSIuNyIgc3Ryb2tlLXdpZHRoPSIuOCIvPgoKICA8IS0tIOiAs+S+p+aooeWdl+OAgeWkqee6vyAtLT4KICA8cmVjdCB4PSI2NSIgeT0iOTgiIHdpZHRoPSIxNiIgaGVpZ2h0PSIzMiIgcng9IjUiIGZpbGw9IiMwYTE3MjEiIHN0cm9rZT0iIzVhOTNhYSIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KICA8cmVjdCB4PSIxMzkiIHk9Ijk4IiB3aWR0aD0iMTYiIGhlaWdodD0iMzIiIHJ4PSI1IiBmaWxsPSIjMGExNzIxIiBzdHJva2U9IiM1YTkzYWEiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgPHBhdGggZD0iTTcwIDEwNHYxMyIgc3Ryb2tlPSIjZmZjMzZhIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNNzQgODhMNjEgNjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg3ZTdmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41OCIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KICA8Y2lyY2xlIGN4PSI2MSIgY3k9IjY0IiByPSIyLjMiIGZpbGw9IiNmZmMzNmEiLz4KCiAgPCEtLSDpnaLnvanlj5HlhYnmnaEgLS0+CiAgPGVsbGlwc2UgY3g9IjExMSIgY3k9IjExMyIgcng9IjQ5IiByeT0iMTgiIGZpbGw9IiM0Y2Q5ZmEiIGZpbGwtb3BhY2l0eT0iLjEiLz4KICA8cGF0aCBkPSJNODIgMTAzUTExMCA5NCAxNDAgMTAzbDggMTAtNyAxMlExMjQgMTMyIDExMCAxMzJROTUgMTMyIDgwIDEyNWwtOC0xMnoiIGZpbGw9InVybCgjdmlzb3IpIiBzdHJva2U9IiNjN2Y4ZmYiIHN0cm9rZS1vcGFjaXR5PSIuNiIgc3Ryb2tlLXdpZHRoPSIuOSIvPgogIDxwYXRoIGQ9Ik04MyAxMDVRMTEwIDk4IDEzOSAxMDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YxZmZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41OCIgc3Ryb2tlLXdpZHRoPSIxLjciLz4KICA8cGF0aCBkPSJNMTAwIDExMGwyNC0yTTk2IDExNWwyOS0yTTEwNCAxMjBsMTgtMSIgc3Ryb2tlPSIjMGI1MjZjIiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9Ii44Ii8+CgogIDwhLS0g5LiL5Y2K6IS46Ziy5oqk5LiO5ZG85ZC45qe9IC0tPgogIDxwYXRoIGQ9Ik05MyAxMzFoMzVsLTQgMjQtMTQgOS0xMy0xMHoiIGZpbGw9IiMwNzEzMWQiIHN0cm9rZT0iIzMxNTk2ZCIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHBhdGggZD0iTTEwNCAxNDR2N00xMTMgMTQydjlNMTIyIDE0NHY3IiBzdHJva2U9IiM1OTdmOTAiIHN0cm9rZS1vcGFjaXR5PSIuNzIiIHN0cm9rZS13aWR0aD0iMS4xIi8+CgogIDwhLS0g6L2u5buT6auY5YWJIC0tPgogIDxwYXRoIGQ9Ik04NiAxNDdRNzYgMTM1IDc1IDExM00xNDIgMTQ2UTE1MyAxMzQgMTUzIDExMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTFlOGZjIiBzdHJva2Utb3BhY2l0eT0iLjI0IiBzdHJva2Utd2lkdGg9IjEiLz4KPC9zdmc+Cg=="); background-position: center bottom; background-repeat: no-repeat; background-size: contain; }
+.char-figure-hud { position: absolute; top: 8px; z-index: 2; font-family: "Consolas", "SFMono-Regular", monospace; font-size: 6.5px; letter-spacing: 0.09em; line-height: 1; }
+.char-figure-hud.is-left { left: 10px; color: #8fe9ff; }
+.char-figure-hud.is-right { right: 10px; color: #dbac70; }
+.char-figure-plate { position: relative; z-index: 2; width: 100%; box-sizing: border-box; padding: 11px 4px 5px; text-align: center; background: linear-gradient(180deg, transparent, rgba(3, 10, 18, 0.97) 38%); }
+.char-figure-name { display: block; color: #fff2da; font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 17px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.15; text-shadow: 0 0 13px rgba(95, 217, 249, 0.25); }
+.char-figure-sub { display: block; margin-top: 1px; color: #78dbee; font-family: "Consolas", "SFMono-Regular", monospace; font-size: 7px; letter-spacing: 0.1em; line-height: 1.2; }
+
+/* ============================================================
    v0.40.1 顶栏资源防挤压修复
    835×360 且出现二级页签时，新增的战力牌把星筹挤到 43px；
    .wallet 仍允许 flex-shrink，导致「星筹」和「12,840」排进同一格。

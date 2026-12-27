@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.41.0-miniprogram-dispatch-rewrite",
+  "version": "v0.42.0-miniprogram-character-showcase",
   "attrs": [
     {
       "id": "hp",
@@ -1235,7 +1235,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.41.0-miniprogram-dispatch-rewrite';
+const VERSION = 'v0.42.0-miniprogram-character-showcase';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -1609,6 +1609,9 @@ function buildView(state) {
   const extraIds = ['calibration', 'evasion', 'tolerance'];
   const coreStats = attrs.filter((attr) => coreIds.indexOf(attr.id) !== -1);
   const extraStats = attrs.filter((attr) => extraIds.indexOf(attr.id) !== -1);
+  const characterStatsLeft = [statHero].concat(coreStats).filter(Boolean);
+  const characterPowerStat = { id: 'power', code: '08', name: '综合战力', value: powerValue, unit: '', help: '七项属性综合', bonus: 0 };
+  const characterStatsRight = extraStats.concat(characterPowerStat);
   const slots = slotViews(state);
   const unlockedCount = SLOTS.filter((slot) => isSlotUnlocked(state, slot)).length;
   const inventory = sortedInventory(state).map((item) => {
@@ -1720,6 +1723,8 @@ function buildView(state) {
     statHero,
     coreStats,
     extraStats,
+    characterStatsLeft,
+    characterStatsRight,
     slots,
     inventory,
     inventoryCount: inventory.length,
@@ -3844,5 +3849,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:19a30674d4","data/full-data.js:4b7bdc05b2","data/worldview-data.js:6ab4f88ad8","utils/domain.js:585f043462","pages/index/index.js:5af9c162bd"],"version":"v0.41.0-miniprogram-dispatch-rewrite"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:d8497a374f","data/full-data.js:4b7bdc05b2","data/worldview-data.js:6ab4f88ad8","utils/domain.js:bfe66ac9a7","pages/index/index.js:5af9c162bd"],"version":"v0.42.0-miniprogram-character-showcase"};
 })();
