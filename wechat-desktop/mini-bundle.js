@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.40.0-miniprogram-tech-core",
+  "version": "v0.40.1-miniprogram-topbar-fit",
   "attrs": [
     {
       "id": "hp",
@@ -1234,7 +1234,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.40.0-miniprogram-tech-core';
+const VERSION = 'v0.40.1-miniprogram-topbar-fit';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -3843,5 +3843,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:d6b018efb0","data/full-data.js:4b7bdc05b2","data/worldview-data.js:3decc9e5dc","utils/domain.js:5b2c07ffd7","pages/index/index.js:5af9c162bd"],"version":"v0.40.0-miniprogram-tech-core"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:264542cb54","data/full-data.js:4b7bdc05b2","data/worldview-data.js:3decc9e5dc","utils/domain.js:48dfad7595","pages/index/index.js:5af9c162bd"],"version":"v0.40.1-miniprogram-topbar-fit"};
 })();
