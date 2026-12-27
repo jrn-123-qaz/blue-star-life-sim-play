@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.40.1-miniprogram-topbar-fit",
+  "version": "v0.41.0-miniprogram-dispatch-rewrite",
   "attrs": [
     {
       "id": "hp",
@@ -979,7 +979,8 @@ module.exports = {
 
     },
     "data/worldview-data.js": function (module, exports, require) {
-/* v0.38.0 第九区世界观：第一批可查验的智库条目 + N01–N03 战前/战后/失利调度对话。
+/* v0.41.0 第九区世界观：第一批可查验的智库条目 + N01–N03 战前/战后/带教/失手调度对话。
+   N01–N03 调度文本按用户 2026-12-27 定稿替换；触发、句数、奖励、状态机、数值未动。
    只读数据；不改数值、关卡、掉落或战斗规则。
    「卷宗」是玩家界面叫法；调度员只说「你的单子」「这次外勤」「通知」。 */
 
@@ -1030,144 +1031,144 @@ module.exports = {
   FIELD_DIALOGUES: {
     N01: {
       pre: [
-        { who: 'dispatcher', text: '喂，听得见吗？我这边显示你到锈蚀哨线了。' },
-        { who: 'player', text: '刚下车。门口就一个巡哨，围着我转了两圈。' },
-        { who: 'dispatcher', text: '开火了吗？' },
-        { who: 'player', text: '没。它抬枪，对着我旁边那堵墙。又放下了。' },
-        { who: 'dispatcher', text: '……行。它再抬枪，你就当它要打。' },
-        { who: 'player', text: '它离岗亭有二十米。哪有门卫站这么远的。' },
-        { who: 'dispatcher', text: '我上哪儿知道。记录：目标持械，拒绝核验。照这个办。' },
-        { who: 'player', text: '行。' },
-        { who: 'dispatcher', text: '巡检表记得拿。别只拍照片。' }
+        { who: 'dispatcher', text: '喂喂？能听见不？——行，信号还凑活。我看定位你已经扎到锈蚀哨线门口了？' },
+        { who: 'player', text: '刚下车。门口就杵着个巡哨，搁我身边绕两圈了，也不吱声，就瞎转。' },
+        { who: 'dispatcher', text: '朝你抬枪了？' },
+        { who: 'player', text: '没。刚把枪举起来，瞄我旁边那墙，又撂下了。不知道抽什么风。' },
+        { who: 'dispatcher', text: '……行吧。它再敢抬枪，你直接当它要动手，别等。' },
+        { who: 'player', text: '话说它离岗亭都二十米远，哪有站岗站这么偏的？离谱。' },
+        { who: 'dispatcher', text: '我哪儿知道去。我给你记上啊：目标持械，不配合核验。就按流程来。' },
+        { who: 'player', text: '行吧。' },
+        { who: 'dispatcher', text: '对了，巡检表记得揣回来啊，别光拍两张照片就完事，上头不认。' },
       ],
       post: [
-        { who: 'dispatcher', text: '喂。完事了？' },
-        { who: 'player', text: '完了。巡哨不动了。它背后的灯还亮着。' },
-        { who: 'dispatcher', text: '别碰。巡检表呢？' },
-        { who: 'player', text: '枪架底下压着。刚摸了一把，烫手。' },
-        { who: 'dispatcher', text: '最后一行。念。' },
-        { who: 'player', text: '前头全是勾。最后一行写着「交班未回执」。' },
-        { who: 'dispatcher', text: '……交班未回执。' },
-        { who: 'player', text: '签名栏空着。' },
-        { who: 'dispatcher', text: '别签。照原样装好，带回来。' },
-        { who: 'player', text: '它在等谁签？' },
-        { who: 'dispatcher', text: '我要知道就不在这儿接你电话了。回来再说。' },
-        { who: 'dispatcher', text: '账上多了一笔，看见没有？' },
-        { who: 'player', text: '一千星筹。谁这么大方？' },
-        { who: 'dispatcher', text: '指挥部。首单的启动费，另搭十个淬光晶屑。就这一回。' },
-        { who: 'player', text: '十个。够干吗？' },
-        { who: 'dispatcher', text: '够你把刚掉的那件「{item}」练一下。整备，培养，点「强化 +1」。' },
-        { who: 'player', text: '这也算带教？' },
-        { who: 'dispatcher', text: '上面给的单子就这几行。你先按，我这边还得勾「已带教」。' },
-        { who: 'player', text: '行。' },
-        { who: 'dispatcher', text: '我等着。' }
+        { who: 'dispatcher', text: '喂？那边完事了？' },
+        { who: 'player', text: '搞定了。那巡哨彻底不动了，背后那灯还亮着呢，怪瘆人的。' },
+        { who: 'dispatcher', text: '别乱碰啊。巡检表找着没？' },
+        { who: 'player', text: '压枪架底下呢，我刚顺手摸了一把，烫得我直接缩手。' },
+        { who: 'dispatcher', text: '最后一行写的啥？念给我听听。' },
+        { who: 'player', text: '前面全是打勾的，就最后一行歪歪扭扭写着「交班未回执」。' },
+        { who: 'dispatcher', text: '……交班未回执啊。' },
+        { who: 'player', text: '签名那栏空着，啥也没有。' },
+        { who: 'dispatcher', text: '别瞎签啊，就原样塞袋子里带回来，签了算你的。' },
+        { who: 'player', text: '不是，它这是等谁签字呢？' },
+        { who: 'dispatcher', text: '我要是知道，还在这儿接你电话？回来再说，别琢磨了。' },
+        { who: 'dispatcher', text: '对了，你瞅眼账户，刚打了一笔钱过去。' },
+        { who: 'player', text: '一千星筹？谁啊这么大方，首单就这待遇？' },
+        { who: 'dispatcher', text: '指挥部拨的启动费，还搭了十个淬光晶屑。就这一回啊，下不为例。' },
+        { who: 'player', text: '才十个？够干啥的，塞牙缝都不够。' },
+        { who: 'dispatcher', text: '够你把刚掉的那件「{item}」强化一手。去整备界面，点培养，然后戳「强化 +1」。' },
+        { who: 'player', text: '这就算带教了？也太糊弄了。' },
+        { who: 'dispatcher', text: '上头给的带教单就这几行，你先点了，我这边还得勾「已带教」凑KPI呢。' },
+        { who: 'player', text: '行吧行吧。' },
+        { who: 'dispatcher', text: '快点啊，我等着交差。' },
       ],
       followup: [
         { who: 'dispatcher', text: '成了？' },
-        { who: 'player', text: '成了。+1。' },
-        { who: 'dispatcher', text: '行，第一项算过了。先别挂，剩下几项我得念完。' },
-        { who: 'player', text: '还有？' },
-        { who: 'dispatcher', text: '有。上头说少念一项，这趟就不算带教。' },
-        { who: 'dispatcher', text: '「强化」吃淬光晶屑，一点加百分之三，到顶就按不动了。晶屑留点底，别都喂一件。' },
-        { who: 'dispatcher', text: '「升星」得拿同名装备凑。一星多百分之十五，最多五星。同名不够就别点，免得把你那件也填进去。' },
-        { who: 'player', text: '叠格呢？' },
-        { who: 'dispatcher', text: '五件同阶押进去，交星筹，成了换一件下一阶的。' },
-        { who: 'player', text: '不成呢？' },
-        { who: 'dispatcher', text: '给残晶。' },
-        { who: 'dispatcher', text: '残晶别扔。残晶工坊里两枚换一枚晶屑，也能换装备。五阶那件一个人只能兑一次。' },
-        { who: 'dispatcher', text: '不要的装备在「培养」里分解，也出残晶。正穿着又只剩一件的，得先卸。' },
-        { who: 'player', text: '装备那儿呢？' },
-        { who: 'dispatcher', text: '「整备 → 装备」。八个装备位，库存，详情，都在那一页。词条自己看。' },
-        { who: 'player', text: '讲完了？' },
-        { who: 'dispatcher', text: '完了。培训记录我交了。' },
-        { who: 'dispatcher', text: '去断轨枢纽。别磨蹭。' }
+        { who: 'player', text: '成了，+1了，手感确实有点变化。' },
+        { who: 'dispatcher', text: '行，第一项算过了。先别挂啊，剩下几条我得给你念完，少一条都不算数。' },
+        { who: 'player', text: '还有啊？你一次性说完不行。' },
+        { who: 'dispatcher', text: '我也想啊，上头规定必须一条一条念。听着啊——' },
+        { who: 'dispatcher', text: '强化吃淬光晶屑，点一下加百分之三，到顶就按不动了。晶屑你留点底，别死磕一件装备，后面有用。' },
+        { who: 'dispatcher', text: '升星得拿同名装备凑，一星多百分之十五，最多五星。同名不够就别瞎点，小心把你身上穿的那件也给吞了。' },
+        { who: 'player', text: '那叠格呢？怎么个说法？' },
+        { who: 'dispatcher', text: '叠格就是塞五件同阶的进去，再交星筹，成了就给你一件下一阶的。' },
+        { who: 'player', text: '那要是炸了呢？' },
+        { who: 'dispatcher', text: '给残晶当安慰奖呗。' },
+        { who: 'dispatcher', text: '残晶别乱扔啊，去残晶工坊，两枚换一枚晶屑，也能直接换装备。对了，五阶的那个，一个号只能兑一次，别到时候来问我为啥不行。' },
+        { who: 'dispatcher', text: '不用的垃圾装备在「培养」里分解，也出残晶。你正穿着的、而且只剩一件的，得先卸下来才能拆，别到时候找不着。' },
+        { who: 'player', text: '装备界面在哪来着？' },
+        { who: 'dispatcher', text: '整备，然后点装备。八个装备位，库存、详情都在那页，词条自己点开看，字都认识吧。' },
+        { who: 'player', text: '说完了？可算念完了。' },
+        { who: 'dispatcher', text: '完了完了，培训记录我这边提交了。' },
+        { who: 'dispatcher', text: '行了，赶紧去断轨枢纽，别在这儿磨洋工。' },
       ],
       fail: [
-        { who: 'dispatcher', text: '喂？信号断了。还活着吗？' },
-        { who: 'player', text: '还活着。它那一下比我预想的快。' },
-        { who: 'dispatcher', text: '先退回路边。它追了吗？' },
-        { who: 'player', text: '没追。还站在原位，绕它的圈。' },
-        { who: 'dispatcher', text: '那就行。喘口气，再来一趟。' }
-      ]
+        { who: 'dispatcher', text: '喂喂？怎么信号断了一下？你还活着吧？' },
+        { who: 'player', text: '活着呢，它那一下突袭比我想的快多了，没躲开。' },
+        { who: 'dispatcher', text: '先退到路边去，它追出来没？' },
+        { who: 'player', text: '没追，还站在原地绕圈呢，跟没事人似的。' },
+        { who: 'dispatcher', text: '那就行，喘口气，歇够了再来一趟。' },
+      ],
     },
     N02: {
       pre: [
-        { who: 'dispatcher', text: '断轨枢纽。到站台了吗？' },
-        { who: 'player', text: '到了。风大，一地都是货箱。' },
-        { who: 'dispatcher', text: '通知上说它们切断了补给线。' },
-        { who: 'player', text: '嗯。道岔锁着。箱子上贴着今天的卸货单。' },
-        { who: 'dispatcher', text: '今天？' },
-        { who: 'player', text: '对。货没卸完，里头还停着一辆空车，门开着。' },
-        { who: 'dispatcher', text: '看看单子。' },
-        { who: 'player', text: '单子不在箱子上。守备手里攥着，一直拍。' },
-        { who: 'dispatcher', text: '拍什么？' },
-        { who: 'player', text: '不知道。它一会儿看我，一会儿看手里。' },
+        { who: 'dispatcher', text: '断轨枢纽那边，你到站台了吗？' },
+        { who: 'player', text: '到了，风老大了，满地都是货箱子，都没地方下脚。' },
+        { who: 'dispatcher', text: '通知上说它们把补给线掐断了，看样子是真的。' },
+        { who: 'player', text: '嗯，道岔都锁死了，箱子上还贴着今天的卸货单呢。' },
+        { who: 'dispatcher', text: '今天的？没搞错吧？' },
+        { who: 'player', text: '没搞错，货都没卸完，里头还停着辆空车，门都敞着。' },
+        { who: 'dispatcher', text: '你瞅瞅单子上写的啥内容。' },
+        { who: 'player', text: '单子不在箱子上，在那守备手里攥着呢，还一直拍来拍去的，跟催命似的。' },
+        { who: 'dispatcher', text: '拍啥呢？数钱呢？' },
+        { who: 'player', text: '不知道，一会儿瞅我一眼，一会儿低头看手里的纸，神神叨叨的。' },
         { who: 'dispatcher', text: '你带章了吗？' },
-        { who: 'player', text: '没带。' },
-        { who: 'dispatcher', text: '那估计还得打。' }
+        { who: 'player', text: '带那玩意儿干啥，没有啊。' },
+        { who: 'dispatcher', text: '那得了，估计还得打一架。' },
       ],
       post: [
-        { who: 'player', text: '清完了。' },
-        { who: 'dispatcher', text: '货单拿到没？' },
-        { who: 'player', text: '拿到了。最底下一张，纸不一样。「下一班」三个字是手写的。' },
-        { who: 'dispatcher', text: '谁写的？' },
-        { who: 'player', text: '看不出来。机油糊了一片。只能认出一个「三」字。' },
-        { who: 'dispatcher', text: '三号？三班？' },
-        { who: 'player', text: '不知道。' },
-        { who: 'dispatcher', text: '先带回来。别自己下结论。' },
-        { who: 'player', text: '它倒下之前还伸手跟我要签字。' },
-        { who: 'dispatcher', text: '你签了？' },
-        { who: 'player', text: '没签。这字签了算谁的？' },
-        { who: 'dispatcher', text: '……算你的。快走。' }
+        { who: 'player', text: '清完了，这边消停了。' },
+        { who: 'dispatcher', text: '货单拿到了吧？' },
+        { who: 'player', text: '拿到了，最底下那张纸不一样，「下一班」三个字是手写的，印的都是机打。' },
+        { who: 'dispatcher', text: '谁写的啊？能认出来不？' },
+        { who: 'player', text: '认不出来，被机油糊了一大片，就勉强认出一个「三」字。' },
+        { who: 'dispatcher', text: '三号？还是三班啊？' },
+        { who: 'player', text: '谁知道呢，没法猜。' },
+        { who: 'dispatcher', text: '先带回来再说，你别自己瞎下结论，到时候说错了算你的。' },
+        { who: 'player', text: '对了，它倒下之前还伸手朝我要东西，好像要我签字。' },
+        { who: 'dispatcher', text: '你没签吧？' },
+        { who: 'player', text: '我疯了？这字签了算谁的啊，我才不背锅。' },
+        { who: 'dispatcher', text: '……算你的。赶紧撤，别逗留。' },
       ],
       fail: [
         { who: 'dispatcher', text: '退回来了？' },
-        { who: 'player', text: '嗯。轨道口那个过不去。' },
-        { who: 'dispatcher', text: '别空着手硬顶。该弄装备弄装备。' },
-        { who: 'player', text: '我带了装备。' },
-        { who: 'dispatcher', text: '那就再带好一点。' },
-        { who: 'player', text: '……行。' }
-      ]
+        { who: 'player', text: '嗯，轨道口那家伙太肉了，打不动，过不去。' },
+        { who: 'dispatcher', text: '别空着手硬刚啊，该整装备就去整装备，别头铁。' },
+        { who: 'player', text: '我带装备了啊，还是不够看。' },
+        { who: 'dispatcher', text: '那就再去整点好的，升强化升星，别舍不得那点材料。' },
+        { who: 'player', text: '……行吧行吧。' },
+      ],
     },
     N03: {
       pre: [
-        { who: 'dispatcher', text: '熔铸工坊。有动静吗？' },
-        { who: 'player', text: '有。整栋楼都在响。' },
-        { who: 'dispatcher', text: '在造新的？' },
-        { who: 'player', text: '在修。机械臂夹着胳膊腿，往一排铁人身上装。' },
-        { who: 'dispatcher', text: '你看得清？' },
-        { who: 'player', text: '这会儿看得清。再往前就过不去了。' },
-        { who: 'dispatcher', text: '等等。是修铁人，还是修房子？' },
-        { who: 'player', text: '修门禁。修保温机组。还有值班的胳膊。' },
-        { who: 'dispatcher', text: '什么？' },
-        { who: 'player', text: '一列都在排队换零件。它们还互相点名。' },
-        { who: 'dispatcher', text: '……你小心点，别让它们把你当零件。' },
-        { who: 'player', text: '这算关心？' },
-        { who: 'dispatcher', text: '算工伤提醒。上吧。' }
+        { who: 'dispatcher', text: '熔铸工坊那边，有动静没？' },
+        { who: 'player', text: '有，整栋楼都嗡嗡响，跟地震似的。' },
+        { who: 'dispatcher', text: '这是在造新的铁人？不能吧。' },
+        { who: 'player', text: '在修东西呢，机械臂夹着胳膊腿，往一排铁人身上装，流水线似的。' },
+        { who: 'dispatcher', text: '你能看清？离那么远。' },
+        { who: 'player', text: '这会儿能看清，再往前就该挨揍了。' },
+        { who: 'dispatcher', text: '等等，它是修铁人呢，还是修厂房设施呢？' },
+        { who: 'player', text: '都修。门禁、保温机组，还有值班的胳膊腿，一排都在排队换零件。' },
+        { who: 'dispatcher', text: '啥？它们还自己修自己？' },
+        { who: 'player', text: '对啊，还互相点名呢，跟上班打卡似的。' },
+        { who: 'dispatcher', text: '……你小心点啊，别凑太近，回头把你当零件给换了。' },
+        { who: 'player', text: '哟，这是关心我啊？' },
+        { who: 'dispatcher', text: '少贫，算工伤提醒。上吧。' },
       ],
       post: [
-        { who: 'dispatcher', text: '工坊里还剩什么？' },
-        { who: 'player', text: '机械臂停了，维修屏还亮着。' },
-        { who: 'dispatcher', text: '念。' },
+        { who: 'dispatcher', text: '工坊里现在啥情况？' },
+        { who: 'player', text: '机械臂都停了，就维修屏还亮着，上面有字。' },
+        { who: 'dispatcher', text: '写的啥？念。' },
         { who: 'player', text: '「保温机组优先。门禁次之。三号岗缺员，等候补。」' },
-        { who: 'dispatcher', text: '三号岗？' },
-        { who: 'player', text: '下面署名「值班长」。日期是今天。' },
-        { who: 'dispatcher', text: '……你等等。' },
-        { who: 'player', text: '怎么了？' },
-        { who: 'dispatcher', text: '我这边查不到三号岗。系统里没有这个编号。' },
-        { who: 'player', text: '那它给谁留的缺？' },
-        { who: 'dispatcher', text: '先回来。有人问，你就说没看清。' },
-        { who: 'player', text: '我确实没看清。' },
-        { who: 'dispatcher', text: '那就好。走。' }
+        { who: 'dispatcher', text: '三号岗？还有这编制？' },
+        { who: 'player', text: '下面署名是值班长，日期就是今天，新鲜热乎的。' },
+        { who: 'dispatcher', text: '……你等会儿，我查一下。' },
+        { who: 'player', text: '咋了？有问题？' },
+        { who: 'dispatcher', text: '我这边系统里查不到三号岗，根本就没这个编号。' },
+        { who: 'player', text: '那它这是给谁留的岗啊？凭空编的？' },
+        { who: 'dispatcher', text: '先回来再说，有人问起，你就说没看清，别多嘴。' },
+        { who: 'player', text: '我本来也没看清，字都糊着。' },
+        { who: 'dispatcher', text: '那就行，撤吧。' },
       ],
       fail: [
-        { who: 'dispatcher', text: '喂？刚才什么声音？' },
-        { who: 'player', text: '被它推下来了。工坊里还在修。' },
-        { who: 'dispatcher', text: '它没追出来？' },
-        { who: 'player', text: '没。还在原位。' },
-        { who: 'dispatcher', text: '修东西的，不追人。先歇口气吧。' }
-      ]
-    }
+        { who: 'dispatcher', text: '喂？刚才哐当一声什么动静？' },
+        { who: 'player', text: '被它一把推下来了，工坊里还在滋滋修呢，根本不管外面。' },
+        { who: 'dispatcher', text: '它没追出来吧？' },
+        { who: 'player', text: '没，还在原地忙它的活，修东西的果然不追人。' },
+        { who: 'dispatcher', text: '行，先歇口气，缓过来再上。' },
+      ],
+    },
   }
 };
 
@@ -1234,7 +1235,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.40.1-miniprogram-topbar-fit';
+const VERSION = 'v0.41.0-miniprogram-dispatch-rewrite';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -3843,5 +3844,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:264542cb54","data/full-data.js:4b7bdc05b2","data/worldview-data.js:3decc9e5dc","utils/domain.js:48dfad7595","pages/index/index.js:5af9c162bd"],"version":"v0.40.1-miniprogram-topbar-fit"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:19a30674d4","data/full-data.js:4b7bdc05b2","data/worldview-data.js:6ab4f88ad8","utils/domain.js:585f043462","pages/index/index.js:5af9c162bd"],"version":"v0.41.0-miniprogram-dispatch-rewrite"};
 })();
