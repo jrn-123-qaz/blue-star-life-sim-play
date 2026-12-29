@@ -62,4 +62,4 @@ v0.47.1 主角技能命名与配音：用户定名普通攻击「何处寻」、
 
 v0.47.2 主角纯人声：用户反馈配音里有杂音，原因是开发者在配音下叠了压低音量的攻击音效和主角命中音效。现已全部去掉：主角出手只播用户自己的 m4a，不再叠任何攻击 / 命中特效；敌人普通攻击、蓄力、重击和胜利音效保留。音频文件、规则、数值均未改。验证：domain 11/11、page 6/6、expanded 23/23、wcc/wcsc exit 0（186,741B / 189,065B）、本地完整电脑试玩 Edge 102/102（音效断言改为只校验人声与敌方 / 胜利音效）、0 runtime error / 0 warning / 0 HTTP 4xx；版本 `v0.47.2-miniprogram-n01-clean-voice`。
 
-v0.47.3 第二招更名为「莫成仁」：用户确认原 `skill.m4a` 念的就是「莫成仁」，因此撤回“停用旧配音”的处理，`skill.m4a` 保留启用；按钮、提示、战斗记录同步改名。主角出手仍只播用户自己的 m4a，不叠任何攻击 / 命中音效；三段 m4a、规则与数值未改。验证：domain 11/11、page 6/6、expanded 23/23、wcc/wcsc exit 0、本地完整电脑试玩 Edge 106/106、0 runtime error / 0 warning / 0 HTTP 4xx；版本 `v0.47.3-miniprogram-n01-skill-rename`。
+v0.47.3 第二招更名为「莫成仁」：用户确认原 `skill.m4a` 念的就是「莫成仁」，因此撤回“停用旧配音”的处理，`skill.m4a` 保留启用；按钮、提示、战斗记录同步改名。主角出手仍只播用户自己的 m4a，不叠任何攻击 / 命中音效；三段 m4a、规则与数值未改。验证：domain 11/11、page 6/6、expanded 23/23、本地与公网完整电脑试玩 Edge 都 102/102（含 `basic.m4a / skill.m4a / ult.m4a` 三段配音触发断言）、0 runtime error / 0 warning / 0 HTTP 4xx；版本 `v0.47.3-miniprogram-n01-skill-rename`。
