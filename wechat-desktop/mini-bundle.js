@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.46.1-miniprogram-combat-terminology",
+  "version": "v0.47.0-miniprogram-n01-skill-effects",
   "attrs": [
     {
       "id": "hp",
@@ -1235,7 +1235,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.46.1-miniprogram-combat-terminology';
+const VERSION = 'v0.47.0-miniprogram-n01-skill-effects';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -1283,24 +1283,22 @@ const BATTLE_MAX_ROUNDS = 12;
 const BATTLE_ENERGY_MAX = 3;
 const BATTLE_ULT_PLAYER_MULT = 2.5;
 const BATTLE_ULT_FOE_FALLBACK = 1.55;
-/* v0.45.0 N01 样板：速度行动条、指令点、稳定值与失衡再动。
+/* v0.45.0 N01 样板：速度行动条与指令点；v0.47.0 去掉稳定值 / 失衡 / 再动，技能改为群攻并降攻。
    当前界面仍是单人单怪；allies / enemies 数组与行动条为以后多角色、多怪、多波次留口。 */
 const TACTICAL_SAMPLE_NODE = 'N01';
 const TACTICAL_ACTION_BASE = 10000;
 const TACTICAL_MAX_ACTIONS = 30;
 const TACTICAL_POINTS_MAX = 3;
 const TACTICAL_POINTS_START = 1;
-const TACTICAL_BREAK_DELAY = 35;
-const TACTICAL_BROKEN_MULT = 1.25;
 const TACTICAL_KITS = {
   operator: {
     id: 'operator',
     name: '外勤承包人',
     shortName: '你',
     skills: {
-      basic: { id: 'basic', action: 'normal', name: '普通攻击', note: '伤害 · 指令+1 · 能量+1', kind: 'normal', mult: 1, toughness: 1 },
-      skill: { id: 'skill', action: 'skill', name: '技能', note: '耗 1 指令 · 削稳定值', kind: 'skill', mult: 1.35, toughness: 2, cost: 1 },
-      ult: { id: 'ult', action: 'ult', name: '必杀技', note: '耗 3 能量 · 可打断', kind: 'ult', mult: BATTLE_ULT_PLAYER_MULT, toughness: 3, cost: 3 }
+      basic: { id: 'basic', action: 'normal', name: '普通攻击', note: '伤害 · 指令+1 · 能量+1', kind: 'normal', target: 'single-enemy', mult: 1 },
+      skill: { id: 'skill', action: 'skill', name: '技能', note: '耗1指令 · 群攻·降攻25%', kind: 'skill', target: 'all-enemies', weaken: 0.25, mult: 1.35, cost: 1 },
+      ult: { id: 'ult', action: 'ult', name: '必杀技', note: '耗 3 能量 · 可打断', kind: 'ult', target: 'single-enemy', interrupt: true, mult: BATTLE_ULT_PLAYER_MULT, cost: 3 }
     }
   }
 };
@@ -1308,7 +1306,7 @@ function tacticalKitFor(unit) {
   return TACTICAL_KITS[unit && unit.kitId] || TACTICAL_KITS.operator;
 }
 const TACTICAL_ENEMY_KITS = {
-  N01: { normalName: '巡检驱离', toughnessMax: 4 }
+  N01: { normalName: '巡检驱离' }
 };
 /* v0.36.0 体力：开发期不用真扣；上架前把 staminaUnlimited 关掉即可启用。 */
 const STAMINA_MAX = 30;
@@ -1793,9 +1791,7 @@ function buildView(state) {
     const system = battle.system || 'energy';
     const tactical = typeof event.tactical === 'number' ? event.tactical : (battle.tactical || 0);
     const tacticalMax = battle.tacticalMax || TACTICAL_POINTS_MAX;
-    const foeToughness = typeof event.foeToughness === 'number' ? event.foeToughness : (foe.toughness || 0);
-    const foeToughnessMax = foe.toughnessMax || 0;
-    const foeBroken = typeof event.foeBroken === 'boolean' ? event.foeBroken : Boolean(foe.broken);
+    const foePenalty = typeof event.foeNextAttackPenalty === 'number' ? event.foeNextAttackPenalty : (foe.nextAttackPenalty || 0);
     const autoMode = Boolean(state.autoBattle);
     const awaitingAction = Boolean(battle.awaitingAction);
     let actionPrompt = '点「普通攻击」，攒能量。';
@@ -1803,9 +1799,9 @@ function buildView(state) {
       if (autoMode) actionPrompt = '省心自动会替你出招。';
       else if (foeCharging) actionPrompt = playerEnergy >= player.energyMax
         ? '对手正在准备「' + battle.foeUltName + '」 · 现在用必杀技打断。'
-        : '对手正在准备「' + battle.foeUltName + '」 · 先攒能量或削稳定值。';
-      else if (playerEnergy >= player.energyMax) actionPrompt = '能量已满 · 可用「必杀技」；也可先削稳定值。';
-      else if (tactical > 0) actionPrompt = '普通攻击攒指令，技能削稳定值。';
+        : '对手正在准备「' + battle.foeUltName + '」 · 先攒能量或用技能降攻。';
+      else if (playerEnergy >= player.energyMax) actionPrompt = '能量已满 · 可用「必杀技」；也可先用技能降攻。';
+      else if (tactical > 0) actionPrompt = '普通攻击攒指令，技能群攻并降攻。';
       else actionPrompt = '指令点不足 · 普通攻击攒指令。';
     } else {
       if (autoMode) actionPrompt = '省心自动会替你出招。';
@@ -1827,14 +1823,14 @@ function buildView(state) {
       const kit = tacticalKitFor(player);
       const skills = kit.skills;
       commands.push({ id: 'basic', action: 'normal', kind: 'normal', label: skills.basic.name, note: skills.basic.note, canUse: true, aria: '普通攻击，造成伤害，获得指令点和能量' });
-      commands.push({ id: 'skill', action: 'skill', kind: 'skill', label: skills.skill.name, note: skills.skill.note, canUse: tactical >= 1, aria: '技能，消耗一点指令，削减敌人稳定值' });
+      commands.push({ id: 'skill', action: 'skill', kind: 'skill', label: skills.skill.name, note: skills.skill.note, canUse: tactical >= 1, aria: '技能，消耗一点指令，群攻并降低敌人下次攻击伤害' });
       if (playerEnergy >= player.energyMax) {
         commands.push({ id: 'ult', action: 'ult', kind: 'ult', label: skills.ult.name, note: skills.ult.note, canUse: true, aria: '必杀技，消耗三格能量，可打断敌人' });
       }
     }
-    const foeIntent = foeCharging ? '正在准备「' + battle.foeUltName + '」' : '下一手：' + (battle.enemyNormalName || '普通攻击');
+    const foeIntentBase = foeCharging ? '正在准备「' + battle.foeUltName + '」' : '下一手：' + (battle.enemyNormalName || '普通攻击');
+    const foeIntent = foeIntentBase + (foePenalty > 0 ? ' · 减攻' + Math.round(foePenalty * 100) + '%' : '');
     const foeChargingText = foeCharging ? '对手' + foeIntent : '';
-    const foeToughnessText = foeToughnessMax ? foeToughness + ' / ' + foeToughnessMax : '';
     const playbackDone = isBattlePlaybackDone(battle);
     battleForView = Object.assign({}, battle, {
       system,
@@ -1853,14 +1849,10 @@ function buildView(state) {
       tactical,
       tacticalMax,
       tacticalPips: pips(tactical, tacticalMax),
-      foeToughness,
-      foeToughnessMax,
-      foeToughnessPct: foeToughnessMax ? Math.max(0, Math.min(100, Math.round(foeToughness / foeToughnessMax * 100))) : 0,
-      foeToughnessText,
-      foeBroken,
+      foeNextAttackPenalty: foePenalty,
       enemyIntent: foeIntent,
       foeChargingText,
-      turnOrder: system === 'tactical' && !battle.outcome ? tacticalPreviewOrder(battle, 3) : [],
+      turnOrder: system === 'tactical' && !battle.outcome ? tacticalPreviewOrder(battle, 4) : [],
       commands,
       playerEnergyPips: pips(playerEnergy, player.energyMax || 3),
       foeEnergyPips: pips(foeEnergy, foe.energyMax || 3),
@@ -1878,9 +1870,7 @@ function buildView(state) {
         hp: foeHp,
         energy: foeEnergy,
         charging: foeCharging,
-        broken: foeBroken,
-        toughness: foeToughness,
-        toughnessMax: foeToughnessMax,
+        nextAttackPenalty: foePenalty,
         hpPct: foe.hpMax ? Math.max(0, Math.min(100, Math.round(foeHp / foe.hpMax * 100))) : 0
       })
     });
@@ -2560,9 +2550,6 @@ function tacticalPreviewOrder(battle, limit) {
   const current = battle.awaitingAction ? tacticalUnitByUid(battle, battle.currentActorUid) : null;
   if (current) {
     entries.push({ key: 'current', uid: current.uid, side: current.side, name: current.shortName || current.name, tag: '当前', active: true, extra: false });
-  } else if (battle.extraActorUid) {
-    const extra = tacticalUnitByUid(battle, battle.extraActorUid);
-    if (extra) entries.push({ key: 'extra', uid: extra.uid, side: extra.side, name: extra.shortName || extra.name, tag: '追加', active: false, extra: true });
   }
   const units = tacticalAllUnits(battle).filter((unit) => unit.hp > 0).map((unit) => ({
     uid: unit.uid, side: unit.side, name: unit.shortName || unit.name,
@@ -2590,8 +2577,7 @@ function tacticalSnapshot(battle) {
     playerHp: battle.player.hp, foeHp: battle.foe.hp,
     playerEnergy: battle.player.energy, foeEnergy: battle.foe.energy,
     foeCharging: Boolean(battle.foe.charging), round: battle.round,
-    tactical: battle.tactical, foeToughness: battle.foe.toughness || 0,
-    foeBroken: Boolean(battle.foe.broken)
+    tactical: battle.tactical, foeNextAttackPenalty: battle.foe.nextAttackPenalty || 0
   };
 }
 
@@ -2618,12 +2604,12 @@ function createTacticalBattle(state, node, rng) {
   };
   player.hp = player.hpMax;
   player.actionValue = tacticalTurnBase(player);
-  const enemyKit = TACTICAL_ENEMY_KITS[node.id] || { normalName: '普通攻击', toughnessMax: 4 };
+  const enemyKit = TACTICAL_ENEMY_KITS[node.id] || { normalName: '普通攻击' };
   const tactic = full.FOE_TACTICS[node.id] || null;
   const foe = Object.assign({}, node.foe, {
     uid: 'foe-1', side: 'foe', slot: 0, shortName: node.foe.name,
     hpMax: node.foe.hp, hp: node.foe.hp, energy: 0, energyMax: BATTLE_ENERGY_MAX,
-    charging: false, toughness: enemyKit.toughnessMax, toughnessMax: enemyKit.toughnessMax, broken: false
+    charging: false, nextAttackPenalty: 0
   });
   foe.actionValue = tacticalTurnBase(foe);
   const battle = {
@@ -2631,12 +2617,12 @@ function createTacticalBattle(state, node, rng) {
     allies: [player], enemies: [foe], player, foe,
     playerFirst: player.mobility >= foe.mobility,
     round: 1, actionCount: 0, awaitingAction: false, pending: [], history: [], step: 0,
-    outcome: null, extraActorUid: null, currentActorUid: null,
+    outcome: null, currentActorUid: null,
     tactical: TACTICAL_POINTS_START, tacticalMax: TACTICAL_POINTS_MAX,
     foeUltName: tactic && tactic.name ? tactic.name : '重招',
     foeUltMult: tactic && tactic.mult ? tactic.mult : BATTLE_ULT_FOE_FALLBACK,
     enemyNormalName: enemyKit.normalName,
-    stats: { critHits: 0, foeCritHits: 0, ultUses: 0, interrupts: 0, gearTriggers: 0, skillUses: 0, breaks: 0, extraActions: 0 },
+    stats: { critHits: 0, foeCritHits: 0, ultUses: 0, interrupts: 0, gearTriggers: 0, skillUses: 0 },
     missRecoveryUsed: false, missRecoveryReady: false, firstCritUsed: false, firstUltBonusUsed: false,
     reachedRoundLimit: false
   };
@@ -2659,9 +2645,14 @@ function beginTacticalPlayerAction(state, actionId) {
   const actionRound = battle.round || 1;
   const wasThreat = Boolean(foe.charging || foe.energy >= foe.energyMax);
   battle.awaitingAction = false;
-  const threshold = battleClamp(40 + Math.round((player.calibration - foe.evasion) / 2)
+  const targets = skill.target === 'all-enemies'
+    ? battle.enemies.filter((unit) => unit.hp > 0)
+    : (foe.hp > 0 ? [foe] : []);
+  const primary = targets[0] || foe;
+  const hitChanceFor = (target) => battleClamp(40 + Math.round((player.calibration - target.evasion) / 2)
     + gear.hitChanceBonus + (battle.round === 1 ? gear.firstRoundHit : 0)
     + (battle.missRecoveryReady ? gear.missRecoveryHitBonus : 0), 15, 95);
+  const threshold = hitChanceFor(primary);
   battle.missRecoveryReady = false;
   const strike = Object.assign({}, before, {
     kind: 'strike', side: 'player', round: actionRound, label: skill.name,
@@ -2686,35 +2677,39 @@ function beginTacticalPlayerAction(state, actionId) {
   }
 
   let result;
-  const hit = actionId === 'ult' ? true : battleRoll(battle.rngFn) <= threshold;
-  if (!hit) {
-    let missText = actionId === 'skill' ? '技能落空了！' : '普通攻击打空了！';
-    if (gear.missRecoveryHitBonus > 0 && !battle.missRecoveryUsed) {
-      battle.missRecoveryUsed = true;
-      battle.missRecoveryReady = true;
+  if (actionId === 'ult') {
+    const target = primary;
+    const base = Math.max(1, player.output - target.buffer);
+    let damage = Math.ceil(base * skill.mult);
+    if (gear.firstUltBonus > 0 && !battle.firstUltBonusUsed) {
+      battle.firstUltBonusUsed = true;
       battle.stats.gearTriggers += 1;
-      missText += ' 下次出手会更准';
+      damage = Math.ceil(damage * (1 + gear.firstUltBonus / 100));
     }
+    const beforeHp = target.hp;
+    target.hp = Math.max(0, target.hp - damage);
+    const dealt = beforeHp - target.hp;
+    if (wasThreat && target === foe) {
+      foe.charging = false;
+      foe.energy = 0;
+      battle.stats.interrupts += 1;
+    }
+    if (!battle.enemies.some((unit) => unit.hp > 0)) battle.outcome = 'victory';
     result = Object.assign({}, tacticalSnapshot(battle), {
-      kind: 'miss', side: 'player', round: actionRound, label: '没打中',
-      text: missText, damage: 0, pauseMs: 620,
-      strikeKind: actionId === 'ult' ? 'ult' : actionId === 'skill' ? 'skill' : 'normal'
+      kind: 'ult', side: 'player', round: actionRound, label: '必杀技',
+      text: (wasThreat ? '打断成功！' : '') + '必杀技命中，造成 ' + dealt + ' 点伤害',
+      damage: dealt, pauseMs: 840, strikeKind: 'ult'
     });
   } else {
-    const base = Math.max(1, player.output - foe.buffer);
-    let damage = base;
-    let crit = false;
-    if (actionId === 'skill') {
-      damage = Math.ceil(base * skill.mult);
-    } else if (actionId === 'ult') {
-      damage = Math.ceil(base * skill.mult);
-      if (gear.firstUltBonus > 0 && !battle.firstUltBonusUsed) {
-        battle.firstUltBonusUsed = true;
-        battle.stats.gearTriggers += 1;
-        damage = Math.ceil(damage * (1 + gear.firstUltBonus / 100));
-      }
-    }
-    if (actionId === 'basic' || actionId === 'skill') {
+    let totalDealt = 0;
+    let hitCount = 0;
+    let anyCrit = false;
+    for (const target of targets) {
+      if (battleRoll(battle.rngFn) > hitChanceFor(target)) continue;
+      hitCount += 1;
+      let damage = Math.max(1, player.output - target.buffer);
+      if (actionId === 'skill') damage = Math.ceil(damage * skill.mult);
+      let crit = false;
       const critChance = battleClamp(BATTLE_CRIT_BASE + player.tolerance * BATTLE_CRIT_PER_TOLERANCE
         + gear.critChanceBonus + (battle.round === 1 ? gear.firstRoundCrit : 0), 5, 60);
       if (battleRoll(battle.rngFn) <= critChance) {
@@ -2722,64 +2717,52 @@ function beginTacticalPlayerAction(state, actionId) {
         battle.firstCritUsed = true;
         damage = Math.ceil(damage * critMult);
         crit = true;
+        anyCrit = true;
         battle.stats.critHits += 1;
       }
-    }
-    if (foe.broken) damage = Math.ceil(damage * TACTICAL_BROKEN_MULT);
-    const beforeHp = foe.hp;
-    foe.hp = Math.max(0, foe.hp - damage);
-    const dealt = beforeHp - foe.hp;
-    if (foe.hp > 0 && actionId !== 'ult') {
-      foe.energy = Math.min(foe.energyMax, foe.energy + 1);
-    }
-    let broke = false;
-    if (foe.hp > 0 && foe.toughness > 0) {
-      foe.toughness = Math.max(0, foe.toughness - skill.toughness);
-      if (foe.toughness === 0 && !foe.broken) {
-        foe.broken = true;
-        foe.actionValue += TACTICAL_BREAK_DELAY;
-        battle.stats.breaks += 1;
-        if (!battle.extraActorUid) {
-          battle.extraActorUid = player.uid;
-          battle.stats.extraActions += 1;
-        }
-        broke = true;
+      if (actionId === 'skill' && skill.weaken) {
+        target.nextAttackPenalty = Math.max(target.nextAttackPenalty || 0, skill.weaken);
+      }
+      const beforeHp = target.hp;
+      target.hp = Math.max(0, target.hp - damage);
+      totalDealt += beforeHp - target.hp;
+      if (target.hp > 0) {
+        target.energy = Math.min(target.energyMax, target.energy + 1);
       }
     }
-    if (wasThreat && actionId === 'ult') {
-      foe.charging = false;
-      foe.energy = 0;
-      battle.stats.interrupts += 1;
+    if (!hitCount) {
+      let missText = actionId === 'skill' ? '技能落空了！' : '普通攻击打空了！';
+      if (gear.missRecoveryHitBonus > 0 && !battle.missRecoveryUsed) {
+        battle.missRecoveryUsed = true;
+        battle.missRecoveryReady = true;
+        battle.stats.gearTriggers += 1;
+        missText += ' 下次出手会更准';
+      }
+      result = Object.assign({}, tacticalSnapshot(battle), {
+        kind: 'miss', side: 'player', round: actionRound, label: '没打中',
+        text: missText, damage: 0, pauseMs: 620,
+        strikeKind: actionId === 'skill' ? 'skill' : 'normal'
+      });
+    } else {
+      if (!battle.enemies.some((unit) => unit.hp > 0)) battle.outcome = 'victory';
+      const label = anyCrit ? '暴击' : actionId === 'skill' ? '技能' : '命中';
+      let text;
+      if (actionId === 'skill') {
+        text = (anyCrit ? '暴击！' : '') + (hitCount > 1 ? '技能命中 ' + hitCount + ' 个目标，共造成 ' : '技能命中，造成 ') + totalDealt + ' 点伤害';
+        if (skill.weaken) text += ' · 目标下次攻击 -' + Math.round(skill.weaken * 100) + '%';
+      } else {
+        text = (anyCrit ? '暴击！' : '') + '普通攻击命中，造成 ' + totalDealt + ' 点伤害';
+      }
+      result = Object.assign({}, tacticalSnapshot(battle), {
+        kind: anyCrit ? 'crit' : 'hit', side: 'player', round: actionRound, label, text,
+        damage: totalDealt, pauseMs: anyCrit ? 760 : 620,
+        strikeKind: actionId === 'skill' ? 'skill' : 'normal'
+      });
     }
-    if (foe.hp <= 0) {
-      battle.outcome = 'victory';
-      battle.extraActorUid = null;
-    }
-    const label = actionId === 'ult' ? '必杀技' : crit ? '暴击' : actionId === 'skill' ? '技能' : '命中';
-    let text;
-    if (actionId === 'ult') text = (wasThreat ? '打断成功！' : '') + '必杀技命中，造成 ' + dealt + ' 点伤害';
-    else if (actionId === 'skill') text = (crit ? '暴击！' : '') + '技能命中，造成 ' + dealt + ' 点伤害';
-    else text = (crit ? '暴击！' : '') + '普通攻击命中，造成 ' + dealt + ' 点伤害';
-    if (broke) text += ' · 稳定值打空，再动';
-    result = Object.assign({}, tacticalSnapshot(battle), {
-      kind: actionId === 'ult' ? 'ult' : crit ? 'crit' : 'hit',
-      side: 'player', round: actionRound, label, text, damage: dealt,
-      pauseMs: actionId === 'ult' ? 840 : crit ? 760 : 620,
-      strikeKind: actionId === 'ult' ? 'ult' : actionId === 'skill' ? 'skill' : 'normal',
-      broke
-    });
   }
   showBattleBeat(battle, strike);
   battle.pending.push(result);
   return { ok: true, msg: '' };
-}
-
-function tacticalRecoverFoe(battle) {
-  const foe = battle.foe;
-  if (foe && foe.hp > 0 && foe.broken) {
-    foe.broken = false;
-    foe.toughness = foe.toughnessMax;
-  }
 }
 
 function beginFoeTacticalAction(state) {
@@ -2788,17 +2771,18 @@ function beginFoeTacticalAction(state) {
   const foe = battle.foe;
   const gear = equippedGearMods(state.equipped);
   const before = tacticalSnapshot(battle);
+  const attackPenalty = Math.max(0, Math.min(0.9, foe.nextAttackPenalty || 0));
 
   if (foe.charging) {
     foe.charging = false;
     foe.energy = 0;
     const base = Math.max(1, foe.output - player.buffer);
-    const damage = battleDamageAfterReduction(Math.ceil(base * battle.foeUltMult), gear);
+    const damage = battleDamageAfterReduction(Math.ceil(base * battle.foeUltMult * (1 - attackPenalty)), gear);
     const beforeHp = player.hp;
     player.hp = Math.max(0, player.hp - damage);
     const dealt = beforeHp - player.hp;
+    foe.nextAttackPenalty = 0;
     if (player.hp <= 0) battle.outcome = 'defeat';
-    tacticalRecoverFoe(battle);
     const strike = Object.assign({}, before, {
       kind: 'strike', side: 'foe', round: battle.round, label: '必杀技',
       text: '「' + battle.foeUltName + '」来了！', damage: 0, pauseMs: 360, strikeKind: 'ult'
@@ -2815,7 +2799,6 @@ function beginFoeTacticalAction(state) {
 
   if (foe.energy >= foe.energyMax) {
     foe.charging = true;
-    tacticalRecoverFoe(battle);
     const prepared = Object.assign({}, tacticalSnapshot(battle), {
       kind: 'charge', side: 'foe', round: battle.round, label: '准备必杀技',
       text: '「' + battle.foeUltName + '」准备中 · 下回合释放', damage: 0, pauseMs: 680
@@ -2835,10 +2818,11 @@ function beginFoeTacticalAction(state) {
     const base = Math.max(1, foe.output - player.buffer);
     const critChance = battleClamp(BATTLE_CRIT_BASE + foe.tolerance * BATTLE_CRIT_PER_TOLERANCE, 5, 60);
     const crit = battleRoll(battle.rngFn) <= critChance;
-    const damage = battleDamageAfterReduction(Math.ceil(base * (crit ? BATTLE_CRIT_MULT : 1)), gear);
+    const damage = battleDamageAfterReduction(Math.ceil(base * (crit ? BATTLE_CRIT_MULT : 1) * (1 - attackPenalty)), gear);
     const beforeHp = player.hp;
     player.hp = Math.max(0, player.hp - damage);
     const dealt = beforeHp - player.hp;
+    foe.nextAttackPenalty = 0;
     if (crit) battle.stats.foeCritHits += 1;
     if (player.hp <= 0) battle.outcome = 'defeat';
     if (!battle.outcome) player.energy = Math.min(player.energyMax, player.energy + (dealt > 0 ? 1 : 0));
@@ -2846,18 +2830,17 @@ function beginFoeTacticalAction(state) {
       foe.energy = Math.min(foe.energyMax, foe.energy + 1);
       if (foe.energy >= foe.energyMax) foe.charging = true;
     }
-    tacticalRecoverFoe(battle);
     result = Object.assign({}, tacticalSnapshot(battle), {
       kind: crit ? 'crit' : 'hit', side: 'foe', round: battle.round, label: crit ? '暴击' : '命中',
       text: (crit ? '暴击！' : '') + '你受到 ' + dealt + ' 点伤害。', damage: dealt, pauseMs: crit ? 760 : 620,
       strikeKind: 'normal'
     });
   } else {
+    foe.nextAttackPenalty = 0;
     if (!battle.outcome) {
       foe.energy = Math.min(foe.energyMax, foe.energy + 1);
       if (foe.energy >= foe.energyMax) foe.charging = true;
     }
-    tacticalRecoverFoe(battle);
     result = Object.assign({}, tacticalSnapshot(battle), {
       kind: 'miss', side: 'foe', round: battle.round, label: '没打中',
       text: '对手的动作落空了。', damage: 0, pauseMs: 620, strikeKind: 'normal'
@@ -2884,13 +2867,7 @@ function advanceTacticalBattle(state) {
     }
     return { done: isBattlePlaybackDone(battle), waiting: false };
   }
-  let actor = null;
-  if (battle.extraActorUid) {
-    const extra = tacticalUnitByUid(battle, battle.extraActorUid);
-    battle.extraActorUid = null;
-    if (extra && extra.hp > 0) actor = extra;
-  }
-  if (!actor) actor = tacticalNextUnit(battle);
+  const actor = tacticalNextUnit(battle);
   if (!actor) {
     if (!battle.outcome) {
       battle.outcome = 'defeat';
@@ -2908,7 +2885,6 @@ function advanceTacticalBattle(state) {
   beginFoeTacticalAction(state);
   return { done: isBattlePlaybackDone(battle), waiting: Boolean(battle.awaitingAction) };
 }
-
 function beginPlayerNormalAction(state) {
   const battle = state.battle;
   const gear = equippedGearMods(state.equipped);
@@ -3160,9 +3136,8 @@ function chooseAutoBattleAction(battle) {
   if (!battle || !battle.awaitingAction || battle.outcome) return null;
   if (battle.system === 'tactical') {
     const energyFull = battle.player.energy >= battle.player.energyMax;
-    if (energyFull && (battle.foe.charging || battle.foe.broken)) return 'ult';
-    if (battle.tactical >= battle.tacticalMax && energyFull) return 'ult';
-    if (battle.tactical >= 1 && !battle.foe.broken) return 'skill';
+    if (energyFull && battle.foe.charging) return 'ult';
+    if (battle.tactical >= 1) return 'skill';
     if (energyFull) return 'ult';
     return 'normal';
   }
@@ -4124,9 +4099,6 @@ Page({
       } else {
         this.playBattleSound('hit_light');
       }
-      if (event.broke || (typeof event.text === 'string' && event.text.indexOf('稳定值打空') !== -1)) {
-        setTimeout(() => this.playBattleSound('break'), 90);
-      }
     }
   },
 
@@ -4521,5 +4493,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:74be868021","data/full-data.js:60b3d86a55","data/worldview-data.js:6ab4f88ad8","utils/domain.js:bacaeb48d3","pages/index/index.js:96a9eef9a9"],"version":"v0.46.1-miniprogram-combat-terminology"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:94987daf42","data/full-data.js:60b3d86a55","data/worldview-data.js:6ab4f88ad8","utils/domain.js:6a275beaab","pages/index/index.js:a9e76ec79c"],"version":"v0.47.0-miniprogram-n01-skill-effects"};
 })();

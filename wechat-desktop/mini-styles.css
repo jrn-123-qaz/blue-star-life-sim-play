@@ -2134,11 +2134,11 @@ view {
   border: 1px solid rgba(255, 197, 108, .24) !important;
 }
 .app.is-n01-art .battle-mid.is-tactical {
-  min-width: 230px !important;
+  min-width: 340px !important;
   width: auto !important;
   justify-content: center !important;
 }
-.app.is-n01-art .battle-mid.is-tactical .battle-turnbar { flex: 0 0 auto; }
+.app.is-n01-art .battle-mid.is-tactical .battle-turnbar { flex: 1 1 auto; min-width: 0; }
 .app.is-n01-art .battle-vs { font-size: 13px !important; color: #ffd58a !important; }
 .app.is-n01-art .battle-mid-round { color: #c6d9da !important; font-size: 9px !important; }
 
@@ -2230,25 +2230,6 @@ view {
   background: #8aa7ff !important;
   box-shadow: 0 0 6px rgba(138, 167, 255, .55) !important;
 }
-.app.is-n01-art .battle-toughness-row {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  height: 8px;
-  margin-top: 4px;
-}
-.app.is-n01-art .battle-toughness-label { flex: 0 0 auto; color: #8eaab1 !important; font-size: 8px !important; line-height: 1; }
-.app.is-n01-art .battle-toughness-bar {
-  flex: 1 1 auto;
-  height: 4px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 197, 108, .36);
-  border-radius: 2px;
-  background: rgba(0, 0, 0, .55);
-}
-.app.is-n01-art .battle-toughness-fill { height: 100%; background: #ffc56c; box-shadow: 0 0 6px rgba(255, 197, 108, .45); }
-.app.is-n01-art .battle-toughness-fill.is-broken { background: #ff8d6f; }
-.app.is-n01-art .battle-toughness-ready { flex: 0 0 auto; color: #ffcf9f !important; font-size: 8px !important; line-height: 1; white-space: nowrap; }
 .app.is-n01-art .battle-intent {
   display: block;
   margin-top: 3px;
@@ -2259,24 +2240,35 @@ view {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.app.is-n01-art .battle-turnbar { display: flex; align-items: center; gap: 3px; }
-.app.is-n01-art .battle-turnbar-label { flex: 0 0 auto; color: #8eaab1 !important; font-size: 8px !important; letter-spacing: .05em; }
+.app.is-n01-art .battle-turnbar { position: relative; display: flex; align-items: center; gap: 4px; }
+.app.is-n01-art .battle-turnbar::before {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgba(124, 188, 255, .28);
+  content: "";
+}
+.app.is-n01-art .battle-turnbar-label { position: relative; z-index: 1; flex: 0 0 auto; color: #b7d4d9 !important; font-size: 9px !important; letter-spacing: .05em; }
 .app.is-n01-art .battle-turn-chip {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 2px;
-  height: 17px;
-  padding: 0 6px;
-  border: 1px solid rgba(124, 188, 255, .24);
+  height: 19px;
+  padding: 0 7px;
+  border: 1px solid rgba(124, 188, 255, .32);
   border-radius: 2px;
-  background: rgba(3, 15, 21, .72);
+  background: rgba(3, 15, 21, .86);
   color: #d5e6e8;
-  font-size: 9px;
+  font-size: 9.5px;
   line-height: 1;
   white-space: nowrap;
 }
 .app.is-n01-art .battle-turn-chip.is-foe { border-color: rgba(255, 159, 77, .35); color: #ffe0b2; }
-.app.is-n01-art .battle-turn-chip.is-active { border-color: #67e4d1; background: rgba(27, 80, 78, .9); color: #e8fffa; box-shadow: 0 0 8px rgba(103, 228, 209, .22); }
+.app.is-n01-art .battle-turn-chip.is-active { border-color: #67e4d1; background: rgba(27, 80, 78, .96); color: #e8fffa; box-shadow: 0 0 10px rgba(103, 228, 209, .32); font-weight: 700; }
 .app.is-n01-art .battle-turn-chip.is-extra { border-color: #ffc56c; color: #ffe4ae; }
 .app.is-n01-art .battle-turn-chip-tag { color: #ffd38b; font-size: 7px; }
 .app.is-n01-art .battle-no-skip {
