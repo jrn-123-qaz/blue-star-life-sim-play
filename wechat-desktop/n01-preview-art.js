@@ -45,7 +45,7 @@
   var foeEl = stage.querySelector('.n01-actor.is-foe');
   var impactEl = stage.querySelector('.n01-impact');
   var speedEl = stage.querySelector('.n01-speed');
-  var last = { visible: false, hero: '', foe: '', impact: '', speed: '' };
+  var last = { visible: false, hero: '', foe: '', heroSrc: '', foeSrc: '', impact: '', speed: '' };
 
   function apply() {
     var page = window.__miniPreview && window.__miniPreview.page;
@@ -69,9 +69,13 @@
       (art.foeDown ? ' is-down' : '');
     var impact = 'n01-impact' + (art.impact ? ' ' + art.impact : '');
     var speed = 'n01-speed' + (art.speed ? ' ' + art.speed : '');
+    var heroSrc = art.heroAttack ? 'assets/n01/n01_hero_attack.png' : 'assets/n01/n01_hero.png';
+    var foeSrc = art.foeAttack ? 'assets/n01/n01_enemy_attack.png' : 'assets/n01/n01_enemy.png';
 
     if (hero !== last.hero) { last.hero = hero; heroEl.className = hero; }
     if (foe !== last.foe) { last.foe = foe; foeEl.className = foe; }
+    if (heroSrc !== last.heroSrc) { last.heroSrc = heroSrc; heroEl.src = heroSrc; }
+    if (foeSrc !== last.foeSrc) { last.foeSrc = foeSrc; foeEl.src = foeSrc; }
     if (impact !== last.impact) { last.impact = impact; impactEl.className = impact; }
     if (speed !== last.speed) { last.speed = speed; speedEl.className = speed; }
   }

@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.43.0-miniprogram-n01-battle-art",
+  "version": "v0.43.1-miniprogram-n01-attack-motion",
   "attrs": [
     {
       "id": "hp",
@@ -1235,7 +1235,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.43.0-miniprogram-n01-battle-art';
+const VERSION = 'v0.43.1-miniprogram-n01-attack-motion';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -3896,5 +3896,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:29ed458032","data/full-data.js:4b7bdc05b2","data/worldview-data.js:6ab4f88ad8","utils/domain.js:dd6a46fdda","pages/index/index.js:5af9c162bd"],"version":"v0.43.0-miniprogram-n01-battle-art"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:306a54ee6d","data/full-data.js:4b7bdc05b2","data/worldview-data.js:6ab4f88ad8","utils/domain.js:c67804e8df","pages/index/index.js:5af9c162bd"],"version":"v0.43.1-miniprogram-n01-attack-motion"};
 })();
