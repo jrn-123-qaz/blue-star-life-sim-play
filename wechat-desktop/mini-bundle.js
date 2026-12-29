@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.47.1-miniprogram-n01-voice-names",
+  "version": "v0.47.2-miniprogram-n01-clean-voice",
   "attrs": [
     {
       "id": "hp",
@@ -1235,7 +1235,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.47.1-miniprogram-n01-voice-names';
+const VERSION = 'v0.47.2-miniprogram-n01-clean-voice';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -4102,9 +4102,7 @@ Page({
     const kind = event.kind || '';
     if (kind === 'strike') {
       if (event.side === 'player' && (event.strikeKind === 'normal' || event.strikeKind === 'skill' || event.strikeKind === 'ult')) {
-        const whoosh = event.strikeKind === 'ult' ? 'ult_charge' : event.strikeKind === 'skill' ? 'attack_skill' : 'attack_light';
         this.playBattleVoice(event.strikeKind);
-        this.playBattleSound(whoosh, 0.28);
         return;
       }
       if (event.strikeKind === 'ult') this.playBattleSound(event.side === 'player' ? 'ult_charge' : 'enemy_charge');
@@ -4122,6 +4120,7 @@ Page({
     }
     if (kind === 'hit' || kind === 'crit' || kind === 'ult' || kind === 'heavy') {
       if (!Number(event.damage) || Number(event.damage) <= 0) return;
+      if (event.side === 'player' && (event.strikeKind === 'normal' || event.strikeKind === 'skill' || event.strikeKind === 'ult')) return;
       if (event.strikeKind === 'ult' || kind === 'ult' || kind === 'heavy') {
         this.playBattleSound(event.side === 'player' ? 'ult_hit' : 'enemy_heavy');
       } else if (event.strikeKind === 'skill') {
@@ -4523,5 +4522,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:b3bafeb536","data/full-data.js:60b3d86a55","data/worldview-data.js:6ab4f88ad8","utils/domain.js:7aca628bb6","pages/index/index.js:7f4e66fc9b"],"version":"v0.47.1-miniprogram-n01-voice-names"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:bf426648d7","data/full-data.js:60b3d86a55","data/worldview-data.js:6ab4f88ad8","utils/domain.js:aafd83e229","pages/index/index.js:604816ab61"],"version":"v0.47.2-miniprogram-n01-clean-voice"};
 })();
