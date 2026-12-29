@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.47.0-miniprogram-n01-skill-effects",
+  "version": "v0.47.1-miniprogram-n01-voice-names",
   "attrs": [
     {
       "id": "hp",
@@ -1235,7 +1235,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.47.0-miniprogram-n01-skill-effects';
+const VERSION = 'v0.47.1-miniprogram-n01-voice-names';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -1296,9 +1296,9 @@ const TACTICAL_KITS = {
     name: '外勤承包人',
     shortName: '你',
     skills: {
-      basic: { id: 'basic', action: 'normal', name: '普通攻击', note: '伤害 · 指令+1 · 能量+1', kind: 'normal', target: 'single-enemy', mult: 1 },
-      skill: { id: 'skill', action: 'skill', name: '技能', note: '耗1指令 · 群攻·降攻25%', kind: 'skill', target: 'all-enemies', weaken: 0.25, mult: 1.35, cost: 1 },
-      ult: { id: 'ult', action: 'ult', name: '必杀技', note: '耗 3 能量 · 可打断', kind: 'ult', target: 'single-enemy', interrupt: true, mult: BATTLE_ULT_PLAYER_MULT, cost: 3 }
+      basic: { id: 'basic', action: 'normal', category: '普通攻击', name: '何处寻', note: '伤害 · 指令+1 · 能量+1', kind: 'normal', target: 'single-enemy', mult: 1 },
+      skill: { id: 'skill', action: 'skill', category: '灵技', name: '莫回头', note: '耗1指令 · 群攻·降攻25%', kind: 'skill', target: 'all-enemies', weaken: 0.25, mult: 1.35, cost: 1 },
+      ult: { id: 'ult', action: 'ult', category: '必杀技', name: '人生如梦', note: '耗 3 能量 · 可打断', kind: 'ult', target: 'single-enemy', interrupt: true, mult: BATTLE_ULT_PLAYER_MULT, cost: 3 }
     }
   }
 };
@@ -1794,19 +1794,19 @@ function buildView(state) {
     const foePenalty = typeof event.foeNextAttackPenalty === 'number' ? event.foeNextAttackPenalty : (foe.nextAttackPenalty || 0);
     const autoMode = Boolean(state.autoBattle);
     const awaitingAction = Boolean(battle.awaitingAction);
-    let actionPrompt = '点「普通攻击」，攒能量。';
+    let actionPrompt = '点「何处寻」，攒能量。';
     if (system === 'tactical') {
       if (autoMode) actionPrompt = '省心自动会替你出招。';
       else if (foeCharging) actionPrompt = playerEnergy >= player.energyMax
-        ? '对手正在准备「' + battle.foeUltName + '」 · 现在用必杀技打断。'
-        : '对手正在准备「' + battle.foeUltName + '」 · 先攒能量或用技能降攻。';
-      else if (playerEnergy >= player.energyMax) actionPrompt = '能量已满 · 可用「必杀技」；也可先用技能降攻。';
-      else if (tactical > 0) actionPrompt = '普通攻击攒指令，技能群攻并降攻。';
-      else actionPrompt = '指令点不足 · 普通攻击攒指令。';
+        ? '对手正在准备「' + battle.foeUltName + '」 · 现在用人生如梦打断。'
+        : '对手正在准备「' + battle.foeUltName + '」 · 先攒能量或用莫回头降攻。';
+      else if (playerEnergy >= player.energyMax) actionPrompt = '能量已满 · 可用「人生如梦」；莫回头可降攻。';
+      else if (tactical > 0) actionPrompt = '何处寻攒指令，莫回头群攻并降攻。';
+      else actionPrompt = '指令点不足 · 先用何处寻攒指令。';
     } else {
       if (autoMode) actionPrompt = '省心自动会替你出招。';
-      else if (foeCharging) actionPrompt = playerEnergy >= player.energyMax ? '对手在准备「' + battle.foeUltName + '」 · 现在用必杀技打断！' : '对手在准备「' + battle.foeUltName + '」 · 先攒满 3 格能量！';
-      else if (playerEnergy >= player.energyMax) actionPrompt = '能量满了 · 点「必杀技」。';
+      else if (foeCharging) actionPrompt = playerEnergy >= player.energyMax ? '对手在准备「' + battle.foeUltName + '」 · 现在用人生如梦打断！' : '对手在准备「' + battle.foeUltName + '」 · 先攒满 3 格能量！';
+      else if (playerEnergy >= player.energyMax) actionPrompt = '能量满了 · 点「人生如梦」。';
     }
     const shownEvent = awaitingAction ? Object.assign({}, event, {
       kind: 'turn', side: 'player', label: '你的回合', round: battle.round,
@@ -1822,10 +1822,10 @@ function buildView(state) {
     if (system === 'tactical' && awaitingAction && !battle.outcome) {
       const kit = tacticalKitFor(player);
       const skills = kit.skills;
-      commands.push({ id: 'basic', action: 'normal', kind: 'normal', label: skills.basic.name, note: skills.basic.note, canUse: true, aria: '普通攻击，造成伤害，获得指令点和能量' });
-      commands.push({ id: 'skill', action: 'skill', kind: 'skill', label: skills.skill.name, note: skills.skill.note, canUse: tactical >= 1, aria: '技能，消耗一点指令，群攻并降低敌人下次攻击伤害' });
+      commands.push({ id: 'basic', action: 'normal', kind: 'normal', label: skills.basic.name, note: skills.basic.note, canUse: true, aria: '何处寻，普通攻击，造成伤害，获得指令点和能量' });
+      commands.push({ id: 'skill', action: 'skill', kind: 'skill', label: skills.skill.name, note: skills.skill.note, canUse: tactical >= 1, aria: '莫回头，灵技，消耗一点指令，群攻并降低敌人下次攻击伤害' });
       if (playerEnergy >= player.energyMax) {
-        commands.push({ id: 'ult', action: 'ult', kind: 'ult', label: skills.ult.name, note: skills.ult.note, canUse: true, aria: '必杀技，消耗三格能量，可打断敌人' });
+        commands.push({ id: 'ult', action: 'ult', kind: 'ult', label: skills.ult.name, note: skills.ult.note, canUse: true, aria: '人生如梦，必杀技，消耗三格能量，可打断敌人' });
       }
     }
     const foeIntentBase = foeCharging ? '正在准备「' + battle.foeUltName + '」' : '下一手：' + (battle.enemyNormalName || '普通攻击');
@@ -2696,8 +2696,8 @@ function beginTacticalPlayerAction(state, actionId) {
     }
     if (!battle.enemies.some((unit) => unit.hp > 0)) battle.outcome = 'victory';
     result = Object.assign({}, tacticalSnapshot(battle), {
-      kind: 'ult', side: 'player', round: actionRound, label: '必杀技',
-      text: (wasThreat ? '打断成功！' : '') + '必杀技命中，造成 ' + dealt + ' 点伤害',
+      kind: 'ult', side: 'player', round: actionRound, label: '人生如梦',
+      text: (wasThreat ? '打断成功！' : '') + '人生如梦命中，造成 ' + dealt + ' 点伤害',
       damage: dealt, pauseMs: 840, strikeKind: 'ult'
     });
   } else {
@@ -2731,7 +2731,7 @@ function beginTacticalPlayerAction(state, actionId) {
       }
     }
     if (!hitCount) {
-      let missText = actionId === 'skill' ? '技能落空了！' : '普通攻击打空了！';
+      let missText = actionId === 'skill' ? '莫回头落空了！' : '何处寻打空了！';
       if (gear.missRecoveryHitBonus > 0 && !battle.missRecoveryUsed) {
         battle.missRecoveryUsed = true;
         battle.missRecoveryReady = true;
@@ -2751,7 +2751,7 @@ function beginTacticalPlayerAction(state, actionId) {
         text = (anyCrit ? '暴击！' : '') + (hitCount > 1 ? '技能命中 ' + hitCount + ' 个目标，共造成 ' : '技能命中，造成 ') + totalDealt + ' 点伤害';
         if (skill.weaken) text += ' · 目标下次攻击 -' + Math.round(skill.weaken * 100) + '%';
       } else {
-        text = (anyCrit ? '暴击！' : '') + '普通攻击命中，造成 ' + totalDealt + ' 点伤害';
+        text = (anyCrit ? '暴击！' : '') + '何处寻命中，造成 ' + totalDealt + ' 点伤害';
       }
       result = Object.assign({}, tacticalSnapshot(battle), {
         kind: anyCrit ? 'crit' : 'hit', side: 'player', round: actionRound, label, text,
@@ -2898,7 +2898,7 @@ function beginPlayerNormalAction(state) {
   battle.missRecoveryReady = false;
   const strike = Object.assign({}, before, {
     kind: 'strike', side: 'player', round: battle.round, label: '你出手',
-    text: '你发动普通攻击 · 命中率 ' + threshold + '%', damage: 0, pauseMs: 260, strikeKind: 'normal'
+    text: '你发动何处寻 · 命中率 ' + threshold + '%', damage: 0, pauseMs: 260, strikeKind: 'normal'
   });
   battle.awaitingAction = false;
   let result;
@@ -2933,7 +2933,7 @@ function beginPlayerNormalAction(state) {
       damage: dealt, pauseMs: crit ? 760 : 620
     });
   } else {
-    let missText = '普通攻击打空了！';
+    let missText = '何处寻打空了！';
     if (gear.missRecoveryHitBonus > 0 && !battle.missRecoveryUsed) {
       battle.missRecoveryUsed = true;
       battle.missRecoveryReady = true;
@@ -2981,13 +2981,13 @@ function useBattleUlt(state) {
   state.tally = state.tally || { ultUses: 0 };
   state.tally.ultUses = (state.tally.ultUses || 0) + 1;
   if (foe.hp <= 0) battle.outcome = 'victory';
-  const text = (wasThreat ? '打断成功！' : '') + '必杀技命中，造成 ' + dealt + ' 点伤害';
+  const text = (wasThreat ? '打断成功！' : '') + '人生如梦命中，造成 ' + dealt + ' 点伤害';
   const strike = Object.assign({}, before, {
-    kind: 'strike', side: 'player', round: ultRound, label: '必杀技',
-    text: wasThreat ? '必杀技出手 · 打断它！' : '必杀技来了！', damage: 0, pauseMs: 360, strikeKind: 'ult'
+    kind: 'strike', side: 'player', round: ultRound, label: '人生如梦',
+    text: wasThreat ? '人生如梦出手 · 打断它！' : '人生如梦来了！', damage: 0, pauseMs: 360, strikeKind: 'ult'
   });
   const result = Object.assign({}, battleSnapshot(battle), {
-    kind: 'ult', side: 'player', round: ultRound, label: '必杀技',
+    kind: 'ult', side: 'player', round: ultRound, label: '人生如梦',
     text: text, damage: dealt, pauseMs: 840
   });
   if (!battle.outcome) finishBattleActorTurn(battle);
@@ -4063,9 +4063,33 @@ Page({
     return context;
   },
 
-  playBattleSound(name) {
+  playBattleSound(name, volume) {
     if (this.soundMuted) return;
     const context = this.prepareBattleSound(name);
+    if (!context) return;
+    try {
+      context.volume = typeof volume === 'number' ? volume : 0.65;
+      context.stop();
+      context.play();
+    } catch (error) { /* 静音 / 自动播放限制时不影响战斗 */ }
+  },
+
+  prepareBattleVoice(kind) {
+    if (typeof wx.createInnerAudioContext !== 'function') return null;
+    const key = 'voice_' + kind;
+    if (this.soundContexts[key]) return this.soundContexts[key];
+    const files = { normal: 'basic', skill: 'skill', ult: 'ult' };
+    if (!files[kind]) return null;
+    const context = wx.createInnerAudioContext();
+    context.src = '/assets/voice/' + files[kind] + '.m4a';
+    context.volume = 0.9;
+    this.soundContexts[key] = context;
+    return context;
+  },
+
+  playBattleVoice(kind) {
+    if (this.soundMuted) return;
+    const context = this.prepareBattleVoice(kind);
     if (!context) return;
     try {
       context.stop();
@@ -4077,6 +4101,12 @@ Page({
     if (!event) return;
     const kind = event.kind || '';
     if (kind === 'strike') {
+      if (event.side === 'player' && (event.strikeKind === 'normal' || event.strikeKind === 'skill' || event.strikeKind === 'ult')) {
+        const whoosh = event.strikeKind === 'ult' ? 'ult_charge' : event.strikeKind === 'skill' ? 'attack_skill' : 'attack_light';
+        this.playBattleVoice(event.strikeKind);
+        this.playBattleSound(whoosh, 0.28);
+        return;
+      }
       if (event.strikeKind === 'ult') this.playBattleSound(event.side === 'player' ? 'ult_charge' : 'enemy_charge');
       else if (event.strikeKind === 'skill') this.playBattleSound('attack_skill');
       else this.playBattleSound('attack_light');
@@ -4493,5 +4523,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:94987daf42","data/full-data.js:60b3d86a55","data/worldview-data.js:6ab4f88ad8","utils/domain.js:6a275beaab","pages/index/index.js:a9e76ec79c"],"version":"v0.47.0-miniprogram-n01-skill-effects"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:b3bafeb536","data/full-data.js:60b3d86a55","data/worldview-data.js:6ab4f88ad8","utils/domain.js:7aca628bb6","pages/index/index.js:7f4e66fc9b"],"version":"v0.47.1-miniprogram-n01-voice-names"};
 })();
