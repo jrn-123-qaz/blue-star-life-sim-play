@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.47.2-miniprogram-n01-clean-voice",
+  "version": "v0.47.3-miniprogram-n01-skill-rename",
   "attrs": [
     {
       "id": "hp",
@@ -1235,7 +1235,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.47.2-miniprogram-n01-clean-voice';
+const VERSION = 'v0.47.3-miniprogram-n01-skill-rename';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -1297,7 +1297,7 @@ const TACTICAL_KITS = {
     shortName: '你',
     skills: {
       basic: { id: 'basic', action: 'normal', category: '普通攻击', name: '何处寻', note: '伤害 · 指令+1 · 能量+1', kind: 'normal', target: 'single-enemy', mult: 1 },
-      skill: { id: 'skill', action: 'skill', category: '灵技', name: '莫回头', note: '耗1指令 · 群攻·降攻25%', kind: 'skill', target: 'all-enemies', weaken: 0.25, mult: 1.35, cost: 1 },
+      skill: { id: 'skill', action: 'skill', category: '灵技', name: '莫成仁', note: '耗1指令 · 群攻·降攻25%', kind: 'skill', target: 'all-enemies', weaken: 0.25, mult: 1.35, cost: 1 },
       ult: { id: 'ult', action: 'ult', category: '必杀技', name: '人生如梦', note: '耗 3 能量 · 可打断', kind: 'ult', target: 'single-enemy', interrupt: true, mult: BATTLE_ULT_PLAYER_MULT, cost: 3 }
     }
   }
@@ -1799,9 +1799,9 @@ function buildView(state) {
       if (autoMode) actionPrompt = '省心自动会替你出招。';
       else if (foeCharging) actionPrompt = playerEnergy >= player.energyMax
         ? '对手正在准备「' + battle.foeUltName + '」 · 现在用人生如梦打断。'
-        : '对手正在准备「' + battle.foeUltName + '」 · 先攒能量或用莫回头降攻。';
-      else if (playerEnergy >= player.energyMax) actionPrompt = '能量已满 · 可用「人生如梦」；莫回头可降攻。';
-      else if (tactical > 0) actionPrompt = '何处寻攒指令，莫回头群攻并降攻。';
+        : '对手正在准备「' + battle.foeUltName + '」 · 先攒能量或用莫成仁降攻。';
+      else if (playerEnergy >= player.energyMax) actionPrompt = '能量已满 · 可用「人生如梦」；莫成仁可降攻。';
+      else if (tactical > 0) actionPrompt = '何处寻攒指令，莫成仁群攻并降攻。';
       else actionPrompt = '指令点不足 · 先用何处寻攒指令。';
     } else {
       if (autoMode) actionPrompt = '省心自动会替你出招。';
@@ -1823,7 +1823,7 @@ function buildView(state) {
       const kit = tacticalKitFor(player);
       const skills = kit.skills;
       commands.push({ id: 'basic', action: 'normal', kind: 'normal', label: skills.basic.name, note: skills.basic.note, canUse: true, aria: '何处寻，普通攻击，造成伤害，获得指令点和能量' });
-      commands.push({ id: 'skill', action: 'skill', kind: 'skill', label: skills.skill.name, note: skills.skill.note, canUse: tactical >= 1, aria: '莫回头，灵技，消耗一点指令，群攻并降低敌人下次攻击伤害' });
+      commands.push({ id: 'skill', action: 'skill', kind: 'skill', label: skills.skill.name, note: skills.skill.note, canUse: tactical >= 1, aria: '莫成仁，灵技，消耗一点指令，群攻并降低敌人下次攻击伤害' });
       if (playerEnergy >= player.energyMax) {
         commands.push({ id: 'ult', action: 'ult', kind: 'ult', label: skills.ult.name, note: skills.ult.note, canUse: true, aria: '人生如梦，必杀技，消耗三格能量，可打断敌人' });
       }
@@ -2731,7 +2731,7 @@ function beginTacticalPlayerAction(state, actionId) {
       }
     }
     if (!hitCount) {
-      let missText = actionId === 'skill' ? '莫回头落空了！' : '何处寻打空了！';
+      let missText = actionId === 'skill' ? '莫成仁落空了！' : '何处寻打空了！';
       if (gear.missRecoveryHitBonus > 0 && !battle.missRecoveryUsed) {
         battle.missRecoveryUsed = true;
         battle.missRecoveryReady = true;
@@ -4522,5 +4522,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:bf426648d7","data/full-data.js:60b3d86a55","data/worldview-data.js:6ab4f88ad8","utils/domain.js:aafd83e229","pages/index/index.js:604816ab61"],"version":"v0.47.2-miniprogram-n01-clean-voice"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:8ebfe2f60b","data/full-data.js:60b3d86a55","data/worldview-data.js:6ab4f88ad8","utils/domain.js:f5f2c3ae12","pages/index/index.js:604816ab61"],"version":"v0.47.3-miniprogram-n01-skill-rename"};
 })();
