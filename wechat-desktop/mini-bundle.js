@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.46.0-miniprogram-n01-combat-presentation",
+  "version": "v0.46.1-miniprogram-combat-terminology",
   "attrs": [
     {
       "id": "hp",
@@ -838,7 +838,7 @@ module.exports = {
     },
     "shadow_of_yore": {
       "id": "trait:shadow_of_yore",
-      "text": "每场首次终结技伤害 +50%。",
+      "text": "每场首次必杀技伤害 +50%。",
       "mods": {
         "firstUltBonus": 50
       }
@@ -949,13 +949,13 @@ module.exports = {
     "data/full-data.js": function (module, exports, require) {
 /* 从 idle-prototype/app.js v0.24.0 的纯数据常量抽取。
    v0.35.0 下架全部职阶数据；入职指引第 4 步改为领取外勤目标。
-   包括：3 道具、10 副本节点+敌人战技、37 条智库、叠格/强化/升星/工坊/分解常量。
+   包括：3 道具、10 副本节点+敌人技能、37 条智库、叠格/强化/升星/工坊/分解常量。
    装备/属性仍在 game-data.js。v0.30.1 起副本10关的章节名/gist换为新的第九区章节稿；
    敌人七项属性另由 utils/domain.js 的 ENEMY_REBALANCE 重排。 */
 module.exports = {
   "CONSUMABLES": [{"id":"steady_ampoule","name":"余息针剂","glyph":"息","tier":"baseline","type":null,"effectText":"下一场关卡战斗：生命稳态 +120","desc":"压缩余息封在针管里，开战前压进颈侧，补上稳态缺口。","bonus":{"hp":120}},{"id":"calibration_patch","name":"折光贴片","glyph":"光","tier":"baseline","type":null,"effectText":"下一场关卡战斗：校准精度 +5","desc":"贴在目镜上的微型折光片，让下一场交手的校准更稳。","bonus":{"calibration":5}},{"id":"buffer_gel","name":"回环凝胶","glyph":"环","tier":"augment","type":null,"effectText":"下一场关卡战斗：缓冲基线 +4","desc":"涂在受力点内侧的缓冲凝胶，形成一层临时护层。","bonus":{"buffer":4}}],
   "INITIAL_CONSUMABLES": {"steady_ampoule":2,"calibration_patch":2,"buffer_gel":1},
-  "TUTORIAL_STEPS": [{"id":"equipment","order":"01","title":"先看装备","action":"去装备","view":"equipment","desc":"打开「装备」页看看槽位。开局没有任何装备，先打副本拿第一件；装备会改变七项属性。"},{"id":"item","order":"02","title":"用好道具","action":"去背包","view":"bag","desc":"到「背包」打开一件道具卡，在详情里点「使用」。它会让下一场关卡战斗更好打。"},{"id":"node","order":"03","title":"打一个副本关卡","action":"去副本","view":"expedition","desc":"到「副本」选一个入口，交手、胜利，再点「确认战果」。星筹和装备掉落都在这里拿到。"},{"id":"objective","order":"04","title":"领一次外勤目标","action":"去目标","view":"objective","desc":"到「角色 → 目标」看已经完成的外勤目标，点一下领取星筹。通关、获得装备、强化装备和释放终结技都会推进目标。"}],
+  "TUTORIAL_STEPS": [{"id":"equipment","order":"01","title":"先看装备","action":"去装备","view":"equipment","desc":"打开「装备」页看看槽位。开局没有任何装备，先打副本拿第一件；装备会改变七项属性。"},{"id":"item","order":"02","title":"用好道具","action":"去背包","view":"bag","desc":"到「背包」打开一件道具卡，在详情里点「使用」。它会让下一场关卡战斗更好打。"},{"id":"node","order":"03","title":"打一个副本关卡","action":"去副本","view":"expedition","desc":"到「副本」选一个入口，交手、胜利，再点「确认战果」。星筹和装备掉落都在这里拿到。"},{"id":"objective","order":"04","title":"领一次外勤目标","action":"去目标","view":"objective","desc":"到「角色 → 目标」看已经完成的外勤目标，点一下领取星筹。通关、获得装备、强化装备和释放必杀技都会推进目标。"}],
   "EXPEDITION": {"volume":"副本 · 第九区","title":"铁人叛乱","nodes":[{"id":"N01","name":"锈蚀哨线","gist":"第九区外围警戒哨，最先上报铁人失控，少量巡逻单位已经发起袭击。","foe":{"name":"入口巡哨","hp":96,"output":88,"buffer":4,"mobility":8,"calibration":50,"evasion":4,"tolerance":1},"bounty":80},{"id":"N02","name":"断轨枢纽","gist":"轨道中转站被占领，补给通道切断，铁人依托轨道来回伏击。","foe":{"name":"配电守备","hp":160,"output":140,"buffer":5,"mobility":8,"calibration":52,"evasion":4,"tolerance":1},"bounty":90},{"id":"N03","name":"熔铸工坊","gist":"自动化维修车间，铁人就地抢修机体，持续唤醒更多作战单元。","foe":{"name":"中继守备","hp":120,"output":108,"buffer":6,"mobility":9,"calibration":54,"evasion":5,"tolerance":2},"bounty":120},{"id":"N04","name":"失序配电层","gist":"供电中枢被篡改，线路紊乱，电磁干扰持续干扰我方设备。","foe":{"name":"工坊守卫","hp":156,"output":112,"buffer":7,"mobility":10,"calibration":58,"evasion":5,"tolerance":2},"bounty":160},{"id":"N05","name":"弃置装甲库","gist":"封存战备机甲的库房，沉睡铁人全部被唤醒集结。","foe":{"name":"现场阻力","hp":120,"output":104,"buffer":6,"mobility":9,"calibration":54,"evasion":5,"tolerance":2},"bounty":100},{"id":"N06","name":"信号畸变廊道","gist":"通讯中继走廊，铁人劫持信道，持续推送虚假调度报文。","foe":{"name":"废料场守卫","hp":108,"output":96,"buffer":5,"mobility":8,"calibration":52,"evasion":4,"tolerance":1},"bounty":90},{"id":"N07","name":"沉铁收容舱","gist":"早期试验机体关押区，叛乱指令最早在这里扩散。","foe":{"name":"广播塔守备","hp":126,"output":104,"buffer":6,"mobility":10,"calibration":56,"evasion":6,"tolerance":2},"bounty":130},{"id":"N08","name":"重械封锁台","gist":"重甲铁人驻守，牢牢卡死通往核心区域的必经通道。","foe":{"name":"集会所守卫","hp":180,"output":120,"buffer":8,"mobility":13,"calibration":62,"evasion":6,"tolerance":3},"bounty":220},{"id":"N09","name":"悖序主脉","gist":"通向主核的主干通道，精锐铁人层层布防，抵抗强度持续上升。","foe":{"name":"管廊巡哨","hp":126,"output":120,"buffer":6,"mobility":10,"calibration":56,"evasion":7,"tolerance":2},"bounty":110},{"id":"N10","name":"铁骸权柄","gist":"叛乱主核所在地，所有铁人行动的指令源头。","foe":{"name":"指挥核心","hp":210,"output":136,"buffer":9,"mobility":13,"calibration":66,"evasion":7,"tolerance":4},"bounty":320}]},
   "FOE_TACTICS": {"N01":{"kind":"charge","name":"巡哨示警","first":3,"every":4,"mult":1.6},"N02":{"kind":"charge","name":"过载放电","first":2,"every":4,"mult":1.7},"N03":{"kind":"interference","name":"信号干扰","amount":15},"N04":{"kind":"shield","name":"工坊护板","first":2,"every":4,"ratio":0.18},"N05":{"kind":"shield","name":"人群掩护","first":2,"every":4,"ratio":0.15},"N06":{"kind":"charge","name":"废料冲砸","first":2,"every":4,"mult":1.7},"N07":{"kind":"interference","name":"回声干扰","amount":15},"N08":{"kind":"charge","name":"集结重压","first":2,"every":3,"mult":1.8},"N09":{"kind":"charge","name":"管廊伏击","first":1,"every":4,"mult":1.6},"N10":{"kind":"charge","name":"总攻指令","first":2,"every":3,"mult":1.9}},
   "CODEX_CATEGORIES": [{"id":"all","label":"全部"},{"id":"attributes","label":"属性"},{"id":"equipment","label":"装备与叠格"},{"id":"bag","label":"背包与道具"},{"id":"expedition","label":"副本与货币"},{"id":"guide","label":"入职指引"},{"id":"world","label":"世界术语"}],
@@ -1235,7 +1235,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.46.0-miniprogram-n01-combat-presentation';
+const VERSION = 'v0.46.1-miniprogram-combat-terminology';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -1273,7 +1273,7 @@ const OBJECTIVE_DEFS = [
   { id: 'first-clear', title: '初战告捷', desc: '通关任意关卡 1 次', kind: 'clearTotal', target: 1, reward: { star: 80 } },
   { id: 'first-gear', title: '第一件装备', desc: '获得任意装备 1 件', kind: 'gearTotal', target: 1, reward: { upgradeMaterials: 2 } },
   { id: 'first-enhance', title: '第一次改造', desc: '强化任意装备 1 次', kind: 'enhanceCount', target: 1, reward: { residue: 12 } },
-  { id: 'first-ult', title: '首次终结技', desc: '累计释放终结技 1 次', kind: 'ultTotal', target: 1, reward: { star: 50 } },
+  { id: 'first-ult', title: '首次必杀技', desc: '累计释放必杀技 1 次', kind: 'ultTotal', target: 1, reward: { star: 50 } },
   { id: 'clears-three', title: '轻车熟路', desc: '累计通关 3 次', kind: 'clearTotal', target: 3, reward: { gearTier: 'augment' } },
   { id: 'node-N03', title: '熔铸工坊', desc: '通关 N03 熔铸工坊', kind: 'nodeDone', target: 1, nodeId: 'N03', reward: { upgradeMaterials: 5 } },
   { id: 'node-N10', title: '第九区结案', desc: '通关 N10 铁骸权柄', kind: 'nodeDone', target: 1, nodeId: 'N10', reward: { gearTier: 'synergy' } }
@@ -1283,7 +1283,7 @@ const BATTLE_MAX_ROUNDS = 12;
 const BATTLE_ENERGY_MAX = 3;
 const BATTLE_ULT_PLAYER_MULT = 2.5;
 const BATTLE_ULT_FOE_FALLBACK = 1.55;
-/* v0.45.0 N01 样板：速度行动条、战术点、架势与失稳追加行动。
+/* v0.45.0 N01 样板：速度行动条、指令点、稳定值与失衡再动。
    当前界面仍是单人单怪；allies / enemies 数组与行动条为以后多角色、多怪、多波次留口。 */
 const TACTICAL_SAMPLE_NODE = 'N01';
 const TACTICAL_ACTION_BASE = 10000;
@@ -1292,16 +1292,21 @@ const TACTICAL_POINTS_MAX = 3;
 const TACTICAL_POINTS_START = 1;
 const TACTICAL_BREAK_DELAY = 35;
 const TACTICAL_BROKEN_MULT = 1.25;
-const TACTICAL_OPERATOR = {
-  id: 'operator',
-  name: '外勤承包人',
-  shortName: '你',
-  skills: {
-    basic: { id: 'basic', action: 'normal', name: '普攻', note: '伤害 · 战术 +1 · 能量 +1', kind: 'normal', mult: 1, toughness: 1 },
-    skill: { id: 'skill', action: 'skill', name: '战技', note: '耗 1 战术 · 削架势', kind: 'skill', mult: 1.35, toughness: 2, cost: 1 },
-    ult: { id: 'ult', action: 'ult', name: '终结技', note: '耗 3 能量 · 可打断', kind: 'ult', mult: BATTLE_ULT_PLAYER_MULT, toughness: 3, cost: 3 }
+const TACTICAL_KITS = {
+  operator: {
+    id: 'operator',
+    name: '外勤承包人',
+    shortName: '你',
+    skills: {
+      basic: { id: 'basic', action: 'normal', name: '普通攻击', note: '伤害 · 指令+1 · 能量+1', kind: 'normal', mult: 1, toughness: 1 },
+      skill: { id: 'skill', action: 'skill', name: '技能', note: '耗 1 指令 · 削稳定值', kind: 'skill', mult: 1.35, toughness: 2, cost: 1 },
+      ult: { id: 'ult', action: 'ult', name: '必杀技', note: '耗 3 能量 · 可打断', kind: 'ult', mult: BATTLE_ULT_PLAYER_MULT, toughness: 3, cost: 3 }
+    }
   }
 };
+function tacticalKitFor(unit) {
+  return TACTICAL_KITS[unit && unit.kitId] || TACTICAL_KITS.operator;
+}
 const TACTICAL_ENEMY_KITS = {
   N01: { normalName: '巡检驱离', toughnessMax: 4 }
 };
@@ -1320,7 +1325,7 @@ const BATTLE_PRECOG_BONUS = 12;
 const BATTLE_PRECOG_MULT = 1.25;
 const EVENT_LABELS = {
   round: '回合开始', hit: '命中', crit: '暴击', precog: '抢攻得手', miss: '没打中',
-  heavy: '终结技', charge: '准备终结技', shield: '开盾', effect: '装备生效',
+  heavy: '必杀技', charge: '准备必杀技', shield: '开盾', effect: '装备生效',
   focus: '准备抢攻', ready: '开打', strike: '出手'
 };
 
@@ -1329,9 +1334,9 @@ const PLAIN_TERM_MAP = {
   '生命稳态': '生命', '输出载荷': '攻击', '缓冲基线': '防御', '机动幅值': '速度',
   '校准精度': '命中', '偏移余量': '闪避', '概率容差': '暴击率',
   '命中阈值': '命中率', '精准命中': '暴击', '稳态损耗': '伤害',
-  '蓄势重击': '终结技', '蓄力重击': '终结技', '开始蓄力': '准备终结技', '打断蓄力': '打断终结技',
-  '承伤重击': '挨终结技', '预判命中': '抢攻得手', '预判攻击': '抢攻', '预判出手': '抢攻',
-  '预判准备': '准备抢攻', '蓄势': '准备终结技', '蓄力': '准备终结技',
+  '蓄势重击': '必杀技', '蓄力重击': '必杀技', '开始蓄力': '准备必杀技', '打断蓄力': '打断必杀技',
+  '承伤重击': '挨必杀技', '预判命中': '抢攻得手', '预判攻击': '抢攻', '预判出手': '抢攻',
+  '预判准备': '准备抢攻', '蓄势': '准备必杀技', '蓄力': '准备必杀技',
   '预判': '抢攻', '稳态': '生命'
 };
 const PLAIN_TERM_RE = new RegExp(Object.keys(PLAIN_TERM_MAP).sort((a, b) => b.length - a.length).join('|'), 'g');
@@ -1793,19 +1798,19 @@ function buildView(state) {
     const foeBroken = typeof event.foeBroken === 'boolean' ? event.foeBroken : Boolean(foe.broken);
     const autoMode = Boolean(state.autoBattle);
     const awaitingAction = Boolean(battle.awaitingAction);
-    let actionPrompt = '点「普攻」，攒能量。';
+    let actionPrompt = '点「普通攻击」，攒能量。';
     if (system === 'tactical') {
       if (autoMode) actionPrompt = '省心自动会替你出招。';
       else if (foeCharging) actionPrompt = playerEnergy >= player.energyMax
-        ? '对手正在准备「' + battle.foeUltName + '」 · 现在用终结技能打断。'
-        : '对手正在准备「' + battle.foeUltName + '」 · 用终结技可打断，也可先削架势。';
-      else if (playerEnergy >= player.energyMax) actionPrompt = '能量已满 · 可用「终结技」；也可以先削架势再放。';
-      else if (tactical > 0) actionPrompt = '可先普攻攒战术，或花 1 点战术用战技削架势。';
-      else actionPrompt = '战术点不足 · 用普攻攒点并积攒能量。';
+        ? '对手正在准备「' + battle.foeUltName + '」 · 现在用必杀技打断。'
+        : '对手正在准备「' + battle.foeUltName + '」 · 先攒能量或削稳定值。';
+      else if (playerEnergy >= player.energyMax) actionPrompt = '能量已满 · 可用「必杀技」；也可先削稳定值。';
+      else if (tactical > 0) actionPrompt = '普通攻击攒指令，技能削稳定值。';
+      else actionPrompt = '指令点不足 · 普通攻击攒指令。';
     } else {
       if (autoMode) actionPrompt = '省心自动会替你出招。';
-      else if (foeCharging) actionPrompt = playerEnergy >= player.energyMax ? '对手在准备「' + battle.foeUltName + '」 · 现在用终结技能打断！' : '对手在准备「' + battle.foeUltName + '」 · 先攒满 3 格能量！';
-      else if (playerEnergy >= player.energyMax) actionPrompt = '能量满了 · 点「终结技」。';
+      else if (foeCharging) actionPrompt = playerEnergy >= player.energyMax ? '对手在准备「' + battle.foeUltName + '」 · 现在用必杀技打断！' : '对手在准备「' + battle.foeUltName + '」 · 先攒满 3 格能量！';
+      else if (playerEnergy >= player.energyMax) actionPrompt = '能量满了 · 点「必杀技」。';
     }
     const shownEvent = awaitingAction ? Object.assign({}, event, {
       kind: 'turn', side: 'player', label: '你的回合', round: battle.round,
@@ -1819,11 +1824,12 @@ function buildView(state) {
     const round = shownEvent.round || battle.round || 1;
     const commands = [];
     if (system === 'tactical' && awaitingAction && !battle.outcome) {
-      const skills = TACTICAL_OPERATOR.skills;
-      commands.push({ id: 'basic', action: 'normal', kind: 'normal', label: skills.basic.name, note: skills.basic.note, canUse: true, aria: '普攻，造成伤害，获得战术点和能量' });
-      commands.push({ id: 'skill', action: 'skill', kind: 'skill', label: skills.skill.name, note: skills.skill.note, canUse: tactical >= 1, aria: '战技，消耗一点战术，削减敌人架势' });
+      const kit = tacticalKitFor(player);
+      const skills = kit.skills;
+      commands.push({ id: 'basic', action: 'normal', kind: 'normal', label: skills.basic.name, note: skills.basic.note, canUse: true, aria: '普通攻击，造成伤害，获得指令点和能量' });
+      commands.push({ id: 'skill', action: 'skill', kind: 'skill', label: skills.skill.name, note: skills.skill.note, canUse: tactical >= 1, aria: '技能，消耗一点指令，削减敌人稳定值' });
       if (playerEnergy >= player.energyMax) {
-        commands.push({ id: 'ult', action: 'ult', kind: 'ult', label: skills.ult.name, note: skills.ult.note, canUse: true, aria: '终结技，消耗三格能量，可打断敌人' });
+        commands.push({ id: 'ult', action: 'ult', kind: 'ult', label: skills.ult.name, note: skills.ult.note, canUse: true, aria: '必杀技，消耗三格能量，可打断敌人' });
       }
     }
     const foeIntent = foeCharging ? '正在准备「' + battle.foeUltName + '」' : '下一手：' + (battle.enemyNormalName || '普通攻击');
@@ -2062,7 +2068,7 @@ function battleTacticText(tactic) {
   if (tactic.kind === 'charge') {
     const list = [];
     for (let round = tactic.first; round <= BATTLE_MAX_ROUNDS; round += tactic.every) list.push(round);
-    return '第 ' + list.join('、') + ' 回合会准备终结技；下回合没被你打断，就打出 ' + tactic.mult + ' 倍伤害。';
+    return '第 ' + list.join('、') + ' 回合会准备必杀技；下回合没被你打断，就打出 ' + tactic.mult + ' 倍伤害。';
   }
   if (tactic.kind === 'shield') {
     const list = [];
@@ -2285,14 +2291,14 @@ function buildBattle(state, nodeId, rng) {
         const damage = Math.ceil(heavyBase * heavyMult);
         player.hp = Math.max(0, player.hp - damage);
         stats.heavyHits += 1;
-        push('heavy', 'foe', '「' + tactic.name + '」终结技命中 → 你 ' + before + ' → ' + player.hp, {
+        push('heavy', 'foe', '「' + tactic.name + '」必杀技命中 → 你 ' + before + ' → ' + player.hp, {
           damage: before - player.hp, rawDamage: damage, hitChance: threshold,
-          detail: '攻击 ' + foe.output + ' − 防御 ' + player.buffer + ' = ' + heavyBase + ' · 终结技 ×' + heavyMult
+          detail: '攻击 ' + foe.output + ' − 防御 ' + player.buffer + ' = ' + heavyBase + ' · 必杀技 ×' + heavyMult
             + ' · 伤害 ' + damage + ' · 你的生命 ' + before + ' → ' + player.hp
         });
       } else {
-        push('miss', 'foe', '「' + tactic.name + '」终结技落空，好险', {
-          hitChance: threshold, detail: '命中率 ' + threshold + '% → 终结技落空'
+        push('miss', 'foe', '「' + tactic.name + '」必杀技落空，好险', {
+          hitChance: threshold, detail: '命中率 ' + threshold + '% → 必杀技落空'
         });
       }
       return;
@@ -2323,7 +2329,7 @@ function buildBattle(state, nodeId, rng) {
     if (tactic && tactic.first && rounds >= tactic.first && (rounds - tactic.first) % tactic.every === 0) {
       if (tactic.kind === 'charge' && !charging) {
         charging = true; chargeStartedRound = rounds;
-        push('charge', 'foe', '「' + tactic.name + '」开始准备终结技，下回合小心');
+        push('charge', 'foe', '「' + tactic.name + '」开始准备必杀技，下回合小心');
       } else if (tactic.kind === 'shield') {
         const gain = Math.ceil(foe.hpMax * tactic.ratio);
         const before = foe.shield;
@@ -2375,7 +2381,7 @@ function buildBattle(state, nodeId, rng) {
       let extra = '';
       if (action === 'precog' && charging && foe.hp > 0) {
         charging = false; chargeInterruptedRound = rounds; stats.interrupts += 1;
-        extra = ' · 打断终结技';
+        extra = ' · 打断必杀技';
       }
       let detail = '攻击 ' + player.output + ' − 防御 ' + foe.buffer + ' = ' + base;
       if (appliedMult !== 1) detail += ' · ' + (action === 'precog' ? '抢攻' : '暴击') + ' ×' + appliedMult + ' → ' + damage;
@@ -2412,10 +2418,10 @@ function buildBattle(state, nodeId, rng) {
     if (event.kind === 'round' || event.kind === 'focus') continue;
     if (strikeKinds[event.kind]) {
       const chance = typeof event.hitChance === 'number' ? ' · 命中率 ' + event.hitChance + '%' : '';
-      const strikeLabel = event.kind === 'heavy' ? '终结技'
+      const strikeLabel = event.kind === 'heavy' ? '必杀技'
         : event.kind === 'precog' ? '抢攻' : event.side === 'player' ? '你出手' : '对手出手';
       const strikeText = event.kind === 'heavy'
-        ? '对手放出终结技' + chance
+        ? '对手放出必杀技' + chance
         : event.side === 'player' ? '你发动攻击' + chance : '对手发动攻击' + chance;
       playback.push({
         kind: 'strike', side: event.side, round: event.round, label: strikeLabel, text: strikeText,
@@ -2437,7 +2443,7 @@ function buildBattle(state, nodeId, rng) {
 }
 
 /* v0.35.0：简单能量战斗。
-   普攻或挨打攒 1 格能量；满 3 格可以点大招。对手能量满后会先亮红字，
+   普通攻击或挨打攒 1 格能量；满 3 格可以点大招。对手能量满后会先亮红字，
    这一手你可以用 3 格大招打断它；不打断，下一手它就放出自己的大招。 */
 
 function battleSnapshot(battle) {
@@ -2503,7 +2509,7 @@ function createEnergyBattle(state, node, rng) {
     round: 1, turnIndex: 0,
     outcome: null, awaitingAction: false, pending: [], history: [], step: 0,
     stats: { critHits: 0, foeCritHits: 0, ultUses: 0, interrupts: 0, gearTriggers: 0 },
-    foeUltName: tactic && tactic.name ? tactic.name : '终结技',
+    foeUltName: tactic && tactic.name ? tactic.name : '必杀技',
     foeUltMult: tactic && tactic.mult ? tactic.mult : BATTLE_ULT_FOE_FALLBACK,
     missRecoveryUsed: false, missRecoveryReady: false, firstCritUsed: false, firstUltBonusUsed: false,
     reachedRoundLimit: false
@@ -2601,9 +2607,10 @@ function createTacticalBattle(state, node, rng) {
       if (Object.prototype.hasOwnProperty.call(prep, attrId)) prep[attrId] += consumable.bonus[attrId];
     }
   }
+  const operatorKit = tacticalKitFor({ kitId: 'operator' });
   const player = {
-    uid: 'ally-1', side: 'ally', slot: 0, shortName: TACTICAL_OPERATOR.shortName,
-    name: TACTICAL_OPERATOR.name, hpMax: totals.hp + prep.hp + gear.hpBonus, hp: 0,
+    uid: 'ally-1', side: 'ally', slot: 0, kitId: 'operator', shortName: operatorKit.shortName,
+    name: operatorKit.name, hpMax: totals.hp + prep.hp + gear.hpBonus, hp: 0,
     output: totals.output + prep.output + gear.attackBonus, buffer: totals.buffer + prep.buffer,
     mobility: totals.mobility + prep.mobility, calibration: totals.calibration + prep.calibration,
     evasion: totals.evasion + prep.evasion, tolerance: totals.tolerance + prep.tolerance,
@@ -2611,12 +2618,12 @@ function createTacticalBattle(state, node, rng) {
   };
   player.hp = player.hpMax;
   player.actionValue = tacticalTurnBase(player);
-  const kit = TACTICAL_ENEMY_KITS[node.id] || { normalName: '普通攻击', toughnessMax: 4 };
+  const enemyKit = TACTICAL_ENEMY_KITS[node.id] || { normalName: '普通攻击', toughnessMax: 4 };
   const tactic = full.FOE_TACTICS[node.id] || null;
   const foe = Object.assign({}, node.foe, {
     uid: 'foe-1', side: 'foe', slot: 0, shortName: node.foe.name,
     hpMax: node.foe.hp, hp: node.foe.hp, energy: 0, energyMax: BATTLE_ENERGY_MAX,
-    charging: false, toughness: kit.toughnessMax, toughnessMax: kit.toughnessMax, broken: false
+    charging: false, toughness: enemyKit.toughnessMax, toughnessMax: enemyKit.toughnessMax, broken: false
   });
   foe.actionValue = tacticalTurnBase(foe);
   const battle = {
@@ -2626,9 +2633,9 @@ function createTacticalBattle(state, node, rng) {
     round: 1, actionCount: 0, awaitingAction: false, pending: [], history: [], step: 0,
     outcome: null, extraActorUid: null, currentActorUid: null,
     tactical: TACTICAL_POINTS_START, tacticalMax: TACTICAL_POINTS_MAX,
-    foeUltName: tactic && tactic.name ? tactic.name : '终结技',
+    foeUltName: tactic && tactic.name ? tactic.name : '重招',
     foeUltMult: tactic && tactic.mult ? tactic.mult : BATTLE_ULT_FOE_FALLBACK,
-    enemyNormalName: kit.normalName,
+    enemyNormalName: enemyKit.normalName,
     stats: { critHits: 0, foeCritHits: 0, ultUses: 0, interrupts: 0, gearTriggers: 0, skillUses: 0, breaks: 0, extraActions: 0 },
     missRecoveryUsed: false, missRecoveryReady: false, firstCritUsed: false, firstUltBonusUsed: false,
     reachedRoundLimit: false
@@ -2647,7 +2654,7 @@ function beginTacticalPlayerAction(state, actionId) {
   const player = battle.player;
   const foe = battle.foe;
   const gear = equippedGearMods(state.equipped);
-  const skill = TACTICAL_OPERATOR.skills[actionId];
+  const skill = tacticalKitFor(player).skills[actionId];
   const before = tacticalSnapshot(battle);
   const actionRound = battle.round || 1;
   const wasThreat = Boolean(foe.charging || foe.energy >= foe.energyMax);
@@ -2681,7 +2688,7 @@ function beginTacticalPlayerAction(state, actionId) {
   let result;
   const hit = actionId === 'ult' ? true : battleRoll(battle.rngFn) <= threshold;
   if (!hit) {
-    let missText = actionId === 'skill' ? '战技落空了！' : '普攻打空了！';
+    let missText = actionId === 'skill' ? '技能落空了！' : '普通攻击打空了！';
     if (gear.missRecoveryHitBonus > 0 && !battle.missRecoveryUsed) {
       battle.missRecoveryUsed = true;
       battle.missRecoveryReady = true;
@@ -2748,17 +2755,18 @@ function beginTacticalPlayerAction(state, actionId) {
       battle.outcome = 'victory';
       battle.extraActorUid = null;
     }
-    const label = actionId === 'ult' ? '终结技' : crit ? '暴击' : actionId === 'skill' ? '战技' : '命中';
+    const label = actionId === 'ult' ? '必杀技' : crit ? '暴击' : actionId === 'skill' ? '技能' : '命中';
     let text;
-    if (actionId === 'ult') text = (wasThreat ? '打断成功！' : '') + '终结技命中，造成 ' + dealt + ' 点伤害';
-    else if (actionId === 'skill') text = (crit ? '暴击！' : '') + '战技命中，造成 ' + dealt + ' 点伤害';
-    else text = (crit ? '暴击！' : '') + '普攻命中，造成 ' + dealt + ' 点伤害';
-    if (broke) text += ' · 架势打空，追加行动';
+    if (actionId === 'ult') text = (wasThreat ? '打断成功！' : '') + '必杀技命中，造成 ' + dealt + ' 点伤害';
+    else if (actionId === 'skill') text = (crit ? '暴击！' : '') + '技能命中，造成 ' + dealt + ' 点伤害';
+    else text = (crit ? '暴击！' : '') + '普通攻击命中，造成 ' + dealt + ' 点伤害';
+    if (broke) text += ' · 稳定值打空，再动';
     result = Object.assign({}, tacticalSnapshot(battle), {
       kind: actionId === 'ult' ? 'ult' : crit ? 'crit' : 'hit',
       side: 'player', round: actionRound, label, text, damage: dealt,
       pauseMs: actionId === 'ult' ? 840 : crit ? 760 : 620,
-      strikeKind: actionId === 'ult' ? 'ult' : actionId === 'skill' ? 'skill' : 'normal'
+      strikeKind: actionId === 'ult' ? 'ult' : actionId === 'skill' ? 'skill' : 'normal',
+      broke
     });
   }
   showBattleBeat(battle, strike);
@@ -2792,11 +2800,11 @@ function beginFoeTacticalAction(state) {
     if (player.hp <= 0) battle.outcome = 'defeat';
     tacticalRecoverFoe(battle);
     const strike = Object.assign({}, before, {
-      kind: 'strike', side: 'foe', round: battle.round, label: '终结技',
+      kind: 'strike', side: 'foe', round: battle.round, label: '必杀技',
       text: '「' + battle.foeUltName + '」来了！', damage: 0, pauseMs: 360, strikeKind: 'ult'
     });
     const result = Object.assign({}, tacticalSnapshot(battle), {
-      kind: 'ult', side: 'foe', round: battle.round, label: '终结技',
+      kind: 'ult', side: 'foe', round: battle.round, label: '必杀技',
       text: '「' + battle.foeUltName + '」命中，你受到 ' + dealt + ' 点伤害。', damage: dealt, pauseMs: 820,
       strikeKind: 'ult'
     });
@@ -2809,7 +2817,7 @@ function beginFoeTacticalAction(state) {
     foe.charging = true;
     tacticalRecoverFoe(battle);
     const prepared = Object.assign({}, tacticalSnapshot(battle), {
-      kind: 'charge', side: 'foe', round: battle.round, label: '准备终结技',
+      kind: 'charge', side: 'foe', round: battle.round, label: '准备必杀技',
       text: '「' + battle.foeUltName + '」准备中 · 下回合释放', damage: 0, pauseMs: 680
     });
     showBattleBeat(battle, prepared);
@@ -2914,7 +2922,7 @@ function beginPlayerNormalAction(state) {
   battle.missRecoveryReady = false;
   const strike = Object.assign({}, before, {
     kind: 'strike', side: 'player', round: battle.round, label: '你出手',
-    text: '你发动普攻 · 命中率 ' + threshold + '%', damage: 0, pauseMs: 260, strikeKind: 'normal'
+    text: '你发动普通攻击 · 命中率 ' + threshold + '%', damage: 0, pauseMs: 260, strikeKind: 'normal'
   });
   battle.awaitingAction = false;
   let result;
@@ -2949,7 +2957,7 @@ function beginPlayerNormalAction(state) {
       damage: dealt, pauseMs: crit ? 760 : 620
     });
   } else {
-    let missText = '普攻打空了！';
+    let missText = '普通攻击打空了！';
     if (gear.missRecoveryHitBonus > 0 && !battle.missRecoveryUsed) {
       battle.missRecoveryUsed = true;
       battle.missRecoveryReady = true;
@@ -2997,13 +3005,13 @@ function useBattleUlt(state) {
   state.tally = state.tally || { ultUses: 0 };
   state.tally.ultUses = (state.tally.ultUses || 0) + 1;
   if (foe.hp <= 0) battle.outcome = 'victory';
-  const text = (wasThreat ? '打断成功！' : '') + '终结技命中，造成 ' + dealt + ' 点伤害';
+  const text = (wasThreat ? '打断成功！' : '') + '必杀技命中，造成 ' + dealt + ' 点伤害';
   const strike = Object.assign({}, before, {
-    kind: 'strike', side: 'player', round: ultRound, label: '终结技',
-    text: wasThreat ? '终结技出手 · 打断它！' : '终结技来了！', damage: 0, pauseMs: 360, strikeKind: 'ult'
+    kind: 'strike', side: 'player', round: ultRound, label: '必杀技',
+    text: wasThreat ? '必杀技出手 · 打断它！' : '必杀技来了！', damage: 0, pauseMs: 360, strikeKind: 'ult'
   });
   const result = Object.assign({}, battleSnapshot(battle), {
-    kind: 'ult', side: 'player', round: ultRound, label: '终结技',
+    kind: 'ult', side: 'player', round: ultRound, label: '必杀技',
     text: text, damage: dealt, pauseMs: 840
   });
   if (!battle.outcome) finishBattleActorTurn(battle);
@@ -3029,11 +3037,11 @@ function beginFoeBattleAction(state) {
     const dealt = beforeHp - player.hp;
     if (player.hp <= 0) battle.outcome = 'defeat';
     const strike = Object.assign({}, before, {
-      kind: 'strike', side: 'foe', round: battle.round, label: '终结技',
+      kind: 'strike', side: 'foe', round: battle.round, label: '必杀技',
       text: '「' + battle.foeUltName + '」来了！', damage: 0, pauseMs: 360, strikeKind: 'ult'
     });
     const result = Object.assign({}, battleSnapshot(battle), {
-      kind: 'ult', side: 'foe', round: battle.round, label: '终结技',
+      kind: 'ult', side: 'foe', round: battle.round, label: '必杀技',
       text: '「' + battle.foeUltName + '」命中，你受到 ' + dealt + ' 点伤害。', damage: dealt, pauseMs: 820
     });
     if (!battle.outcome) finishBattleActorTurn(battle);
@@ -3045,7 +3053,7 @@ function beginFoeBattleAction(state) {
   if (foe.energy >= foe.energyMax) {
     foe.charging = true;
     const prepared = Object.assign({}, battleSnapshot(battle), {
-      kind: 'charge', side: 'foe', round: battle.round, label: '准备终结技',
+      kind: 'charge', side: 'foe', round: battle.round, label: '准备必杀技',
       text: '对手正在准备「' + battle.foeUltName + '」 · 下回合释放。', damage: 0, pauseMs: 680
     });
     finishBattleActorTurn(battle);
@@ -3127,7 +3135,7 @@ function usePlayerAction(state, action) {
   if (battle.system === 'tactical') {
     if (action === 'normal') return beginTacticalPlayerAction(state, 'basic');
     if (action === 'skill') {
-      if (battle.tactical < 1) return { ok: false, msg: '战术点不足。' };
+      if (battle.tactical < 1) return { ok: false, msg: '指令点不足。' };
       return beginTacticalPlayerAction(state, 'skill');
     }
     if (action === 'ult') {
@@ -4116,7 +4124,7 @@ Page({
       } else {
         this.playBattleSound('hit_light');
       }
-      if (typeof event.text === 'string' && event.text.indexOf('架势打空') !== -1) {
+      if (event.broke || (typeof event.text === 'string' && event.text.indexOf('稳定值打空') !== -1)) {
         setTimeout(() => this.playBattleSound('break'), 90);
       }
     }
@@ -4513,5 +4521,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:bab76b8a94","data/full-data.js:b3bfff7448","data/worldview-data.js:6ab4f88ad8","utils/domain.js:868b0c3aae","pages/index/index.js:a46cdbf705"],"version":"v0.46.0-miniprogram-n01-combat-presentation"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:74be868021","data/full-data.js:60b3d86a55","data/worldview-data.js:6ab4f88ad8","utils/domain.js:bacaeb48d3","pages/index/index.js:96a9eef9a9"],"version":"v0.46.1-miniprogram-combat-terminology"};
 })();
