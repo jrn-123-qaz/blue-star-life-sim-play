@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="蓝星人生模拟微信小程序当前版本的电脑端同步预览：不用扫码，直接点。">
+  <title>蓝星人生模拟 · N01 战斗美术试玩</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2311101a'/%3E%3Cpath d='M16 4 28 16 16 28 4 16Z' fill='none' stroke='%23ffb454' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23ffb454'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="mini-styles.css">
+  <link rel="stylesheet" href="preview.css">
+  <link rel="stylesheet" href="battle-skin-v2.css">
+</head>
+<body>
+  <div class="preview-shell">
+    <header class="preview-bar">
+      <div class="preview-brand">
+        <span class="preview-brand-mark">蓝</span>
+        <span>蓝星人生模拟</span>
+        <span class="preview-tag">电脑端同步预览</span>
+      </div>
+      <div class="preview-device-tabs" role="group" aria-label="预览尺寸">
+        <button type="button" class="preview-device-btn is-active" data-device="k70">K70 835×360</button>
+        <button type="button" class="preview-device-btn" data-device="dev">844×390</button>
+      </div>
+      <span class="preview-version" id="preview-version">微信版</span>
+      <button type="button" class="preview-reset" id="preview-reset" title="重新载入新档">重开一档</button>
+    </header>
+
+    <main class="preview-stage">
+      <div class="preview-slot" id="preview-slot">
+        <div class="preview-frame" id="preview-frame">
+          <div id="app-root"></div>
+          <div class="desktop-toast" id="desktop-toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="preview-foot">
+      N01 新美术试玩：沿用原版真实战斗逻辑和 WXML，只试验“统一场景 + 全身比例”的视觉层。已跳过 N01 战前调度，直接从第一回合开始。刷新或重开一档可重新试玩。
+    </footer>
+  </div>
+
+  <script src="mini-bundle.js"></script>
+  <script src="wxml-ast.js"></script>
+  <script src="preview.js"></script>
+  <script src="trial-bootstrap.js"></script>
+</body>
+</html>

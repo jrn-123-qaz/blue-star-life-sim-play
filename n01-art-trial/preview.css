@@ -1,0 +1,231 @@
+/* 电脑端承载壳的样式；.app 里面的样式全部来自小程序 WXSS 的自动搬运。 */
+html {
+  min-height: 100%;
+  background: #07080c;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  overflow: auto;
+  background:
+    radial-gradient(900px 500px at 50% -20%, rgba(255, 180, 84, 0.1), transparent 68%),
+    #07080c;
+}
+
+.preview-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 9px 18px;
+  border-bottom: 1px solid rgba(255, 180, 84, 0.18);
+  background: rgba(10, 13, 20, 0.94);
+}
+
+.preview-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #f5ecdd;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.preview-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  border: 1px solid #c27b3f;
+  color: #ffb454;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.preview-tag {
+  padding: 3px 6px;
+  border: 1px solid #3f3a4c;
+  color: #9f989f;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.preview-device-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.preview-device-btn,
+.preview-reset {
+  appearance: none;
+  border: 1px solid #343340;
+  border-radius: 2px;
+  background: #10141d;
+  color: #9c928c;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  padding: 6px 9px;
+}
+
+.preview-device-btn:hover,
+.preview-reset:hover {
+  border-color: #83623e;
+  color: #ffe2bb;
+}
+
+.preview-device-btn.is-active {
+  border-color: #c38b4d;
+  background: rgba(255, 180, 84, 0.12);
+  color: #ffe1ad;
+}
+
+.preview-version {
+  margin-left: auto;
+  color: #746b64;
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.preview-reset {
+  padding: 6px 11px;
+  color: #b7a494;
+}
+
+.preview-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  padding: 18px;
+  overflow: auto;
+}
+
+.preview-slot {
+  position: relative;
+  flex: none;
+}
+
+.preview-frame {
+  position: relative;
+  overflow: hidden;
+  background: #11101a;
+  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 180, 84, 0.32);
+  transform-origin: top left;
+}
+
+#app-root {
+  width: 100%;
+  height: 100%;
+}
+
+/* 小程序根容器在手机端用 100vw/100vh；放进 835×360 的桌面演示框里，以框为准。 */
+#preview-frame .app {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* WXML 的 view/text/scroll-view 是自定义组件，浏览器里补上盒子行为。 */
+view {
+  display: block;
+}
+
+text {
+  display: inline;
+}
+
+scroll-view {
+  display: block;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+scroll-view::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+scroll-view::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+scroll-view::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #3d3648;
+}
+
+#preview-frame [data-tap-handler] {
+  cursor: pointer;
+}
+
+.desktop-toast {
+  position: absolute;
+  z-index: 200;
+  left: 50%;
+  bottom: 58px;
+  max-width: 78%;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 180, 84, 0.35);
+  border-radius: 2px;
+  background: rgba(9, 12, 18, 0.94);
+  color: #ffe1ad;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.desktop-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.preview-foot {
+  padding: 0 18px 11px;
+  color: #6f6964;
+  font-size: 10px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.preview-foot code {
+  color: #a99a89;
+  font-family: Consolas, "SFMono-Regular", monospace;
+}
+
+@media (max-width: 720px) {
+  .preview-version {
+    display: none;
+  }
+  .preview-bar {
+    padding: 8px 10px;
+  }
+  .preview-stage {
+    padding: 10px;
+  }
+}

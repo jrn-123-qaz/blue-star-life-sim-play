@@ -1,0 +1,344 @@
+/* Experimental N01 battle art skin. Only in the copied trial preview; not part of the game source.
+   It changes presentation CSS only. Battle logic, WXML and domain.js are unchanged. */
+
+body.trial-battle .app {
+  background: #041018 url("n01_battle_unified_B_1600x688.png") center top / cover no-repeat !important;
+}
+body.trial-battle .app::before,
+body.trial-battle .app::after,
+body.trial-battle .screen::before,
+body.trial-battle .screen::after {
+  display: none !important;
+}
+
+/* Compact game top bar over the scene. */
+body.trial-battle .topbar {
+  min-height: 0 !important;
+  height: 42px !important;
+  padding: 0 14px !important;
+  gap: 8px !important;
+  align-items: center !important;
+  background: linear-gradient(180deg, rgba(2, 10, 15, .94), rgba(3, 15, 21, .56)) !important;
+  border-bottom: 1px solid rgba(255, 197, 108, .24) !important;
+  box-shadow: none !important;
+  position: relative;
+  z-index: 20;
+}
+body.trial-battle .topbar::after { display: none !important; }
+body.trial-battle .brand { gap: 6px !important; }
+body.trial-battle .brand-mark { width: 26px !important; height: 26px !important; font-size: 13px !important; }
+body.trial-battle .brand-title { font-size: 15px !important; letter-spacing: .08em !important; }
+body.trial-battle .brand-note { display: none !important; }
+body.trial-battle .primary-tabs {
+  height: 28px !important;
+  margin-left: 18px !important;
+  gap: 1px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+body.trial-battle .primary-tab {
+  height: 28px !important;
+  min-width: 0 !important;
+  padding: 0 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #a8bdc5 !important;
+  font-size: 12px !important;
+  letter-spacing: .04em !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+}
+body.trial-battle .primary-tab-code { display: none !important; }
+body.trial-battle .primary-tab-label { font-size: 12px !important; line-height: 1 !important; }
+body.trial-battle .primary-tab.is-active {
+  color: #ffe3ad !important;
+  border-bottom-color: #ffc56c !important;
+  background: linear-gradient(0deg, rgba(255, 197, 108, .13), transparent) !important;
+}
+body.trial-battle .primary-tab-badge { display: none !important; }
+body.trial-battle .subnav { display: none !important; }
+body.trial-battle .topbar-resource { gap: 4px !important; margin-left: auto !important; }
+body.trial-battle .link-state { display: none !important; }
+body.trial-battle .hud-power,
+body.trial-battle .stamina,
+body.trial-battle .wallet {
+  height: 24px !important;
+  min-height: 0 !important;
+  padding: 0 8px !important;
+  gap: 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  border-radius: 4px !important;
+  background: rgba(3, 16, 22, .66) !important;
+  border: 1px solid rgba(255, 197, 108, .38) !important;
+  box-shadow: none !important;
+}
+body.trial-battle .hud-power-label,
+body.trial-battle .stamina-label,
+body.trial-battle .wallet-label { display: block !important; color: #9bb6bc !important; font-size: 9px !important; line-height: 1 !important; }
+body.trial-battle .hud-power-value,
+body.trial-battle .stamina-value,
+body.trial-battle .wallet-value { display: block !important; color: #ffd27d !important; font-family: "DIN Alternate", "Bahnschrift", sans-serif !important; font-size: 14px !important; font-weight: 700 !important; line-height: 1 !important; }
+body.trial-battle .stamina-value { color: #8bf4dd !important; }
+
+/* The scene is the page; battle UI becomes translucent overlays. */
+body.trial-battle .screen { padding: 0 !important; overflow: hidden !important; }
+body.trial-battle .stage-scroll { overflow: hidden !important; height: 100% !important; }
+body.trial-battle .battle-view {
+  position: relative;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+body.trial-battle .battle-head {
+  position: absolute !important;
+  z-index: 12 !important;
+  top: 3px;
+  left: 14px;
+  width: 245px;
+  padding: 0 !important;
+  border: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 1px !important;
+  pointer-events: none;
+}
+body.trial-battle .battle-head-copy { gap: 0; align-items: flex-start; }
+body.trial-battle .battle-kicker { color: #c0d6d7 !important; font-size: 9px !important; line-height: 1.2 !important; text-shadow: 0 1px 2px rgba(0, 0, 0, .95); }
+body.trial-battle .battle-result { font-size: 25px !important; line-height: 1.02 !important; color: #ffc56c !important; text-shadow: 0 2px 5px rgba(0, 0, 0, .95); }
+body.trial-battle .battle-badge {
+  margin: 0 !important;
+  align-self: flex-start;
+  padding: 2px 7px !important;
+  border-radius: 3px !important;
+  font-size: 9px !important;
+  line-height: 1.25 !important;
+  color: #ffe3ad !important;
+  border: 1px solid rgba(255, 197, 108, .45) !important;
+  background: rgba(3, 15, 21, .78) !important;
+  white-space: nowrap !important;
+}
+body.trial-battle .battle-badge.is-danger { border-color: #d97a63 !important; color: #ffc2ad !important; background: rgba(55, 20, 18, .82) !important; }
+body.trial-battle .battle-badge.is-win { border-color: #72d8bd !important; color: #bdf6e6 !important; }
+body.trial-battle .battle-badge.is-loss { border-color: #b76755 !important; color: #ffbca9 !important; }
+
+body.trial-battle .battle-arena {
+  position: absolute !important;
+  z-index: 4 !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+body.trial-battle .battle-fighter {
+  position: absolute !important;
+  width: 176px !important;
+  min-width: 0 !important;
+  padding: 6px 8px 7px !important;
+  box-sizing: border-box !important;
+  border-radius: 5px !important;
+  border: 1px solid rgba(124, 188, 255, .26) !important;
+  background: linear-gradient(180deg, rgba(3, 16, 23, .88), rgba(3, 13, 19, .68)) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .3) !important;
+  pointer-events: none;
+}
+body.trial-battle .battle-fighter.is-you { left: 10px !important; bottom: 8px !important; border-left: 2px solid #67e4d1 !important; }
+body.trial-battle .battle-fighter.is-foe { right: 10px !important; top: 3px !important; border-right: 2px solid #ff9f4d !important; }
+body.trial-battle .battle-side-row { gap: 4px !important; }
+body.trial-battle .battle-side { font-size: 13px !important; font-weight: 700 !important; color: #f2fbfa !important; }
+body.trial-battle .battle-fighter.is-foe .battle-side { color: #ffe0b2 !important; }
+body.trial-battle .battle-power { font-size: 8px !important; color: #8eaab1 !important; }
+body.trial-battle .battle-hp-bar { height: 6px !important; margin-top: 4px !important; border-radius: 3px !important; border: 1px solid rgba(255, 255, 255, .12) !important; background: rgba(0, 0, 0, .55) !important; }
+body.trial-battle .battle-hp-fill.is-you { background: linear-gradient(90deg, #25b4a8, #8bf4dd) !important; }
+body.trial-battle .battle-hp-fill.is-foe { background: linear-gradient(90deg, #e5793b, #ffcf82) !important; }
+body.trial-battle .battle-hp-line { margin-top: 2px !important; font-size: 9px !important; color: #a6bdc1 !important; }
+body.trial-battle .battle-hp-num { color: #effcfa !important; font-size: 11px !important; font-weight: 700 !important; }
+body.trial-battle .battle-energy-row { height: 8px !important; margin-top: 4px !important; gap: 4px !important; }
+body.trial-battle .battle-energy-label { font-size: 8px !important; color: #8eaab1 !important; }
+body.trial-battle .battle-energy-pips { height: 4px !important; gap: 3px !important; }
+body.trial-battle .battle-energy-pip { border-radius: 2px !important; border: 1px solid rgba(103, 228, 209, .38) !important; background: rgba(4, 17, 22, .75) !important; }
+body.trial-battle .battle-energy-pip.is-on { border-color: #67e4d1 !important; background: #67e4d1 !important; box-shadow: 0 0 6px rgba(103, 228, 209, .55) !important; }
+body.trial-battle .battle-fighter.is-foe .battle-energy-pip.is-on { border-color: #ffc56c !important; background: #ffc56c !important; box-shadow: 0 0 6px rgba(255, 197, 108, .5) !important; }
+body.trial-battle .battle-energy-ready { font-size: 8px !important; color: #ffdd99 !important; }
+body.trial-battle .battle-energy-ready.is-danger { color: #ffb29a !important; }
+body.trial-battle .battle-mid {
+  position: absolute !important;
+  top: 59px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: baseline !important;
+  gap: 6px !important;
+  padding: 2px 11px !important;
+  border-radius: 10px !important;
+  background: rgba(3, 15, 21, .66) !important;
+  border: 1px solid rgba(255, 197, 108, .24) !important;
+}
+body.trial-battle .battle-vs { font-size: 13px !important; color: #ffd58a !important; }
+body.trial-battle .battle-mid-round { color: #c6d9da !important; font-size: 9px !important; }
+
+/* Current action + skip/auto tools: a slim strip above the command buttons. */
+body.trial-battle .battle-now {
+  position: absolute !important;
+  z-index: 11 !important;
+  left: 50% !important;
+  top: 4px !important;
+  bottom: auto !important;
+  transform: translateX(-50%) !important;
+  width: 300px !important;
+  max-width: none !important;
+  height: 52px !important;
+  padding: 5px 10px 6px !important;
+  box-sizing: border-box !important;
+  border: 1px solid rgba(124, 188, 255, .28) !important;
+  border-left: 2px solid #67e4d1 !important;
+  border-radius: 4px !important;
+  background: linear-gradient(180deg, rgba(3, 16, 23, .86), rgba(3, 13, 19, .74)) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .28) !important;
+  overflow: hidden !important;
+}
+body.trial-battle .battle-now.side-foe { border-left-color: #ff9f4d !important; }
+body.trial-battle .battle-now.side-system { border-left-color: #ffc56c !important; }
+body.trial-battle .battle-now-head { align-items: center !important; gap: 6px !important; }
+body.trial-battle .battle-now-round { font-size: 8px !important; color: #a9c3c8 !important; }
+body.trial-battle .battle-now-label { margin-left: 0 !important; font-size: 12px !important; color: #ffd18a !important; }
+body.trial-battle .battle-now.side-foe .battle-now-label { color: #ffb59b !important; }
+body.trial-battle .battle-now-tools { margin-left: auto !important; gap: 5px !important; }
+body.trial-battle .battle-tool { font-size: 8px !important; padding: 1px 5px !important; border-color: rgba(124, 188, 255, .24) !important; background: rgba(3, 15, 21, .6) !important; }
+body.trial-battle .battle-now-text { margin-top: 2px !important; color: #e2f0ef !important; font-size: 11.5px !important; line-height: 1.3 !important; -webkit-line-clamp: 2 !important; }
+
+body.trial-battle .battle-actions {
+  position: absolute !important;
+  z-index: 13 !important;
+  left: 50% !important;
+  bottom: 7px !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  pointer-events: none;
+}
+body.trial-battle .battle-commands { width: auto !important; display: flex !important; justify-content: center !important; gap: 6px !important; }
+body.trial-battle .battle-command {
+  flex: 0 0 auto !important;
+  min-width: 146px !important;
+  height: 44px !important;
+  padding: 0 14px !important;
+  border-radius: 4px !important;
+  border: 1px solid rgba(103, 228, 209, .38) !important;
+  background: linear-gradient(180deg, rgba(16, 58, 65, .92), rgba(7, 29, 36, .92)) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .28) !important;
+  pointer-events: auto;
+}
+body.trial-battle .battle-command-title { font-size: 15px !important; line-height: 1.1 !important; color: #dcfffb !important; }
+body.trial-battle .battle-command-note { font-size: 8px !important; color: #8eb2b8 !important; margin-top: 2px !important; }
+body.trial-battle .battle-command.is-normal { border-left: 2px solid #67e4d1 !important; }
+body.trial-battle .battle-command.is-ult {
+  flex: 0 0 auto !important;
+  min-width: 196px !important;
+  border-color: rgba(255, 197, 108, .55) !important;
+  border-left: 2px solid #ffc56c !important;
+  background: linear-gradient(180deg, rgba(101, 65, 24, .9), rgba(39, 25, 12, .94)) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3), 0 0 12px rgba(255, 197, 108, .16) !important;
+}
+body.trial-battle .battle-command.is-ult .battle-command-title { color: #ffe4ae !important; }
+body.trial-battle .battle-command.is-ult .battle-command-note { color: #cfaa78 !important; }
+body.trial-battle .battle-no-skip {
+  height: 36px !important;
+  padding: 0 20px !important;
+  border-radius: 4px !important;
+  color: #f0e0bd !important;
+  border: 1px solid rgba(255, 197, 108, .35) !important;
+  background: rgba(5, 20, 26, .86) !important;
+  pointer-events: auto;
+}
+body.trial-battle .battle-actions .primary-action {
+  height: 40px !important;
+  min-width: 170px !important;
+  padding: 0 24px !important;
+  border-radius: 4px !important;
+  pointer-events: auto;
+}
+body.trial-battle .battle-badge.is-ult { border-color: #ffc56c !important; }
+body.trial-battle .battle-fighter.is-charging { box-shadow: 0 0 0 1px rgba(255, 160, 125, .65), 0 8px 24px rgba(0, 0, 0, .34) !important; }
+
+/* Hit feedback on the painted scene: target flash + damage numeral + short background kick.
+   Driven by the real battle-hit-burst / strike-fx elements from the original battle state;
+   no extra state, timers or combat logic are added. */
+body.trial-battle .battle-view::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  background: transparent;
+}
+body.trial-battle .battle-view:has(.battle-hit-burst.is-foe)::before {
+  background:
+    radial-gradient(ellipse 150px 205px at 73% 56%, rgba(255, 240, 208, .9), rgba(255, 192, 108, .55) 28%, rgba(255, 145, 68, .16) 58%, transparent 78%);
+  mix-blend-mode: screen;
+  animation: trialHitFlash .5s cubic-bezier(.16, .8, .3, 1) both;
+}
+body.trial-battle .battle-view:has(.battle-hit-burst.is-player)::before {
+  background:
+    radial-gradient(ellipse 120px 200px at 23% 57%, rgba(255, 242, 230, .85), rgba(255, 130, 104, .58) 28%, rgba(224, 86, 72, .16) 58%, transparent 78%);
+  mix-blend-mode: screen;
+  animation: trialHitFlash .5s cubic-bezier(.16, .8, .3, 1) both;
+}
+body.trial-battle .battle-view:has(.battle-strike-fx.is-player.is-heavy)::before,
+body.trial-battle .battle-view:has(.battle-strike-fx.is-foe.is-heavy)::before {
+  animation-duration: .62s;
+  filter: brightness(1.18);
+}
+body.trial-battle .battle-view:has(.battle-hit-burst.is-foe) .battle-hit-number {
+  color: #fff4d2 !important;
+  -webkit-text-stroke: 1px rgba(92, 37, 14, .9);
+  text-shadow: 0 2px 0 #5b2b1d, 0 0 12px rgba(255, 205, 125, .95), 0 0 26px rgba(255, 168, 78, .65) !important;
+}
+body.trial-battle .battle-view:has(.battle-hit-burst.is-player) .battle-hit-number {
+  color: #ffe5dd !important;
+  -webkit-text-stroke: 1px rgba(82, 25, 24, .9);
+  text-shadow: 0 2px 0 #541c19, 0 0 12px rgba(255, 156, 138, .9), 0 0 26px rgba(224, 110, 94, .6) !important;
+}
+body.trial-battle .battle-view:has(.battle-hit-burst) .battle-hit-label {
+  border-color: #ffd08a !important;
+  background: rgba(12, 10, 12, .92) !important;
+  box-shadow: 0 0 10px rgba(255, 178, 92, .3);
+}
+body.trial-battle .battle-view:has(.battle-hit-burst.is-player) .battle-hit-label {
+  border-color: #ff9d8e !important;
+}
+body.trial-battle:has(.battle-hit-burst.is-foe) .app {
+  animation: trialSceneKick .3s ease-out both;
+}
+body.trial-battle:has(.battle-hit-burst.is-player) .app {
+  animation: trialSceneKick .3s ease-out both;
+}
+@keyframes trialHitFlash {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  38% { opacity: .78; }
+  100% { opacity: 0; }
+}
+@keyframes trialSceneKick {
+  0% { background-position: 50% 0; }
+  18% { background-position: calc(50% + 7px) 3px; }
+  38% { background-position: calc(50% - 6px) -2px; }
+  60% { background-position: calc(50% + 3px) 1px; }
+  100% { background-position: 50% 0; }
+}
