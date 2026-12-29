@@ -13,6 +13,14 @@
   var frame = document.getElementById('preview-frame');
   if (!frame) return;
 
+  /* Warm the two attack-pose files so a first strike swaps instantly. */
+  var preloaded = [];
+  ['assets/n01/n01_hero_attack.png', 'assets/n01/n01_enemy_attack.png'].forEach(function (src) {
+    var img = new Image();
+    img.src = src;
+    preloaded.push(img);
+  });
+
   var stage = frame.querySelector('.n01-preview-scene');
   if (!stage) {
     stage = document.createElement('div');
