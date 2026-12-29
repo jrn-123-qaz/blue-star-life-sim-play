@@ -192,16 +192,25 @@
         parts += ' role="' + escapeHtml(interpolate(raw, scope)) + '"';
         continue;
       }
+      /* WXML <image> 是浏览器里的 <img>；mode 由 WXSS 的 object-fit 模拟。 */
+      if (el.tag === 'image' && name === 'mode') continue;
       if (raw === true) {
         parts += ' ' + name;
         continue;
       }
       var value = interpolate(raw, scope);
+      if (el.tag === 'image' && name === 'src' && typeof value === 'string' && value.charAt(0) === '/') {
+        value = value.slice(1);
+      }
       parts += ' ' + name + '="' + escapeHtml(value) + '"';
     }
     if (el.tag === 'input') {
       parts += ' autocomplete="off" spellcheck="false"';
       return '<input' + parts + ' />';
+    }
+    if (el.tag === 'image') {
+      parts += ' draggable="false"';
+      return '<img' + parts + ' />';
     }
     return '<' + el.tag + parts + '>' + renderChildren(el.children || [], scope) + '</' + el.tag + '>';
   }

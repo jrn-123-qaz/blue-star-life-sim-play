@@ -1936,3 +1936,469 @@ view {
 .app.is-tiny .hud-power { padding: 2px 5px 2px 4px; gap: 2px; }
 .app.is-tiny .hud-power-label { display: none; }
 .app.is-tiny .hud-power-value { font-size: 16px; }
+
+/* ===== v0.43.0 N01 战斗美术：统一场景 + 分层角色动作 =====
+   只在 .app.is-n01-art 下生效；其它关卡和其它页面不受影响。
+   WXML 里的真实战斗事件只映射成演出 class，不改数值、能量与胜负。 */
+.app.is-n01-art {
+  background: #041018;
+}
+.app.is-n01-art::before,
+.app.is-n01-art::after,
+.app.is-n01-art .screen::before,
+.app.is-n01-art .screen::after {
+  display: none !important;
+}
+.n01-scene {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #041018;
+  pointer-events: none;
+}
+.n01-scene-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  object-fit: cover;
+  object-position: center top;
+}
+.n01-scene-bg { z-index: 1; }
+.n01-actor {
+  z-index: 2;
+  will-change: transform, filter;
+}
+.n01-actor.is-hero {
+  transform-origin: 23.24% 92.44%;
+  filter: drop-shadow(0 5px 4px rgba(0, 0, 0, .38));
+  animation: n01HeroIdle 4.8s ease-in-out infinite;
+}
+.n01-actor.is-foe {
+  transform-origin: 73.72% 91.57%;
+  filter: drop-shadow(0 5px 4px rgba(0, 0, 0, .38));
+  animation: n01FoeIdle 5.6s ease-in-out infinite;
+}
+.n01-impact,
+.n01-speed {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.n01-impact {
+  z-index: 3;
+  mix-blend-mode: screen;
+}
+.n01-speed {
+  z-index: 4;
+  background: repeating-linear-gradient(104deg, transparent 0 27px, rgba(255, 243, 213, .34) 27px 29px, transparent 29px 55px);
+  -webkit-mask-image: radial-gradient(ellipse 42% 74% at 51% 51%, #000 0%, transparent 74%);
+  mask-image: radial-gradient(ellipse 42% 74% at 51% 51%, #000 0%, transparent 74%);
+}
+
+/* The scene is the page; battle UI becomes translucent overlays. */
+.app.is-n01-art .screen { padding: 0 !important; overflow: hidden !important; }
+.app.is-n01-art .stage-scroll { overflow: hidden !important; height: 100% !important; }
+.app.is-n01-art .battle-view {
+  position: relative;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+.app.is-n01-art .battle-head {
+  position: absolute !important;
+  z-index: 12 !important;
+  top: 3px;
+  left: 14px;
+  width: 245px;
+  padding: 0 !important;
+  border: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 1px !important;
+  pointer-events: none;
+}
+.app.is-n01-art .battle-head-copy { gap: 0; align-items: flex-start; }
+.app.is-n01-art .battle-kicker { color: #c0d6d7 !important; font-size: 9px !important; line-height: 1.2 !important; text-shadow: 0 1px 2px rgba(0, 0, 0, .95); }
+.app.is-n01-art .battle-result { font-size: 25px !important; line-height: 1.02 !important; color: #ffc56c !important; text-shadow: 0 2px 5px rgba(0, 0, 0, .95); }
+.app.is-n01-art .battle-badge {
+  margin: 0 !important;
+  align-self: flex-start;
+  padding: 2px 7px !important;
+  border-radius: 3px !important;
+  font-size: 9px !important;
+  line-height: 1.25 !important;
+  color: #ffe3ad !important;
+  border: 1px solid rgba(255, 197, 108, .45) !important;
+  background: rgba(3, 15, 21, .78) !important;
+  white-space: nowrap !important;
+}
+.app.is-n01-art .battle-badge.is-danger { border-color: #d97a63 !important; color: #ffc2ad !important; background: rgba(55, 20, 18, .82) !important; }
+.app.is-n01-art .battle-badge.is-win { border-color: #72d8bd !important; color: #bdf6e6 !important; }
+.app.is-n01-art .battle-badge.is-loss { border-color: #b76755 !important; color: #ffbca9 !important; }
+
+.app.is-n01-art .battle-arena {
+  position: absolute !important;
+  z-index: 4 !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+.app.is-n01-art .battle-fighter {
+  position: absolute !important;
+  width: 176px !important;
+  min-width: 0 !important;
+  padding: 6px 8px 7px !important;
+  box-sizing: border-box !important;
+  border-radius: 5px !important;
+  border: 1px solid rgba(124, 188, 255, .26) !important;
+  background: linear-gradient(180deg, rgba(3, 16, 23, .88), rgba(3, 13, 19, .68)) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .3) !important;
+  pointer-events: none;
+}
+.app.is-n01-art .battle-fighter.is-you { left: 10px !important; bottom: 8px !important; border-left: 2px solid #67e4d1 !important; }
+.app.is-n01-art .battle-fighter.is-foe { right: 10px !important; top: 3px !important; border-right: 2px solid #ff9f4d !important; }
+.app.is-n01-art .battle-side-row { gap: 4px !important; }
+.app.is-n01-art .battle-side { font-size: 13px !important; font-weight: 700 !important; color: #f2fbfa !important; }
+.app.is-n01-art .battle-fighter.is-foe .battle-side { color: #ffe0b2 !important; }
+.app.is-n01-art .battle-power { font-size: 8px !important; color: #8eaab1 !important; }
+.app.is-n01-art .battle-hp-bar { height: 6px !important; margin-top: 4px !important; border-radius: 3px !important; border: 1px solid rgba(255, 255, 255, .12) !important; background: rgba(0, 0, 0, .55) !important; }
+.app.is-n01-art .battle-hp-fill.is-you { background: linear-gradient(90deg, #25b4a8, #8bf4dd) !important; }
+.app.is-n01-art .battle-hp-fill.is-foe { background: linear-gradient(90deg, #e5793b, #ffcf82) !important; }
+.app.is-n01-art .battle-hp-line { margin-top: 2px !important; font-size: 9px !important; color: #a6bdc1 !important; }
+.app.is-n01-art .battle-hp-num { color: #effcfa !important; font-size: 11px !important; font-weight: 700 !important; }
+.app.is-n01-art .battle-energy-row { height: 8px !important; margin-top: 4px !important; gap: 4px !important; }
+.app.is-n01-art .battle-energy-label { font-size: 8px !important; color: #8eaab1 !important; }
+.app.is-n01-art .battle-energy-pips { height: 4px !important; gap: 3px !important; }
+.app.is-n01-art .battle-energy-pip { border-radius: 2px !important; border: 1px solid rgba(103, 228, 209, .38) !important; background: rgba(4, 17, 22, .75) !important; }
+.app.is-n01-art .battle-energy-pip.is-on { border-color: #67e4d1 !important; background: #67e4d1 !important; box-shadow: 0 0 6px rgba(103, 228, 209, .55) !important; }
+.app.is-n01-art .battle-fighter.is-foe .battle-energy-pip.is-on { border-color: #ffc56c !important; background: #ffc56c !important; box-shadow: 0 0 6px rgba(255, 197, 108, .5) !important; }
+.app.is-n01-art .battle-energy-ready { font-size: 8px !important; color: #ffdd99 !important; }
+.app.is-n01-art .battle-energy-ready.is-danger { color: #ffb29a !important; }
+.app.is-n01-art .battle-mid {
+  position: absolute !important;
+  top: 59px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: baseline !important;
+  gap: 6px !important;
+  padding: 2px 11px !important;
+  border-radius: 10px !important;
+  background: rgba(3, 15, 21, .66) !important;
+  border: 1px solid rgba(255, 197, 108, .24) !important;
+}
+.app.is-n01-art .battle-vs { font-size: 13px !important; color: #ffd58a !important; }
+.app.is-n01-art .battle-mid-round { color: #c6d9da !important; font-size: 9px !important; }
+
+/* Current action + skip/auto tools: a slim strip above the command buttons. */
+.app.is-n01-art .battle-now {
+  position: absolute !important;
+  z-index: 11 !important;
+  left: 50% !important;
+  top: 4px !important;
+  bottom: auto !important;
+  transform: translateX(-50%) !important;
+  width: 300px !important;
+  max-width: none !important;
+  height: 52px !important;
+  padding: 5px 10px 6px !important;
+  box-sizing: border-box !important;
+  border: 1px solid rgba(124, 188, 255, .28) !important;
+  border-left: 2px solid #67e4d1 !important;
+  border-radius: 4px !important;
+  background: linear-gradient(180deg, rgba(3, 16, 23, .86), rgba(3, 13, 19, .74)) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .28) !important;
+  overflow: hidden !important;
+}
+.app.is-n01-art .battle-now.side-foe { border-left-color: #ff9f4d !important; }
+.app.is-n01-art .battle-now.side-system { border-left-color: #ffc56c !important; }
+.app.is-n01-art .battle-now-head { align-items: center !important; gap: 6px !important; }
+.app.is-n01-art .battle-now-round { font-size: 8px !important; color: #a9c3c8 !important; }
+.app.is-n01-art .battle-now-label { margin-left: 0 !important; font-size: 12px !important; color: #ffd18a !important; }
+.app.is-n01-art .battle-now.side-foe .battle-now-label { color: #ffb59b !important; }
+.app.is-n01-art .battle-now-tools { margin-left: auto !important; gap: 5px !important; }
+.app.is-n01-art .battle-tool { font-size: 8px !important; padding: 1px 5px !important; border-color: rgba(124, 188, 255, .24) !important; background: rgba(3, 15, 21, .6) !important; }
+.app.is-n01-art .battle-now-text { margin-top: 2px !important; color: #e2f0ef !important; font-size: 11.5px !important; line-height: 1.3 !important; -webkit-line-clamp: 2 !important; }
+
+.app.is-n01-art .battle-actions {
+  position: absolute !important;
+  z-index: 13 !important;
+  left: 50% !important;
+  bottom: 7px !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  pointer-events: none;
+}
+.app.is-n01-art .battle-commands { width: auto !important; display: flex !important; justify-content: center !important; gap: 6px !important; }
+.app.is-n01-art .battle-command {
+  flex: 0 0 auto !important;
+  min-width: 146px !important;
+  height: 44px !important;
+  padding: 0 14px !important;
+  border-radius: 4px !important;
+  border: 1px solid rgba(103, 228, 209, .38) !important;
+  background: linear-gradient(180deg, rgba(16, 58, 65, .92), rgba(7, 29, 36, .92)) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .28) !important;
+  pointer-events: auto;
+}
+.app.is-n01-art .battle-command-title { font-size: 15px !important; line-height: 1.1 !important; color: #dcfffb !important; }
+.app.is-n01-art .battle-command-note { font-size: 8px !important; color: #8eb2b8 !important; margin-top: 2px !important; }
+.app.is-n01-art .battle-command.is-normal { border-left: 2px solid #67e4d1 !important; }
+.app.is-n01-art .battle-command.is-ult {
+  flex: 0 0 auto !important;
+  min-width: 196px !important;
+  border-color: rgba(255, 197, 108, .55) !important;
+  border-left: 2px solid #ffc56c !important;
+  background: linear-gradient(180deg, rgba(101, 65, 24, .9), rgba(39, 25, 12, .94)) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3), 0 0 12px rgba(255, 197, 108, .16) !important;
+}
+.app.is-n01-art .battle-command.is-ult .battle-command-title { color: #ffe4ae !important; }
+.app.is-n01-art .battle-command.is-ult .battle-command-note { color: #cfaa78 !important; }
+.app.is-n01-art .battle-no-skip {
+  height: 36px !important;
+  padding: 0 20px !important;
+  border-radius: 4px !important;
+  color: #f0e0bd !important;
+  border: 1px solid rgba(255, 197, 108, .35) !important;
+  background: rgba(5, 20, 26, .86) !important;
+  pointer-events: auto;
+}
+.app.is-n01-art .battle-actions .primary-action {
+  height: 40px !important;
+  min-width: 170px !important;
+  padding: 0 24px !important;
+  border-radius: 4px !important;
+  pointer-events: auto;
+}
+.app.is-n01-art .battle-badge.is-ult { border-color: #ffc56c !important; }
+.app.is-n01-art .battle-fighter.is-charging { box-shadow: 0 0 0 1px rgba(255, 160, 125, .65), 0 8px 24px rgba(0, 0, 0, .34) !important; }
+
+/* ---------------------------------------------------------------------------
+   Character motion. The n01 visual driver mirrors the real battle events on
+   classes of the two painted actor elements. No combat state, timers or rules
+   are changed; the app's real WXML and HUD remain above this decorative layer.
+   --------------------------------------------------------------------------- */
+
+/* Impact light and speed streaks inside the scene, behind the HUD. */
+.n01-impact.is-hit-foe {
+  background:
+    radial-gradient(ellipse 170px 230px at 73% 56%, rgba(255, 242, 211, .96), rgba(255, 190, 105, .62) 27%, rgba(255, 145, 68, .18) 58%, transparent 78%);
+  animation: n01HitFlash .5s cubic-bezier(.16, .8, .3, 1) both;
+}
+.n01-impact.is-hit-player {
+  background:
+    radial-gradient(ellipse 140px 230px at 23% 57%, rgba(255, 242, 230, .92), rgba(255, 130, 104, .6) 27%, rgba(224, 86, 72, .18) 58%, transparent 78%);
+  animation: n01HitFlash .5s cubic-bezier(.16, .8, .3, 1) both;
+}
+.n01-impact.is-ult-hero {
+  background:
+    radial-gradient(ellipse 360px 240px at 72% 56%, rgba(255, 247, 222, .95), rgba(255, 193, 92, .52) 27%, transparent 72%),
+    radial-gradient(ellipse 150px 190px at 45% 56%, rgba(255, 255, 255, .32), transparent 72%);
+  animation: n01UltFlash .92s cubic-bezier(.16, .8, .3, 1) both;
+}
+.n01-impact.is-ult-foe {
+  background:
+    radial-gradient(ellipse 330px 240px at 25% 56%, rgba(255, 238, 222, .95), rgba(255, 132, 84, .55) 27%, transparent 72%),
+    radial-gradient(ellipse 150px 190px at 56% 56%, rgba(255, 226, 198, .28), transparent 72%);
+  animation: n01UltFlash .92s cubic-bezier(.16, .8, .3, 1) both;
+}
+.n01-speed.is-ult-hero,
+.n01-speed.is-ult-foe {
+  animation: n01SpeedLines .56s ease-out both;
+}
+
+/* Existing real slash line, made brighter and thicker for the layered scene. */
+.app.is-n01-art .battle-strike-fx {
+  top: 45% !important;
+  height: 4px !important;
+  width: 40% !important;
+  box-shadow: 0 0 16px rgba(255, 211, 142, .9), 0 0 34px rgba(255, 155, 70, .45) !important;
+  filter: brightness(1.15);
+}
+.app.is-n01-art .battle-strike-fx.is-heavy {
+  height: 8px !important;
+  box-shadow: 0 0 22px rgba(255, 238, 190, 1), 0 0 46px rgba(255, 179, 92, .8) !important;
+  filter: brightness(1.35);
+}
+
+/* Damage numerals. */
+.app.is-n01-art .battle-view.is-art-hit-foe .battle-hit-number {
+  color: #fff4d2 !important;
+  -webkit-text-stroke: 1px rgba(92, 37, 14, .9);
+  text-shadow: 0 2px 0 #5b2b1d, 0 0 12px rgba(255, 205, 125, .95), 0 0 26px rgba(255, 168, 78, .65) !important;
+}
+.app.is-n01-art .battle-view.is-art-hit-player .battle-hit-number {
+  color: #ffe5dd !important;
+  -webkit-text-stroke: 1px rgba(82, 25, 24, .9);
+  text-shadow: 0 2px 0 #541c19, 0 0 12px rgba(255, 156, 138, .9), 0 0 26px rgba(224, 110, 94, .6) !important;
+}
+.app.is-n01-art .battle-view.is-art-hit-foe .battle-hit-label,
+.app.is-n01-art .battle-view.is-art-hit-player .battle-hit-label {
+  border-color: #ffd08a !important;
+  background: rgba(12, 10, 12, .92) !important;
+  box-shadow: 0 0 10px rgba(255, 178, 92, .3);
+}
+.app.is-n01-art .battle-view.is-art-hit-player .battle-hit-label {
+  border-color: #ff9d8e !important;
+}
+
+/* Enemy charging warning: a held, low-amplitude mechanical sway. */
+.n01-actor.is-foe.is-charging {
+  animation: n01FoeCharge 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 9px rgba(255, 163, 88, .35)) drop-shadow(0 5px 4px rgba(0, 0, 0, .38));
+}
+
+/* Attack classes override the idle/charge animations by source order. */
+.n01-actor.is-hero.is-striking {
+  animation: n01HeroStrike .86s linear both;
+  filter: drop-shadow(0 0 9px rgba(255, 214, 144, .3)) drop-shadow(0 5px 4px rgba(0, 0, 0, .38));
+}
+.n01-actor.is-foe.is-striking {
+  animation: n01FoeStrike .88s linear both;
+  filter: drop-shadow(0 0 9px rgba(255, 178, 120, .32)) drop-shadow(0 5px 4px rgba(0, 0, 0, .38));
+}
+.n01-actor.is-hero.is-ult {
+  animation: n01HeroUlt 1.16s linear both;
+  filter: brightness(1.12) drop-shadow(0 0 18px rgba(255, 204, 118, .68)) drop-shadow(0 5px 4px rgba(0, 0, 0, .34));
+}
+.n01-actor.is-foe.is-ult {
+  animation: n01FoeUlt 1.16s linear both;
+  filter: brightness(1.12) drop-shadow(0 0 18px rgba(255, 156, 104, .66)) drop-shadow(0 5px 4px rgba(0, 0, 0, .34));
+}
+
+/* Hit recoil. The HUD cards/health bars stay still; only the painted character reacts. */
+.n01-actor.is-foe.is-hit {
+  animation: n01FoeHit .5s cubic-bezier(.18, .8, .28, 1) both;
+  filter: brightness(1.55) saturate(1.12) drop-shadow(0 0 20px rgba(255, 207, 130, .88)) drop-shadow(0 5px 4px rgba(0, 0, 0, .3));
+}
+.n01-actor.is-hero.is-hit {
+  animation: n01HeroHit .5s cubic-bezier(.18, .8, .28, 1) both;
+  filter: brightness(1.5) saturate(1.08) drop-shadow(0 0 20px rgba(255, 151, 126, .85)) drop-shadow(0 5px 4px rgba(0, 0, 0, .3));
+}
+
+/* Result state: the defeated painted character settles rather than freezing upright. */
+.n01-actor.is-foe.is-down {
+  animation: n01FoeDown .78s ease-out both;
+  filter: grayscale(.55) brightness(.55) contrast(.95) drop-shadow(0 5px 4px rgba(0, 0, 0, .3));
+}
+.n01-actor.is-hero.is-down {
+  animation: n01HeroDown .78s ease-out both;
+  filter: grayscale(.4) brightness(.6) contrast(.95) drop-shadow(0 5px 4px rgba(0, 0, 0, .3));
+}
+
+@keyframes n01HeroIdle {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(0, -1.6px, 0) rotate(.14deg) scale(1.003); }
+}
+@keyframes n01FoeIdle {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  42% { transform: translate3d(0, -2px, 0) rotate(-.16deg); }
+  70% { transform: translate3d(0, -.7px, 0) rotate(.2deg); }
+}
+@keyframes n01FoeCharge {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  28% { transform: translate3d(-1.6px, -1.2px, 0) rotate(-.42deg); }
+  56% { transform: translate3d(1.6px, -2px, 0) rotate(.46deg); }
+  80% { transform: translate3d(-1px, -1px, 0) rotate(-.24deg); }
+}
+@keyframes n01HeroStrike {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  10% { transform: translate3d(-9px, 1px, 0) rotate(2deg) scale(.995); }
+  26% { transform: translate3d(64px, -2px, 0) rotate(-6.5deg) scale(1.025); }
+  48% { transform: translate3d(61px, 0, 0) rotate(-5deg) scale(1.02); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+@keyframes n01FoeStrike {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  11% { transform: translate3d(9px, 1px, 0) rotate(-2deg) scale(.995); }
+  28% { transform: translate3d(-64px, -2px, 0) rotate(6.5deg) scale(1.02); }
+  50% { transform: translate3d(-61px, 0, 0) rotate(5deg) scale(1.015); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+@keyframes n01HeroUlt {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  10% { transform: translate3d(-17px, 2px, 0) rotate(3.5deg) scale(.985); }
+  27% { transform: translate3d(108px, -4px, 0) rotate(-11deg) scale(1.05); }
+  44% { transform: translate3d(114px, -1px, 0) rotate(-9deg) scale(1.04); }
+  64% { transform: translate3d(103px, 0, 0) rotate(-6deg) scale(1.025); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+@keyframes n01FoeUlt {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  10% { transform: translate3d(16px, 2px, 0) rotate(-3deg) scale(.985); }
+  27% { transform: translate3d(-98px, -4px, 0) rotate(9deg) scale(1.05); }
+  44% { transform: translate3d(-106px, -1px, 0) rotate(7.5deg) scale(1.04); }
+  64% { transform: translate3d(-95px, 0, 0) rotate(5deg) scale(1.025); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+@keyframes n01HeroHit {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  14% { transform: translate3d(-19px, 1px, 0) rotate(-4deg) scale(.985); }
+  33% { transform: translate3d(-12px, -1px, 0) rotate(-2.2deg); }
+  58% { transform: translate3d(-4px, 0, 0) rotate(-.7deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+@keyframes n01FoeHit {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  14% { transform: translate3d(19px, 1px, 0) rotate(4deg) scale(.985); }
+  33% { transform: translate3d(12px, -1px, 0) rotate(2.2deg); }
+  58% { transform: translate3d(4px, 0, 0) rotate(.7deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+@keyframes n01FoeDown {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  35% { transform: translate3d(8px, 8px, 0) rotate(4deg) scale(.98); }
+  100% { transform: translate3d(10px, 17px, 0) rotate(6deg) scale(.965); }
+}
+@keyframes n01HeroDown {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  35% { transform: translate3d(-7px, 8px, 0) rotate(-3.5deg) scale(.985); }
+  100% { transform: translate3d(-9px, 15px, 0) rotate(-5deg) scale(.97); }
+}
+@keyframes n01HitFlash {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  38% { opacity: .8; }
+  100% { opacity: 0; }
+}
+@keyframes n01UltFlash {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  32% { opacity: .78; }
+  100% { opacity: 0; }
+}
+@keyframes n01SpeedLines {
+  0% { opacity: 0; transform: translate3d(22px, 0, 0) scale(1.06); }
+  26% { opacity: .62; }
+  100% { opacity: 0; transform: translate3d(-14px, 0, 0) scale(1.01); }
+}
+

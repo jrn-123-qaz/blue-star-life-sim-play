@@ -1,0 +1,85 @@
+/* Desktop-preview only: keep the N01 painted scene/actors outside #app-root.
+
+   preview.js deliberately replaces #app-root.innerHTML on every state sync. Real
+   WXML diffing does not, but this simple browser harness does, so animating the
+   WXML scene directly would restart every CSS animation on each beat. This
+   helper renders the same scene from the official view model in a persistent
+   sibling layer and mirrors battle.art / hitSide / foeCharging into classes.
+   The official mini-program source keeps its own WXML scene; this script is not
+   part of the WeChat app. */
+(function () {
+  'use strict';
+
+  var frame = document.getElementById('preview-frame');
+  if (!frame) return;
+
+  var stage = frame.querySelector('.n01-preview-scene');
+  if (!stage) {
+    stage = document.createElement('div');
+    stage.className = 'n01-scene n01-preview-scene';
+    stage.setAttribute('aria-hidden', 'true');
+    stage.style.display = 'none';
+
+    function makeImage(className, src) {
+      var img = document.createElement('img');
+      img.className = className;
+      img.src = src;
+      img.alt = '';
+      img.draggable = false;
+      return img;
+    }
+
+    stage.appendChild(makeImage('n01-scene-art n01-scene-bg', 'assets/n01/n01_battle_bg.jpg'));
+    stage.appendChild(makeImage('n01-scene-art n01-actor is-hero', 'assets/n01/n01_hero.png'));
+    stage.appendChild(makeImage('n01-scene-art n01-actor is-foe', 'assets/n01/n01_enemy.png'));
+    var impact = document.createElement('div');
+    impact.className = 'n01-impact';
+    stage.appendChild(impact);
+    var speed = document.createElement('div');
+    speed.className = 'n01-speed';
+    stage.appendChild(speed);
+    frame.insertBefore(stage, frame.firstChild);
+  }
+
+  var heroEl = stage.querySelector('.n01-actor.is-hero');
+  var foeEl = stage.querySelector('.n01-actor.is-foe');
+  var impactEl = stage.querySelector('.n01-impact');
+  var speedEl = stage.querySelector('.n01-speed');
+  var last = { visible: false, hero: '', foe: '', impact: '', speed: '' };
+
+  function apply() {
+    var page = window.__miniPreview && window.__miniPreview.page;
+    var battle = page && page.data && page.data.battle;
+    var visible = Boolean(battle && battle.nodeId === 'N01');
+    if (visible !== last.visible) {
+      last.visible = visible;
+      stage.style.display = visible ? 'block' : 'none';
+    }
+    if (!visible) return;
+
+    var art = battle.art || {};
+    var hero = 'n01-scene-art n01-actor is-hero' +
+      (art.heroAttack ? ' ' + art.heroAttack : '') +
+      (battle.hitSide === 'player' ? ' is-hit' : '') +
+      (art.heroDown ? ' is-down' : '');
+    var foe = 'n01-scene-art n01-actor is-foe' +
+      (art.foeAttack ? ' ' + art.foeAttack : '') +
+      (battle.hitSide === 'foe' ? ' is-hit' : '') +
+      (battle.foeCharging ? ' is-charging' : '') +
+      (art.foeDown ? ' is-down' : '');
+    var impact = 'n01-impact' + (art.impact ? ' ' + art.impact : '');
+    var speed = 'n01-speed' + (art.speed ? ' ' + art.speed : '');
+
+    if (hero !== last.hero) { last.hero = hero; heroEl.className = hero; }
+    if (foe !== last.foe) { last.foe = foe; foeEl.className = foe; }
+    if (impact !== last.impact) { last.impact = impact; impactEl.className = impact; }
+    if (speed !== last.speed) { last.speed = speed; speedEl.className = speed; }
+  }
+
+  function tick() {
+    try { apply(); } catch (error) { /* preview decoration must not break the page */ }
+    window.requestAnimationFrame(tick);
+  }
+  apply();
+  window.requestAnimationFrame(tick);
+})();

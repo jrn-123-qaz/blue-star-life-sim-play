@@ -229,3 +229,18 @@ scroll-view::-webkit-scrollbar-thumb {
     padding: 10px;
   }
 }
+
+/* N01 battle art in the desktop preview.
+   The official WXML scene is hidden here because preview.js replaces
+   #app-root.innerHTML on each sync; n01-preview-art.js keeps the stage in a
+   persistent sibling layer so its CSS animations do not restart on every beat. */
+#preview-frame > #app-root {
+  position: relative;
+  z-index: 1;
+}
+#preview-frame #app-root .n01-scene {
+  display: none !important;
+}
+#preview-frame .app.is-n01-art {
+  background: transparent !important;
+}

@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.42.0-miniprogram-character-showcase",
+  "version": "v0.43.0-miniprogram-n01-battle-art",
   "attrs": [
     {
       "id": "hp",
@@ -1235,7 +1235,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.42.0-miniprogram-character-showcase';
+const VERSION = 'v0.43.0-miniprogram-n01-battle-art';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -1600,6 +1600,51 @@ function buildDetail(state, totals, selected) {
  * 从状态生成 WXML 所需的全部显示数据。
  * 不修改传入的状态；页面每次 setData 前调用即可。
  */
+/* v0.43.0：N01 新战斗美术只读的演出状态。
+   strike / 命中结算共享同一个 attack class，让 CSS 动作从出手连续播到结算；
+   不改伤害、能量、回合或任何战斗判定。 */
+function buildBattleArtView(event, hitSide, playbackDone, outcome) {
+  const kind = event && event.kind ? event.kind : '';
+  const side = event && event.side ? event.side : '';
+  const actor = side === 'player' ? 'hero' : side === 'foe' ? 'foe' : '';
+  let heroAttack = '';
+  let foeAttack = '';
+  let impact = '';
+  let speed = '';
+  function markAttack(mode) {
+    if (actor === 'hero') heroAttack = mode;
+    else if (actor === 'foe') foeAttack = mode;
+  }
+  if (kind === 'strike') {
+    const heavy = event.strikeKind === 'ult';
+    markAttack(heavy ? 'is-ult' : 'is-striking');
+    if (heavy && actor) {
+      impact = 'is-ult-' + actor;
+      speed = 'is-ult-' + actor;
+    }
+  } else if (kind === 'ult') {
+    markAttack('is-ult');
+    if (actor) {
+      impact = 'is-ult-' + actor;
+      speed = 'is-ult-' + actor;
+    }
+  } else if (kind === 'hit' || kind === 'crit' || kind === 'heavy' || kind === 'precog') {
+    markAttack(kind === 'heavy' ? 'is-ult' : 'is-striking');
+    if (hitSide === 'foe') impact = 'is-hit-foe';
+    else if (hitSide === 'player') impact = 'is-hit-player';
+  } else if (kind === 'miss') {
+    markAttack('is-striking');
+  }
+  return {
+    heroAttack,
+    foeAttack,
+    impact,
+    speed,
+    heroDown: Boolean(playbackDone && outcome === 'defeat'),
+    foeDown: Boolean(playbackDone && outcome === 'victory')
+  };
+}
+
 function buildView(state) {
   const totals = computeTotals(state.equipped, state);
   const powerValue = combatPowerFrom(totals);
@@ -1678,6 +1723,7 @@ function buildView(state) {
     const step = battle.step || 0;
     const pips = (energy) => [1, 2, 3].map((id) => ({ id, on: id <= energy }));
     const canUlt = awaitingAction && !battle.outcome && playerEnergy >= player.energyMax;
+    const playbackDone = isBattlePlaybackDone(battle);
     battleForView = Object.assign({}, battle, {
       step,
       totalSteps: battle.history.length,
@@ -1686,7 +1732,7 @@ function buildView(state) {
       currentEvent: Object.assign({}, shownEvent, {
         pauseMs: typeof shownEvent.pauseMs === 'number' ? shownEvent.pauseMs : 500
       }),
-      playbackDone: isBattlePlaybackDone(battle),
+      playbackDone,
       awaitingAction,
       autoMode,
       foeCharging,
@@ -1694,6 +1740,7 @@ function buildView(state) {
       foeEnergyPips: pips(foeEnergy),
       canUlt,
       hitSide,
+      art: buildBattleArtView(shownEvent, hitSide, playbackDone, battle.outcome),
       strikeFx: shownEvent.kind === 'strike' ? [{ key: step, side: shownEvent.side, heavy: shownEvent.strikeKind === 'ult' }] : [],
       hitBurst: hitSide ? [{ key: step, damage: hitAmount, label: event.label, side: hitSide }] : [],
       player: Object.assign({}, player, {
@@ -3849,5 +3896,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:d8497a374f","data/full-data.js:4b7bdc05b2","data/worldview-data.js:6ab4f88ad8","utils/domain.js:bfe66ac9a7","pages/index/index.js:5af9c162bd"],"version":"v0.42.0-miniprogram-character-showcase"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:29ed458032","data/full-data.js:4b7bdc05b2","data/worldview-data.js:6ab4f88ad8","utils/domain.js:dd6a46fdda","pages/index/index.js:5af9c162bd"],"version":"v0.43.0-miniprogram-n01-battle-art"};
 })();
