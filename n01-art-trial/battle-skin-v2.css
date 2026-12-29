@@ -2,7 +2,60 @@
    It changes presentation CSS only. Battle logic, WXML and domain.js are unchanged. */
 
 body.trial-battle .app {
-  background: #041018 url("n01_battle_unified_B_1600x688.png") center top / cover no-repeat !important;
+  background: transparent !important;
+}
+
+/* The clean scene and the two painted characters are real elements inside the
+   preview frame, behind the real WXML app. #app-root is re-rendered by the
+   preview harness, but this scene sibling is not, so its animations survive. */
+body.trial-battle #app-root {
+  position: relative;
+  z-index: 1;
+}
+body.trial-battle .trial-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #041018 url("n01_battle_clean_B_1600x688.png") center top / cover no-repeat;
+  pointer-events: none;
+}
+body.trial-battle .trial-actor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: center top / cover no-repeat;
+  pointer-events: none;
+  will-change: transform, filter;
+}
+body.trial-battle .trial-hero {
+  background: url("n01_hero_layer_B_1600x688.png") center top / cover no-repeat;
+  transform-origin: 23.24% 92.44%;
+  filter: drop-shadow(0 5px 4px rgba(0, 0, 0, .38));
+  animation: trialHeroIdle 4.8s ease-in-out infinite;
+}
+body.trial-battle .trial-foe {
+  background: url("n01_enemy_layer_B_1600x688.png") center top / cover no-repeat;
+  transform-origin: 73.72% 91.57%;
+  filter: drop-shadow(0 5px 4px rgba(0, 0, 0, .38));
+  animation: trialFoeIdle 5.6s ease-in-out infinite;
+}
+body.trial-battle .trial-impact,
+body.trial-battle .trial-speed {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+body.trial-battle .trial-impact {
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+body.trial-battle .trial-speed {
+  z-index: 3;
+  background: repeating-linear-gradient(104deg, transparent 0 27px, rgba(255, 243, 213, .34) 27px 29px, transparent 29px 55px);
+  -webkit-mask-image: radial-gradient(ellipse 42% 74% at 51% 51%, #000 0%, transparent 74%);
+  mask-image: radial-gradient(ellipse 42% 74% at 51% 51%, #000 0%, transparent 74%);
 }
 body.trial-battle .app::before,
 body.trial-battle .app::after,
@@ -276,69 +329,201 @@ body.trial-battle .battle-actions .primary-action {
 body.trial-battle .battle-badge.is-ult { border-color: #ffc56c !important; }
 body.trial-battle .battle-fighter.is-charging { box-shadow: 0 0 0 1px rgba(255, 160, 125, .65), 0 8px 24px rgba(0, 0, 0, .34) !important; }
 
-/* Hit feedback on the painted scene: target flash + damage numeral + short background kick.
-   Driven by the real battle-hit-burst / strike-fx elements from the original battle state;
-   no extra state, timers or combat logic are added. */
-body.trial-battle .battle-view::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  opacity: 0;
-  pointer-events: none;
-  background: transparent;
-}
-body.trial-battle .battle-view:has(.battle-hit-burst.is-foe)::before {
+/* ---------------------------------------------------------------------------
+   Character motion. The trial visual driver mirrors the real battle events on
+   classes of the two painted actor elements. No combat state, timers or rules
+   are changed; the app's real WXML and HUD remain above this decorative layer.
+   --------------------------------------------------------------------------- */
+
+/* Impact light and speed streaks inside the scene, behind the HUD. */
+body.trial-battle .trial-impact.is-hit-foe {
   background:
-    radial-gradient(ellipse 150px 205px at 73% 56%, rgba(255, 240, 208, .9), rgba(255, 192, 108, .55) 28%, rgba(255, 145, 68, .16) 58%, transparent 78%);
-  mix-blend-mode: screen;
+    radial-gradient(ellipse 170px 230px at 73% 56%, rgba(255, 242, 211, .96), rgba(255, 190, 105, .62) 27%, rgba(255, 145, 68, .18) 58%, transparent 78%);
   animation: trialHitFlash .5s cubic-bezier(.16, .8, .3, 1) both;
 }
-body.trial-battle .battle-view:has(.battle-hit-burst.is-player)::before {
+body.trial-battle .trial-impact.is-hit-player {
   background:
-    radial-gradient(ellipse 120px 200px at 23% 57%, rgba(255, 242, 230, .85), rgba(255, 130, 104, .58) 28%, rgba(224, 86, 72, .16) 58%, transparent 78%);
-  mix-blend-mode: screen;
+    radial-gradient(ellipse 140px 230px at 23% 57%, rgba(255, 242, 230, .92), rgba(255, 130, 104, .6) 27%, rgba(224, 86, 72, .18) 58%, transparent 78%);
   animation: trialHitFlash .5s cubic-bezier(.16, .8, .3, 1) both;
 }
-body.trial-battle .battle-view:has(.battle-strike-fx.is-player.is-heavy)::before,
-body.trial-battle .battle-view:has(.battle-strike-fx.is-foe.is-heavy)::before {
-  animation-duration: .62s;
-  filter: brightness(1.18);
+body.trial-battle .trial-impact.is-ult-hero {
+  background:
+    radial-gradient(ellipse 360px 240px at 72% 56%, rgba(255, 247, 222, .95), rgba(255, 193, 92, .52) 27%, transparent 72%),
+    radial-gradient(ellipse 150px 190px at 45% 56%, rgba(255, 255, 255, .32), transparent 72%);
+  animation: trialUltFlash .92s cubic-bezier(.16, .8, .3, 1) both;
 }
-body.trial-battle .battle-view:has(.battle-hit-burst.is-foe) .battle-hit-number {
+body.trial-battle .trial-impact.is-ult-foe {
+  background:
+    radial-gradient(ellipse 330px 240px at 25% 56%, rgba(255, 238, 222, .95), rgba(255, 132, 84, .55) 27%, transparent 72%),
+    radial-gradient(ellipse 150px 190px at 56% 56%, rgba(255, 226, 198, .28), transparent 72%);
+  animation: trialUltFlash .92s cubic-bezier(.16, .8, .3, 1) both;
+}
+body.trial-battle .trial-speed.is-ult-hero,
+body.trial-battle .trial-speed.is-ult-foe {
+  animation: trialSpeedLines .56s ease-out both;
+}
+
+/* Existing real slash line, made brighter and thicker for the layered scene. */
+body.trial-battle .battle-strike-fx {
+  top: 45% !important;
+  height: 4px !important;
+  width: 40% !important;
+  box-shadow: 0 0 16px rgba(255, 211, 142, .9), 0 0 34px rgba(255, 155, 70, .45) !important;
+  filter: brightness(1.15);
+}
+body.trial-battle .battle-strike-fx.is-heavy {
+  height: 8px !important;
+  box-shadow: 0 0 22px rgba(255, 238, 190, 1), 0 0 46px rgba(255, 179, 92, .8) !important;
+  filter: brightness(1.35);
+}
+
+/* Damage numerals. */
+body.trial-battle:has(.battle-hit-burst.is-foe) .battle-hit-number {
   color: #fff4d2 !important;
   -webkit-text-stroke: 1px rgba(92, 37, 14, .9);
   text-shadow: 0 2px 0 #5b2b1d, 0 0 12px rgba(255, 205, 125, .95), 0 0 26px rgba(255, 168, 78, .65) !important;
 }
-body.trial-battle .battle-view:has(.battle-hit-burst.is-player) .battle-hit-number {
+body.trial-battle:has(.battle-hit-burst.is-player) .battle-hit-number {
   color: #ffe5dd !important;
   -webkit-text-stroke: 1px rgba(82, 25, 24, .9);
   text-shadow: 0 2px 0 #541c19, 0 0 12px rgba(255, 156, 138, .9), 0 0 26px rgba(224, 110, 94, .6) !important;
 }
-body.trial-battle .battle-view:has(.battle-hit-burst) .battle-hit-label {
+body.trial-battle:has(.battle-hit-burst) .battle-hit-label {
   border-color: #ffd08a !important;
   background: rgba(12, 10, 12, .92) !important;
   box-shadow: 0 0 10px rgba(255, 178, 92, .3);
 }
-body.trial-battle .battle-view:has(.battle-hit-burst.is-player) .battle-hit-label {
+body.trial-battle:has(.battle-hit-burst.is-player) .battle-hit-label {
   border-color: #ff9d8e !important;
 }
-body.trial-battle:has(.battle-hit-burst.is-foe) .app {
-  animation: trialSceneKick .3s ease-out both;
+
+/* Enemy charging warning: a held, low-amplitude mechanical sway. */
+body.trial-battle .trial-foe.is-charging {
+  animation: trialFoeCharge 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 9px rgba(255, 163, 88, .35)) drop-shadow(0 5px 4px rgba(0, 0, 0, .38));
 }
-body.trial-battle:has(.battle-hit-burst.is-player) .app {
-  animation: trialSceneKick .3s ease-out both;
+
+/* Attack classes override the idle/charge animations by source order. */
+body.trial-battle .trial-hero.is-striking {
+  animation: trialHeroStrike .95s linear both;
+  filter: drop-shadow(0 0 9px rgba(255, 214, 144, .3)) drop-shadow(0 5px 4px rgba(0, 0, 0, .38));
+}
+body.trial-battle .trial-foe.is-striking {
+  animation: trialFoeStrike .98s linear both;
+  filter: drop-shadow(0 0 9px rgba(255, 178, 120, .32)) drop-shadow(0 5px 4px rgba(0, 0, 0, .38));
+}
+body.trial-battle .trial-hero.is-ult {
+  animation: trialHeroUlt 1.3s linear both;
+  filter: brightness(1.12) drop-shadow(0 0 18px rgba(255, 204, 118, .68)) drop-shadow(0 5px 4px rgba(0, 0, 0, .34));
+}
+body.trial-battle .trial-foe.is-ult {
+  animation: trialFoeUlt 1.3s linear both;
+  filter: brightness(1.12) drop-shadow(0 0 18px rgba(255, 156, 104, .66)) drop-shadow(0 5px 4px rgba(0, 0, 0, .34));
+}
+
+/* Hit recoil. The HUD cards/health bars stay still; only the painted character reacts. */
+body.trial-battle .trial-foe.is-hit {
+  animation: trialFoeHit .5s cubic-bezier(.18, .8, .28, 1) both;
+  filter: brightness(1.55) saturate(1.12) drop-shadow(0 0 20px rgba(255, 207, 130, .88)) drop-shadow(0 5px 4px rgba(0, 0, 0, .3));
+}
+body.trial-battle .trial-hero.is-hit {
+  animation: trialHeroHit .5s cubic-bezier(.18, .8, .28, 1) both;
+  filter: brightness(1.5) saturate(1.08) drop-shadow(0 0 20px rgba(255, 151, 126, .85)) drop-shadow(0 5px 4px rgba(0, 0, 0, .3));
+}
+
+/* Result state: the defeated painted character settles rather than freezing upright. */
+body.trial-battle .trial-foe.is-down {
+  animation: trialFoeDown .78s ease-out both;
+  filter: grayscale(.55) brightness(.55) contrast(.95) drop-shadow(0 5px 4px rgba(0, 0, 0, .3));
+}
+body.trial-battle .trial-hero.is-down {
+  animation: trialHeroDown .78s ease-out both;
+  filter: grayscale(.4) brightness(.6) contrast(.95) drop-shadow(0 5px 4px rgba(0, 0, 0, .3));
+}
+
+@keyframes trialHeroIdle {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(0, -1.6px, 0) rotate(.14deg) scale(1.003); }
+}
+@keyframes trialFoeIdle {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  42% { transform: translate3d(0, -2px, 0) rotate(-.16deg); }
+  70% { transform: translate3d(0, -.7px, 0) rotate(.2deg); }
+}
+@keyframes trialFoeCharge {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  28% { transform: translate3d(-1.6px, -1.2px, 0) rotate(-.42deg); }
+  56% { transform: translate3d(1.6px, -2px, 0) rotate(.46deg); }
+  80% { transform: translate3d(-1px, -1px, 0) rotate(-.24deg); }
+}
+@keyframes trialHeroStrike {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  10% { transform: translate3d(-9px, 1px, 0) rotate(2deg) scale(.995); }
+  26% { transform: translate3d(64px, -2px, 0) rotate(-6.5deg) scale(1.025); }
+  48% { transform: translate3d(61px, 0, 0) rotate(-5deg) scale(1.02); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+@keyframes trialFoeStrike {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  11% { transform: translate3d(9px, 1px, 0) rotate(-2deg) scale(.995); }
+  28% { transform: translate3d(-64px, -2px, 0) rotate(6.5deg) scale(1.02); }
+  50% { transform: translate3d(-61px, 0, 0) rotate(5deg) scale(1.015); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+@keyframes trialHeroUlt {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  10% { transform: translate3d(-17px, 2px, 0) rotate(3.5deg) scale(.985); }
+  27% { transform: translate3d(108px, -4px, 0) rotate(-11deg) scale(1.05); }
+  44% { transform: translate3d(114px, -1px, 0) rotate(-9deg) scale(1.04); }
+  64% { transform: translate3d(103px, 0, 0) rotate(-6deg) scale(1.025); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+@keyframes trialFoeUlt {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  10% { transform: translate3d(16px, 2px, 0) rotate(-3deg) scale(.985); }
+  27% { transform: translate3d(-98px, -4px, 0) rotate(9deg) scale(1.05); }
+  44% { transform: translate3d(-106px, -1px, 0) rotate(7.5deg) scale(1.04); }
+  64% { transform: translate3d(-95px, 0, 0) rotate(5deg) scale(1.025); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+@keyframes trialHeroHit {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  14% { transform: translate3d(-19px, 1px, 0) rotate(-4deg) scale(.985); }
+  33% { transform: translate3d(-12px, -1px, 0) rotate(-2.2deg); }
+  58% { transform: translate3d(-4px, 0, 0) rotate(-.7deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+@keyframes trialFoeHit {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  14% { transform: translate3d(19px, 1px, 0) rotate(4deg) scale(.985); }
+  33% { transform: translate3d(12px, -1px, 0) rotate(2.2deg); }
+  58% { transform: translate3d(4px, 0, 0) rotate(.7deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+@keyframes trialFoeDown {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  35% { transform: translate3d(8px, 8px, 0) rotate(4deg) scale(.98); }
+  100% { transform: translate3d(10px, 17px, 0) rotate(6deg) scale(.965); }
+}
+@keyframes trialHeroDown {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  35% { transform: translate3d(-7px, 8px, 0) rotate(-3.5deg) scale(.985); }
+  100% { transform: translate3d(-9px, 15px, 0) rotate(-5deg) scale(.97); }
 }
 @keyframes trialHitFlash {
   0% { opacity: 0; }
   10% { opacity: 1; }
-  38% { opacity: .78; }
+  38% { opacity: .8; }
   100% { opacity: 0; }
 }
-@keyframes trialSceneKick {
-  0% { background-position: 50% 0; }
-  18% { background-position: calc(50% + 7px) 3px; }
-  38% { background-position: calc(50% - 6px) -2px; }
-  60% { background-position: calc(50% + 3px) 1px; }
-  100% { background-position: 50% 0; }
+@keyframes trialUltFlash {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  32% { opacity: .78; }
+  100% { opacity: 0; }
+}
+@keyframes trialSpeedLines {
+  0% { opacity: 0; transform: translate3d(22px, 0, 0) scale(1.06); }
+  26% { opacity: .62; }
+  100% { opacity: 0; transform: translate3d(-14px, 0, 0) scale(1.01); }
 }
