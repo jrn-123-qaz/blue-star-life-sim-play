@@ -1,4 +1,4 @@
-/* Desktop-preview only: keep the N01 painted scene/actors outside #app-root.
+/* Desktop-preview only: keep the shared battle scene/actors outside #app-root.
 
    preview.js deliberately replaces #app-root.innerHTML on every state sync. Real
    WXML diffing does not, but this simple browser harness does, so animating the
@@ -13,9 +13,16 @@
   var frame = document.getElementById('preview-frame');
   if (!frame) return;
 
-  /* Warm the two attack-pose files so a first strike swaps instantly. */
+  /* Warm every battle-art file so the first strike / first variant swaps instantly. */
   var preloaded = [];
-  ['assets/n01/n01_hero_attack.png', 'assets/n01/n01_enemy_attack.png'].forEach(function (src) {
+  [
+    'assets/n01/n01_battle_bg.jpg',
+    'assets/n01/n01_hero.png', 'assets/n01/n01_hero_attack.png',
+    'assets/n01/n01_enemy.png', 'assets/n01/n01_enemy_attack.png',
+    'assets/n01/n01_enemy_workshop.png', 'assets/n01/n01_enemy_workshop_attack.png',
+    'assets/n01/n01_enemy_heavy.png', 'assets/n01/n01_enemy_heavy_attack.png',
+    'assets/n01/n01_enemy_boss.png', 'assets/n01/n01_enemy_boss_attack.png'
+  ].forEach(function (src) {
     var img = new Image();
     img.src = src;
     preloaded.push(img);
@@ -53,12 +60,12 @@
   var foeEl = stage.querySelector('.n01-actor.is-foe');
   var impactEl = stage.querySelector('.n01-impact');
   var speedEl = stage.querySelector('.n01-speed');
-  var last = { visible: false, hero: '', foe: '', heroSrc: '', foeSrc: '', impact: '', speed: '' };
+  var last = { visible: false, scene: '', hero: '', foe: '', heroSrc: '', foeSrc: '', impact: '', speed: '' };
 
   function apply() {
     var page = window.__miniPreview && window.__miniPreview.page;
     var battle = page && page.data && page.data.battle;
-    var visible = Boolean(battle && battle.nodeId === 'N01');
+    var visible = Boolean(battle);
     if (visible !== last.visible) {
       last.visible = visible;
       stage.style.display = visible ? 'block' : 'none';
@@ -66,6 +73,7 @@
     if (!visible) return;
 
     var art = battle.art || {};
+    var scene = 'n01-scene n01-preview-scene is-art-' + (art.foeVariant || 'sentry');
     var hero = 'n01-scene-art n01-actor is-hero' +
       (art.heroAttack ? ' ' + art.heroAttack : '') +
       (battle.hitSide === 'player' ? ' is-hit' : '') +
@@ -78,8 +86,11 @@
     var impact = 'n01-impact' + (art.impact ? ' ' + art.impact : '');
     var speed = 'n01-speed' + (art.speed ? ' ' + art.speed : '');
     var heroSrc = art.heroAttack ? 'assets/n01/n01_hero_attack.png' : 'assets/n01/n01_hero.png';
-    var foeSrc = art.foeAttack ? 'assets/n01/n01_enemy_attack.png' : 'assets/n01/n01_enemy.png';
+    var foeSrc = art.foeAttack ? art.foeAttackSrc : art.foeIdleSrc;
+    if (!foeSrc) foeSrc = art.foeAttack ? 'assets/n01/n01_enemy_attack.png' : 'assets/n01/n01_enemy.png';
+    if (foeSrc.charAt(0) === '/') foeSrc = foeSrc.slice(1);
 
+    if (scene !== last.scene) { last.scene = scene; stage.className = scene; }
     if (hero !== last.hero) { last.hero = hero; heroEl.className = hero; }
     if (foe !== last.foe) { last.foe = foe; foeEl.className = foe; }
     if (heroSrc !== last.heroSrc) { last.heroSrc = heroSrc; heroEl.src = heroSrc; }

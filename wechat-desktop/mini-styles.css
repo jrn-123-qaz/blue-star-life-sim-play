@@ -1937,8 +1937,8 @@ view {
 .app.is-tiny .hud-power-label { display: none; }
 .app.is-tiny .hud-power-value { font-size: 16px; }
 
-/* ===== v0.43.0 N01 战斗美术：统一场景 + 分层角色动作 =====
-   只在 .app.is-n01-art 下生效；其它关卡和其它页面不受影响。
+/* ===== v0.43.0 N01 战斗美术 → v0.44.0 全关卡共用底模 =====
+   所有战斗由 .app.is-n01-art 启用；角色 / 背景 / 姿态只换显示素材，
    WXML 里的真实战斗事件只映射成演出 class，不改数值、能量与胜负。 */
 .app.is-n01-art {
   background: #041018;
@@ -1974,6 +1974,15 @@ view {
   object-position: center top;
 }
 .n01-scene-bg { z-index: 1; }
+.n01-scene.is-art-workshop .n01-scene-bg {
+  filter: hue-rotate(-16deg) saturate(1.08) brightness(.9) contrast(1.03);
+}
+.n01-scene.is-art-heavy .n01-scene-bg {
+  filter: hue-rotate(-8deg) saturate(.72) brightness(.74) contrast(1.12);
+}
+.n01-scene.is-art-boss .n01-scene-bg {
+  filter: hue-rotate(-25deg) saturate(1.05) brightness(.6) contrast(1.18);
+}
 .n01-actor {
   z-index: 2;
   will-change: transform, filter;

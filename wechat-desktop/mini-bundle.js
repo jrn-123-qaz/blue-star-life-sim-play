@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.43.1-miniprogram-n01-attack-motion",
+  "version": "v0.44.0-miniprogram-shared-battle-art",
   "attrs": [
     {
       "id": "hp",
@@ -1235,7 +1235,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.43.1-miniprogram-n01-attack-motion';
+const VERSION = 'v0.44.0-miniprogram-shared-battle-art';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -1603,7 +1603,21 @@ function buildDetail(state, totals, selected) {
 /* v0.43.0：N01 新战斗美术只读的演出状态。
    strike / 命中结算共享同一个 attack class，让 CSS 动作从出手连续播到结算；
    不改伤害、能量、回合或任何战斗判定。 */
-function buildBattleArtView(event, hitSide, playbackDone, outcome) {
+/* v0.44.0：小怪共用 N01 维护机底模，按关卡换涂装 / 姿态图；N10 单独主核 Boss。 */
+const FOE_ART_VARIANTS = {
+  N01: 'sentry', N02: 'sentry', N09: 'sentry',
+  N03: 'workshop', N04: 'workshop', N06: 'workshop', N07: 'workshop',
+  N05: 'heavy', N08: 'heavy',
+  N10: 'boss'
+};
+const FOE_ART = {
+  sentry: { idle: '/assets/n01/n01_enemy.png', attack: '/assets/n01/n01_enemy_attack.png' },
+  workshop: { idle: '/assets/n01/n01_enemy_workshop.png', attack: '/assets/n01/n01_enemy_workshop_attack.png' },
+  heavy: { idle: '/assets/n01/n01_enemy_heavy.png', attack: '/assets/n01/n01_enemy_heavy_attack.png' },
+  boss: { idle: '/assets/n01/n01_enemy_boss.png', attack: '/assets/n01/n01_enemy_boss_attack.png' }
+};
+
+function buildBattleArtView(event, hitSide, playbackDone, outcome, nodeId) {
   const kind = event && event.kind ? event.kind : '';
   const side = event && event.side ? event.side : '';
   const actor = side === 'player' ? 'hero' : side === 'foe' ? 'foe' : '';
@@ -1635,13 +1649,18 @@ function buildBattleArtView(event, hitSide, playbackDone, outcome) {
   } else if (kind === 'miss') {
     markAttack('is-striking');
   }
+  const foeVariant = FOE_ART_VARIANTS[nodeId] || 'sentry';
+  const foeArt = FOE_ART[foeVariant];
   return {
     heroAttack,
     foeAttack,
     impact,
     speed,
     heroDown: Boolean(playbackDone && outcome === 'defeat'),
-    foeDown: Boolean(playbackDone && outcome === 'victory')
+    foeDown: Boolean(playbackDone && outcome === 'victory'),
+    foeVariant,
+    foeIdleSrc: foeArt.idle,
+    foeAttackSrc: foeArt.attack
   };
 }
 
@@ -1740,7 +1759,7 @@ function buildView(state) {
       foeEnergyPips: pips(foeEnergy),
       canUlt,
       hitSide,
-      art: buildBattleArtView(shownEvent, hitSide, playbackDone, battle.outcome),
+      art: buildBattleArtView(shownEvent, hitSide, playbackDone, battle.outcome, battle.nodeId),
       strikeFx: shownEvent.kind === 'strike' ? [{ key: step, side: shownEvent.side, heavy: shownEvent.strikeKind === 'ult' }] : [],
       hitBurst: hitSide ? [{ key: step, damage: hitAmount, label: event.label, side: hitSide }] : [],
       player: Object.assign({}, player, {
@@ -3343,6 +3362,7 @@ function buyResidueGear(state, itemId) {
 
 module.exports = {
   VERSION,
+  FOE_ART_VARIANTS,
   STAMINA_MAX,
   STAMINA_COST_PER_RUN,
   FIELD_DIALOGUES,
@@ -3896,5 +3916,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:306a54ee6d","data/full-data.js:4b7bdc05b2","data/worldview-data.js:6ab4f88ad8","utils/domain.js:c67804e8df","pages/index/index.js:5af9c162bd"],"version":"v0.43.1-miniprogram-n01-attack-motion"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:2237ed1100","data/full-data.js:4b7bdc05b2","data/worldview-data.js:6ab4f88ad8","utils/domain.js:ce155505cf","pages/index/index.js:5af9c162bd"],"version":"v0.44.0-miniprogram-shared-battle-art"};
 })();
