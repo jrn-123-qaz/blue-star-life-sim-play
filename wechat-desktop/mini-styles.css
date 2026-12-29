@@ -1961,6 +1961,8 @@ view {
   background: #041018;
   pointer-events: none;
 }
+.n01-scene.is-shake-light { animation: n01SceneShakeLight .32s ease-out both; }
+.n01-scene.is-shake-heavy { animation: n01SceneShakeHeavy .48s ease-out both; }
 .n01-scene-art {
   position: absolute;
   top: 0;
@@ -1997,6 +1999,14 @@ view {
   transform-origin: 73.72% 91.57%;
   filter: drop-shadow(0 5px 4px rgba(0, 0, 0, .38));
   animation: n01FoeIdle 5.6s ease-in-out infinite;
+}
+.n01-actor-charge {
+  z-index: 2;
+  opacity: 0;
+  transform-origin: 23.24% 92.44%;
+  filter: brightness(1.25) drop-shadow(0 0 16px rgba(103, 228, 209, .72)) drop-shadow(0 5px 4px rgba(0, 0, 0, .32));
+  animation: n01HeroCharge .55s ease-out both;
+  pointer-events: none;
 }
 .n01-impact,
 .n01-speed {
@@ -2305,10 +2315,23 @@ view {
     radial-gradient(ellipse 140px 230px at 23% 57%, rgba(255, 242, 230, .92), rgba(255, 130, 104, .6) 27%, rgba(224, 86, 72, .18) 58%, transparent 78%);
   animation: n01HitFlash .5s cubic-bezier(.16, .8, .3, 1) both;
 }
+.n01-impact.is-skill-hit-foe {
+  background:
+    radial-gradient(circle at 73% 56%, transparent 0 12%, rgba(215, 240, 255, .96) 13% 15%, transparent 17% 26%, rgba(127, 169, 255, .72) 27% 29%, transparent 31%),
+    radial-gradient(ellipse 260px 180px at 73% 56%, rgba(120, 164, 255, .42), transparent 70%);
+  animation: n01SkillFlash .48s cubic-bezier(.16, .8, .3, 1) both;
+}
+.n01-impact.is-skill-hit-player {
+  background:
+    radial-gradient(circle at 23% 57%, transparent 0 12%, rgba(215, 240, 255, .92) 13% 15%, transparent 17% 26%, rgba(127, 169, 255, .66) 27% 29%, transparent 31%),
+    radial-gradient(ellipse 240px 180px at 23% 57%, rgba(120, 164, 255, .38), transparent 70%);
+  animation: n01SkillFlash .48s cubic-bezier(.16, .8, .3, 1) both;
+}
 .n01-impact.is-ult-hero {
   background:
-    radial-gradient(ellipse 360px 240px at 72% 56%, rgba(255, 247, 222, .95), rgba(255, 193, 92, .52) 27%, transparent 72%),
-    radial-gradient(ellipse 150px 190px at 45% 56%, rgba(255, 255, 255, .32), transparent 72%);
+    radial-gradient(circle at 72% 56%, transparent 0 11%, rgba(255, 250, 225, .96) 12% 14%, transparent 16% 25%, rgba(255, 197, 108, .72) 26% 28%, transparent 30%),
+    radial-gradient(ellipse 340px 220px at 72% 56%, rgba(255, 247, 222, .82), rgba(255, 193, 92, .42) 27%, transparent 72%),
+    radial-gradient(ellipse 150px 190px at 45% 56%, rgba(255, 255, 255, .26), transparent 72%);
   animation: n01UltFlash .92s cubic-bezier(.16, .8, .3, 1) both;
 }
 .n01-impact.is-ult-foe {
@@ -2320,6 +2343,11 @@ view {
 .n01-speed.is-ult-hero,
 .n01-speed.is-ult-foe {
   animation: n01SpeedLines .56s ease-out both;
+}
+.n01-speed.is-skill-hero,
+.n01-speed.is-skill-foe {
+  background: repeating-linear-gradient(104deg, transparent 0 25px, rgba(177, 213, 255, .34) 25px 27px, transparent 27px 51px);
+  animation: n01SkillSpeed .46s ease-out both;
 }
 
 /* Existing real slash line, made brighter and thicker for the layered scene. */
@@ -2376,12 +2404,17 @@ view {
   animation: n01HeroUlt 1.16s linear both;
   filter: brightness(1.12) drop-shadow(0 0 18px rgba(255, 204, 118, .68)) drop-shadow(0 5px 4px rgba(0, 0, 0, .34));
 }
+.n01-actor.is-hero.is-skill {
+  animation: n01HeroSkill .92s cubic-bezier(.18, .8, .28, 1) both;
+  filter: brightness(1.08) saturate(1.06) drop-shadow(0 0 16px rgba(132, 171, 255, .62)) drop-shadow(0 5px 4px rgba(0, 0, 0, .34));
+}
 .n01-actor.is-foe.is-ult {
   animation: n01FoeUlt 1.16s linear both;
   filter: brightness(1.12) drop-shadow(0 0 18px rgba(255, 156, 104, .66)) drop-shadow(0 5px 4px rgba(0, 0, 0, .34));
 }
 .n01-actor.is-hero.is-striking,
 .n01-actor.is-hero.is-ult,
+.n01-actor.is-hero.is-skill,
 .n01-actor.is-foe.is-striking,
 .n01-actor.is-foe.is-ult {
   z-index: 3;
@@ -2492,4 +2525,46 @@ view {
   0% { opacity: 0; transform: translate3d(22px, 0, 0) scale(1.06); }
   26% { opacity: .62; }
   100% { opacity: 0; transform: translate3d(-14px, 0, 0) scale(1.01); }
+}
+@keyframes n01HeroSkill {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  12% { transform: translate3d(-12px, 2px, 0) rotate(2.5deg) scale(.985); }
+  20% { transform: translate3d(-6px, 0, 0) rotate(1.2deg) scale(.99); }
+  34% { transform: translate3d(300px, -5px, 0) rotate(-8deg) scale(1.035); }
+  46% { transform: translate3d(304px, -3px, 0) rotate(-8.5deg) scale(1.04); }
+  56% { transform: translate3d(288px, -1px, 0) rotate(-5deg) scale(1.025); }
+  78% { transform: translate3d(30px, 0, 0) rotate(-1deg) scale(1.005); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+@keyframes n01HeroCharge {
+  0% { opacity: 0; transform: translate3d(0, 4px, 0) rotate(0deg) scale(.96); }
+  15% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1.02); }
+  55% { opacity: .72; transform: translate3d(0, 0, 0) rotate(0deg) scale(1.045); }
+  100% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) scale(1.08); }
+}
+@keyframes n01SkillFlash {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  38% { opacity: .74; }
+  100% { opacity: 0; }
+}
+@keyframes n01SkillSpeed {
+  0% { opacity: 0; transform: translate3d(26px, 0, 0) scale(1.05); }
+  24% { opacity: .58; }
+  100% { opacity: 0; transform: translate3d(-10px, 0, 0) scale(1.015); }
+}
+@keyframes n01SceneShakeLight {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  18% { transform: translate3d(3px, -1px, 0); }
+  36% { transform: translate3d(-2px, 1px, 0); }
+  54% { transform: translate3d(2px, 0, 0); }
+  74% { transform: translate3d(-1px, 0, 0); }
+}
+@keyframes n01SceneShakeHeavy {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  12% { transform: translate3d(7px, -3px, 0); }
+  26% { transform: translate3d(-6px, 2px, 0); }
+  42% { transform: translate3d(5px, -1px, 0); }
+  60% { transform: translate3d(-3px, 1px, 0); }
+  78% { transform: translate3d(2px, 0, 0); }
 }

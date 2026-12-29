@@ -66,6 +66,35 @@
       toast.classList.add('is-show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, duration);
+    },
+    createInnerAudioContext: function () {
+      var audio = new Audio();
+      audio.preload = 'auto';
+      return {
+        obeyMuteSwitch: true,
+        get src() { return audio.src; },
+        set src(value) {
+          var next = String(value || '');
+          if (next.charAt(0) === '/') next = next.slice(1);
+          audio.src = next;
+        },
+        get volume() { return audio.volume; },
+        set volume(value) { audio.volume = Math.max(0, Math.min(1, Number(value) || 0)); },
+        play: function () {
+          try {
+            audio.currentTime = 0;
+            var promise = audio.play();
+            if (promise && promise.catch) promise.catch(function () {});
+          } catch (error) { /* autoplay can be blocked until the first click */ }
+        },
+        pause: function () { try { audio.pause(); } catch (error) {} },
+        stop: function () { try { audio.pause(); audio.currentTime = 0; } catch (error) {} },
+        destroy: function () {
+          try { audio.pause(); audio.removeAttribute('src'); audio.load(); } catch (error) {}
+        },
+        onError: function (fn) { if (typeof fn === 'function') audio.addEventListener('error', fn); },
+        onEnded: function (fn) { if (typeof fn === 'function') audio.addEventListener('ended', fn); }
+      };
     }
   };
 

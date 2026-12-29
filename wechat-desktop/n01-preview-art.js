@@ -18,7 +18,8 @@
   [
     'assets/n01/n01_battle_bg.jpg',
     'assets/n01/n01_hero.png', 'assets/n01/n01_hero_attack.png',
-    'assets/n01/n01_enemy.png', 'assets/n01/n01_enemy_attack.png',
+    'assets/n01/n01_hero_basic.png', 'assets/n01/n01_hero_ult_charge.png',
+    'assets/n01/n01_enemy.png', 'assets/n01/n01_enemy_attack.png', 'assets/n01/n01_enemy_attack_heavy.png',
     'assets/n01/n01_enemy_workshop.png', 'assets/n01/n01_enemy_workshop_attack.png',
     'assets/n01/n01_enemy_heavy.png', 'assets/n01/n01_enemy_heavy_attack.png',
     'assets/n01/n01_enemy_boss.png', 'assets/n01/n01_enemy_boss_attack.png'
@@ -46,6 +47,9 @@
 
     stage.appendChild(makeImage('n01-scene-art n01-scene-bg', 'assets/n01/n01_battle_bg.jpg'));
     stage.appendChild(makeImage('n01-scene-art n01-actor is-hero', 'assets/n01/n01_hero.png'));
+    var chargeImage = makeImage('n01-scene-art n01-actor-charge', 'assets/n01/n01_hero_ult_charge.png');
+    chargeImage.style.display = 'none';
+    stage.appendChild(chargeImage);
     stage.appendChild(makeImage('n01-scene-art n01-actor is-foe', 'assets/n01/n01_enemy.png'));
     var impact = document.createElement('div');
     impact.className = 'n01-impact';
@@ -57,10 +61,11 @@
   }
 
   var heroEl = stage.querySelector('.n01-actor.is-hero');
+  var chargeEl = stage.querySelector('.n01-actor-charge');
   var foeEl = stage.querySelector('.n01-actor.is-foe');
   var impactEl = stage.querySelector('.n01-impact');
   var speedEl = stage.querySelector('.n01-speed');
-  var last = { visible: false, scene: '', hero: '', foe: '', heroSrc: '', foeSrc: '', impact: '', speed: '' };
+  var last = { visible: false, scene: '', hero: '', foe: '', heroSrc: '', foeSrc: '', chargeSrc: '', heroCharge: false, impact: '', speed: '' };
 
   function apply() {
     var page = window.__miniPreview && window.__miniPreview.page;
@@ -73,7 +78,7 @@
     if (!visible) return;
 
     var art = battle.art || {};
-    var scene = 'n01-scene n01-preview-scene is-art-' + (art.foeVariant || 'sentry');
+    var scene = 'n01-scene n01-preview-scene is-art-' + (art.foeVariant || 'sentry') + (art.shakeClass ? ' ' + art.shakeClass : '');
     var hero = 'n01-scene-art n01-actor is-hero' +
       (art.heroAttack ? ' ' + art.heroAttack : '') +
       (battle.hitSide === 'player' ? ' is-hit' : '') +
@@ -85,16 +90,24 @@
       (art.foeDown ? ' is-down' : '');
     var impact = 'n01-impact' + (art.impact ? ' ' + art.impact : '');
     var speed = 'n01-speed' + (art.speed ? ' ' + art.speed : '');
-    var heroSrc = art.heroAttack ? 'assets/n01/n01_hero_attack.png' : 'assets/n01/n01_hero.png';
+    var heroSrc = art.heroAttack
+      ? (art.heroAttackSrc || 'assets/n01/n01_hero_attack.png')
+      : (art.heroIdleSrc || 'assets/n01/n01_hero.png');
     var foeSrc = art.foeAttack ? art.foeAttackSrc : art.foeIdleSrc;
     if (!foeSrc) foeSrc = art.foeAttack ? 'assets/n01/n01_enemy_attack.png' : 'assets/n01/n01_enemy.png';
+    if (heroSrc.charAt(0) === '/') heroSrc = heroSrc.slice(1);
     if (foeSrc.charAt(0) === '/') foeSrc = foeSrc.slice(1);
+    var heroCharge = Boolean(art.heroCharge);
+    var chargeSrc = art.heroChargeSrc || '';
+    if (chargeSrc.charAt(0) === '/') chargeSrc = chargeSrc.slice(1);
 
     if (scene !== last.scene) { last.scene = scene; stage.className = scene; }
     if (hero !== last.hero) { last.hero = hero; heroEl.className = hero; }
     if (foe !== last.foe) { last.foe = foe; foeEl.className = foe; }
     if (heroSrc !== last.heroSrc) { last.heroSrc = heroSrc; heroEl.src = heroSrc; }
     if (foeSrc !== last.foeSrc) { last.foeSrc = foeSrc; foeEl.src = foeSrc; }
+    if (heroCharge !== last.heroCharge) { last.heroCharge = heroCharge; chargeEl.style.display = heroCharge ? 'block' : 'none'; }
+    if (chargeSrc && chargeSrc !== last.chargeSrc) { last.chargeSrc = chargeSrc; chargeEl.src = chargeSrc; }
     if (impact !== last.impact) { last.impact = impact; impactEl.className = impact; }
     if (speed !== last.speed) { last.speed = speed; speedEl.className = speed; }
   }

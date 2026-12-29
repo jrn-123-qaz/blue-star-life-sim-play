@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.45.0-miniprogram-n01-tactical-combat",
+  "version": "v0.46.0-miniprogram-n01-combat-presentation",
   "attrs": [
     {
       "id": "hp",
@@ -1235,7 +1235,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.45.0-miniprogram-n01-tactical-combat';
+const VERSION = 'v0.46.0-miniprogram-n01-combat-presentation';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -1638,11 +1638,20 @@ const FOE_ART = {
   heavy: { idle: '/assets/n01/n01_enemy_heavy.png', attack: '/assets/n01/n01_enemy_heavy_attack.png' },
   boss: { idle: '/assets/n01/n01_enemy_boss.png', attack: '/assets/n01/n01_enemy_boss_attack.png' }
 };
+const N01_HERO_ART = {
+  idle: '/assets/n01/n01_hero.png',
+  basic: '/assets/n01/n01_hero_basic.png',
+  skill: '/assets/n01/n01_hero_attack.png',
+  ult: '/assets/n01/n01_hero_attack.png',
+  charge: '/assets/n01/n01_hero_ult_charge.png'
+};
+const N01_FOE_HEAVY_ATTACK = '/assets/n01/n01_enemy_attack_heavy.png';
 
 function buildBattleArtView(event, hitSide, playbackDone, outcome, nodeId) {
   const kind = event && event.kind ? event.kind : '';
   const side = event && event.side ? event.side : '';
   const actor = side === 'player' ? 'hero' : side === 'foe' ? 'foe' : '';
+  const mode = event && event.strikeKind ? event.strikeKind : '';
   let heroAttack = '';
   let foeAttack = '';
   let impact = '';
@@ -1652,11 +1661,15 @@ function buildBattleArtView(event, hitSide, playbackDone, outcome, nodeId) {
     else if (actor === 'foe') foeAttack = mode;
   }
   if (kind === 'strike') {
-    const heavy = event.strikeKind === 'ult';
-    markAttack(heavy ? 'is-ult' : 'is-striking');
-    if (heavy && actor) {
-      impact = 'is-ult-' + actor;
-      speed = 'is-ult-' + actor;
+    const attackMode = mode === 'ult' ? 'is-ult' : mode === 'skill' ? 'is-skill' : 'is-striking';
+    markAttack(attackMode);
+    if (actor) {
+      if (attackMode === 'is-ult') {
+        impact = 'is-ult-' + actor;
+        speed = 'is-ult-' + actor;
+      } else if (attackMode === 'is-skill') {
+        speed = 'is-skill-' + actor;
+      }
     }
   } else if (kind === 'ult') {
     markAttack('is-ult');
@@ -1665,24 +1678,47 @@ function buildBattleArtView(event, hitSide, playbackDone, outcome, nodeId) {
       speed = 'is-ult-' + actor;
     }
   } else if (kind === 'hit' || kind === 'crit' || kind === 'heavy' || kind === 'precog') {
-    markAttack(kind === 'heavy' ? 'is-ult' : 'is-striking');
-    if (hitSide === 'foe') impact = 'is-hit-foe';
-    else if (hitSide === 'player') impact = 'is-hit-player';
+    const attackMode = kind === 'heavy' || mode === 'ult' ? 'is-ult' : mode === 'skill' ? 'is-skill' : 'is-striking';
+    markAttack(attackMode);
+    if (hitSide === 'foe') impact = mode === 'skill' ? 'is-skill-hit-foe' : 'is-hit-foe';
+    else if (hitSide === 'player') impact = mode === 'skill' ? 'is-skill-hit-player' : 'is-hit-player';
   } else if (kind === 'miss') {
-    markAttack('is-striking');
+    markAttack(mode === 'ult' ? 'is-ult' : mode === 'skill' ? 'is-skill' : 'is-striking');
   }
   const foeVariant = FOE_ART_VARIANTS[nodeId] || 'sentry';
   const foeArt = FOE_ART[foeVariant];
+  const isN01 = nodeId === 'N01';
+  const heroCharge = Boolean(isN01 && actor === 'hero' && mode === 'ult' && (kind === 'strike' || kind === 'ult'));
+  let heroAttackSrc = '/assets/n01/n01_hero_attack.png';
+  if (isN01) {
+    if (heroAttack === 'is-striking') heroAttackSrc = N01_HERO_ART.basic;
+    else if (heroAttack === 'is-skill') heroAttackSrc = N01_HERO_ART.skill;
+    else if (heroAttack === 'is-ult') heroAttackSrc = N01_HERO_ART.ult;
+  }
+  if (!heroAttack) heroAttackSrc = N01_HERO_ART.idle;
+  let foeAttackSrc = foeArt.attack;
+  if (isN01 && actor === 'foe' && (mode === 'ult' || kind === 'ult' || kind === 'heavy')) {
+    foeAttackSrc = N01_FOE_HEAVY_ATTACK;
+  }
+  let shakeClass = '';
+  if (isN01 && hitSide && (kind === 'hit' || kind === 'crit' || kind === 'ult' || kind === 'heavy' || kind === 'precog')) {
+    shakeClass = mode === 'ult' || kind === 'ult' || kind === 'heavy' ? 'is-shake-heavy' : 'is-shake-light';
+  }
   return {
     heroAttack,
     foeAttack,
     impact,
     speed,
+    heroCharge,
+    heroChargeSrc: heroCharge ? N01_HERO_ART.charge : '',
+    shakeClass,
     heroDown: Boolean(playbackDone && outcome === 'defeat'),
     foeDown: Boolean(playbackDone && outcome === 'victory'),
+    heroIdleSrc: N01_HERO_ART.idle,
+    heroAttackSrc,
     foeVariant,
     foeIdleSrc: foeArt.idle,
-    foeAttackSrc: foeArt.attack
+    foeAttackSrc
   };
 }
 
@@ -2654,7 +2690,8 @@ function beginTacticalPlayerAction(state, actionId) {
     }
     result = Object.assign({}, tacticalSnapshot(battle), {
       kind: 'miss', side: 'player', round: actionRound, label: '没打中',
-      text: missText, damage: 0, pauseMs: 620
+      text: missText, damage: 0, pauseMs: 620,
+      strikeKind: actionId === 'ult' ? 'ult' : actionId === 'skill' ? 'skill' : 'normal'
     });
   } else {
     const base = Math.max(1, player.output - foe.buffer);
@@ -2720,7 +2757,8 @@ function beginTacticalPlayerAction(state, actionId) {
     result = Object.assign({}, tacticalSnapshot(battle), {
       kind: actionId === 'ult' ? 'ult' : crit ? 'crit' : 'hit',
       side: 'player', round: actionRound, label, text, damage: dealt,
-      pauseMs: actionId === 'ult' ? 840 : crit ? 760 : 620
+      pauseMs: actionId === 'ult' ? 840 : crit ? 760 : 620,
+      strikeKind: actionId === 'ult' ? 'ult' : actionId === 'skill' ? 'skill' : 'normal'
     });
   }
   showBattleBeat(battle, strike);
@@ -2759,7 +2797,8 @@ function beginFoeTacticalAction(state) {
     });
     const result = Object.assign({}, tacticalSnapshot(battle), {
       kind: 'ult', side: 'foe', round: battle.round, label: '终结技',
-      text: '「' + battle.foeUltName + '」命中，你受到 ' + dealt + ' 点伤害。', damage: dealt, pauseMs: 820
+      text: '「' + battle.foeUltName + '」命中，你受到 ' + dealt + ' 点伤害。', damage: dealt, pauseMs: 820,
+      strikeKind: 'ult'
     });
     showBattleBeat(battle, strike);
     battle.pending.push(result);
@@ -2802,7 +2841,8 @@ function beginFoeTacticalAction(state) {
     tacticalRecoverFoe(battle);
     result = Object.assign({}, tacticalSnapshot(battle), {
       kind: crit ? 'crit' : 'hit', side: 'foe', round: battle.round, label: crit ? '暴击' : '命中',
-      text: (crit ? '暴击！' : '') + '你受到 ' + dealt + ' 点伤害。', damage: dealt, pauseMs: crit ? 760 : 620
+      text: (crit ? '暴击！' : '') + '你受到 ' + dealt + ' 点伤害。', damage: dealt, pauseMs: crit ? 760 : 620,
+      strikeKind: 'normal'
     });
   } else {
     if (!battle.outcome) {
@@ -2812,7 +2852,7 @@ function beginFoeTacticalAction(state) {
     tacticalRecoverFoe(battle);
     result = Object.assign({}, tacticalSnapshot(battle), {
       kind: 'miss', side: 'foe', round: battle.round, label: '没打中',
-      text: '对手的动作落空了。', damage: 0, pauseMs: 620
+      text: '对手的动作落空了。', damage: 0, pauseMs: 620, strikeKind: 'normal'
     });
   }
   showBattleBeat(battle, strike);
@@ -3987,6 +4027,11 @@ Page({
   onLoad() {
     this.state = domain.createFreshState();
     this.battleTimer = null;
+    this.soundContexts = {};
+    this.soundMuted = false;
+    this.audioBattleToken = null;
+    this.lastSoundStep = -1;
+    this.lastSoundOutcome = null;
     this.resizeHandler = () => this.updateChrome();
     if (typeof wx.onWindowResize === 'function') wx.onWindowResize(this.resizeHandler);
     this.updateChrome();
@@ -4007,6 +4052,12 @@ Page({
       wx.offWindowResize(this.resizeHandler);
     }
     this.stopBattleReplay();
+    if (this.soundContexts) {
+      Object.keys(this.soundContexts).forEach((name) => {
+        try { this.soundContexts[name].destroy(); } catch (error) { /* 音频上下文可能已释放 */ }
+      });
+      this.soundContexts = {};
+    }
   },
 
   updateChrome() {
@@ -4014,7 +4065,84 @@ Page({
   },
 
   sync() {
-    this.setData(domain.buildView(this.state));
+    const view = domain.buildView(this.state);
+    this.setData(view);
+    this.syncBattleAudio(view.battle);
+  },
+
+  prepareBattleSound(name) {
+    if (typeof wx.createInnerAudioContext !== 'function') return null;
+    if (this.soundContexts[name]) return this.soundContexts[name];
+    const context = wx.createInnerAudioContext();
+    context.src = '/assets/sfx/' + name + '.wav';
+    context.volume = 0.65;
+    this.soundContexts[name] = context;
+    return context;
+  },
+
+  playBattleSound(name) {
+    if (this.soundMuted) return;
+    const context = this.prepareBattleSound(name);
+    if (!context) return;
+    try {
+      context.stop();
+      context.play();
+    } catch (error) { /* 静音 / 自动播放限制时不影响战斗 */ }
+  },
+
+  playBattleEventSound(event) {
+    if (!event) return;
+    const kind = event.kind || '';
+    if (kind === 'strike') {
+      if (event.strikeKind === 'ult') this.playBattleSound(event.side === 'player' ? 'ult_charge' : 'enemy_charge');
+      else if (event.strikeKind === 'skill') this.playBattleSound('attack_skill');
+      else this.playBattleSound('attack_light');
+      return;
+    }
+    if (kind === 'charge') {
+      this.playBattleSound('enemy_charge');
+      return;
+    }
+    if (kind === 'miss') {
+      this.playBattleSound('miss');
+      return;
+    }
+    if (kind === 'hit' || kind === 'crit' || kind === 'ult' || kind === 'heavy') {
+      if (!Number(event.damage) || Number(event.damage) <= 0) return;
+      if (event.strikeKind === 'ult' || kind === 'ult' || kind === 'heavy') {
+        this.playBattleSound(event.side === 'player' ? 'ult_hit' : 'enemy_heavy');
+      } else if (event.strikeKind === 'skill') {
+        this.playBattleSound('hit_skill');
+      } else {
+        this.playBattleSound('hit_light');
+      }
+      if (typeof event.text === 'string' && event.text.indexOf('架势打空') !== -1) {
+        setTimeout(() => this.playBattleSound('break'), 90);
+      }
+    }
+  },
+
+  syncBattleAudio(battleView) {
+    const rawBattle = this.state.battle;
+    if (!rawBattle || !battleView) {
+      this.audioBattleToken = null;
+      this.lastSoundStep = -1;
+      this.lastSoundOutcome = null;
+      return;
+    }
+    if (rawBattle !== this.audioBattleToken) {
+      this.audioBattleToken = rawBattle;
+      this.lastSoundStep = -1;
+      this.lastSoundOutcome = null;
+    }
+    if (rawBattle.step !== this.lastSoundStep) {
+      this.lastSoundStep = rawBattle.step;
+      this.playBattleEventSound(rawBattle.currentEvent);
+    }
+    if (rawBattle.outcome && rawBattle.outcome !== this.lastSoundOutcome && battleView.playbackDone) {
+      this.lastSoundOutcome = rawBattle.outcome;
+      setTimeout(() => this.playBattleSound(rawBattle.outcome === 'victory' ? 'victory' : 'miss'), 160);
+    }
   },
 
   onMainTab(event) {
@@ -4385,5 +4513,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:e46407cca3","data/full-data.js:b3bfff7448","data/worldview-data.js:6ab4f88ad8","utils/domain.js:9274122725","pages/index/index.js:5af9c162bd"],"version":"v0.45.0-miniprogram-n01-tactical-combat"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:bab76b8a94","data/full-data.js:b3bfff7448","data/worldview-data.js:6ab4f88ad8","utils/domain.js:868b0c3aae","pages/index/index.js:a46cdbf705"],"version":"v0.46.0-miniprogram-n01-combat-presentation"};
 })();
