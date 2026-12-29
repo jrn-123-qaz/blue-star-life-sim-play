@@ -5,7 +5,7 @@
 /* 从 v0.24.0 网页样机导出的真实数据：38 件装备和逐件特效。
    这是原型数据快照，正式版应迁回单一数据源。 */
 module.exports = {
-  "version": "v0.47.3-miniprogram-n01-skill-rename",
+  "version": "v0.47.4-miniprogram-av-sync",
   "attrs": [
     {
       "id": "hp",
@@ -1235,7 +1235,7 @@ const DEMO_INVENTORY = {
   memory_echo: 1
 };
 
-const VERSION = 'v0.47.3-miniprogram-n01-skill-rename';
+const VERSION = 'v0.47.4-miniprogram-av-sync';
 
 const MAIN_VIEWS = ['character', 'equipment', 'bag', 'expedition', 'more', 'archive'];
 const MAIN_NAV = [
@@ -2657,7 +2657,7 @@ function beginTacticalPlayerAction(state, actionId) {
   const strike = Object.assign({}, before, {
     kind: 'strike', side: 'player', round: actionRound, label: skill.name,
     text: '你发动' + skill.name + (actionId === 'ult' ? '' : ' · 命中率 ' + threshold + '%'),
-    damage: 0, pauseMs: actionId === 'ult' ? 360 : 280,
+    damage: 0, pauseMs: actionId === 'ult' ? 650 : actionId === 'skill' ? 800 : 540,
     strikeKind: actionId === 'ult' ? 'ult' : actionId === 'skill' ? 'skill' : 'normal'
   });
 
@@ -2898,7 +2898,7 @@ function beginPlayerNormalAction(state) {
   battle.missRecoveryReady = false;
   const strike = Object.assign({}, before, {
     kind: 'strike', side: 'player', round: battle.round, label: '你出手',
-    text: '你发动何处寻 · 命中率 ' + threshold + '%', damage: 0, pauseMs: 260, strikeKind: 'normal'
+    text: '你发动何处寻 · 命中率 ' + threshold + '%', damage: 0, pauseMs: 540, strikeKind: 'normal'
   });
   battle.awaitingAction = false;
   let result;
@@ -2984,7 +2984,7 @@ function useBattleUlt(state) {
   const text = (wasThreat ? '打断成功！' : '') + '人生如梦命中，造成 ' + dealt + ' 点伤害';
   const strike = Object.assign({}, before, {
     kind: 'strike', side: 'player', round: ultRound, label: '人生如梦',
-    text: wasThreat ? '人生如梦出手 · 打断它！' : '人生如梦来了！', damage: 0, pauseMs: 360, strikeKind: 'ult'
+    text: wasThreat ? '人生如梦出手 · 打断它！' : '人生如梦来了！', damage: 0, pauseMs: 650, strikeKind: 'ult'
   });
   const result = Object.assign({}, battleSnapshot(battle), {
     kind: 'ult', side: 'player', round: ultRound, label: '人生如梦',
@@ -3938,6 +3938,14 @@ module.exports = {
     "pages/index/index.js": function (module, exports, require) {
 const domain = require("utils/domain.js");
 
+// 三段主角配音的实际时长（秒）。开头是录音留白，出手动画从人声开始对齐。
+const BATTLE_VOICE_CUES = {
+  normal: { file: 'basic', startTime: 0.22, playMs: 2100 },
+  skill: { file: 'skill', startTime: 0.14, playMs: 2370 },
+  ult: { file: 'ult', startTime: 0.22, playMs: 2430 }
+};
+const BATTLE_PRELOAD_SOUNDS = ['attack_light', 'hit_light', 'enemy_charge', 'enemy_heavy', 'victory', 'miss'];
+
 function readWindowInfo() {
   try {
     if (typeof wx.getWindowInfo === 'function') return wx.getWindowInfo();
@@ -4012,9 +4020,12 @@ Page({
     this.battleTimer = null;
     this.soundContexts = {};
     this.soundMuted = false;
+    this.voiceKind = '';
+    this.voiceEndsAt = 0;
     this.audioBattleToken = null;
     this.lastSoundStep = -1;
     this.lastSoundOutcome = null;
+    Object.keys(BATTLE_VOICE_CUES).forEach((kind) => this.prepareBattleVoice(kind));
     this.resizeHandler = () => this.updateChrome();
     if (typeof wx.onWindowResize === 'function') wx.onWindowResize(this.resizeHandler);
     this.updateChrome();
@@ -4035,6 +4046,8 @@ Page({
       wx.offWindowResize(this.resizeHandler);
     }
     this.stopBattleReplay();
+    this.voiceKind = '';
+    this.voiceEndsAt = 0;
     if (this.soundContexts) {
       Object.keys(this.soundContexts).forEach((name) => {
         try { this.soundContexts[name].destroy(); } catch (error) { /* 音频上下文可能已释放 */ }
@@ -4063,6 +4076,10 @@ Page({
     return context;
   },
 
+  preloadBattleSounds() {
+    BATTLE_PRELOAD_SOUNDS.forEach((name) => this.prepareBattleSound(name));
+  },
+
   playBattleSound(name, volume) {
     if (this.soundMuted) return;
     const context = this.prepareBattleSound(name);
@@ -4078,23 +4095,69 @@ Page({
     if (typeof wx.createInnerAudioContext !== 'function') return null;
     const key = 'voice_' + kind;
     if (this.soundContexts[key]) return this.soundContexts[key];
-    const files = { normal: 'basic', skill: 'skill', ult: 'ult' };
-    if (!files[kind]) return null;
+    const cue = BATTLE_VOICE_CUES[kind];
+    if (!cue) return null;
     const context = wx.createInnerAudioContext();
-    context.src = '/assets/voice/' + files[kind] + '.m4a';
+    context.src = '/assets/voice/' + cue.file + '.m4a';
     context.volume = 0.9;
+    try { context.startTime = cue.startTime; } catch (error) { /* 旧基础库没有 startTime 时仍能播放 */ }
+    if (typeof context.onPlay === 'function') {
+      context.onPlay(() => {
+        if (this.voiceKind === kind) this.voiceEndsAt = Date.now() + cue.playMs;
+      });
+    }
+    if (typeof context.onEnded === 'function') {
+      context.onEnded(() => {
+        if (this.voiceKind === kind) {
+          this.voiceKind = '';
+          this.voiceEndsAt = 0;
+        }
+      });
+    }
+    if (typeof context.onError === 'function') {
+      context.onError(() => {
+        if (this.voiceKind === kind) {
+          this.voiceKind = '';
+          this.voiceEndsAt = 0;
+        }
+      });
+    }
     this.soundContexts[key] = context;
     return context;
   },
 
   playBattleVoice(kind) {
     if (this.soundMuted) return;
+    const cue = BATTLE_VOICE_CUES[kind];
     const context = this.prepareBattleVoice(kind);
-    if (!context) return;
+    if (!context || !cue) return;
     try {
+      Object.keys(this.soundContexts).forEach((key) => {
+        if (key.indexOf('voice_') === 0 && key !== 'voice_' + kind) {
+          try { this.soundContexts[key].stop(); } catch (error) { /* 另一条配音可能已释放 */ }
+        }
+      });
+      this.voiceKind = kind;
+      this.voiceEndsAt = Date.now() + cue.playMs;
       context.stop();
       context.play();
-    } catch (error) { /* 静音 / 自动播放限制时不影响战斗 */ }
+    } catch (error) {
+      this.voiceKind = '';
+      this.voiceEndsAt = 0;
+      /* 静音 / 自动播放限制时不影响战斗 */
+    }
+  },
+
+  stopBattleVoice() {
+    if (this.soundContexts) {
+      Object.keys(this.soundContexts).forEach((key) => {
+        if (key.indexOf('voice_') === 0) {
+          try { this.soundContexts[key].stop(); } catch (error) { /* 音频上下文可能已释放 */ }
+        }
+      });
+    }
+    this.voiceKind = '';
+    this.voiceEndsAt = 0;
   },
 
   playBattleEventSound(event) {
@@ -4264,12 +4327,14 @@ Page({
       wx.showToast({ title: result.msg, icon: 'none', duration: 1400 });
       return;
     }
+    this.preloadBattleSounds();
     this.sync();
     this.startBattleReplay();
   },
 
   onBattleConfirm() {
     this.stopBattleReplay();
+    this.stopBattleVoice();
     const result = domain.confirmExpeditionBattle(this.state);
     if (!result.ok) {
       wx.showToast({ title: result.msg, icon: 'none', duration: 1400 });
@@ -4280,6 +4345,7 @@ Page({
 
   onBattleClose() {
     this.stopBattleReplay();
+    this.stopBattleVoice();
     domain.setExpeditionResultClosed(this.state);
     this.sync();
   },
@@ -4302,13 +4368,20 @@ Page({
       }
       return;
     }
+    let delay = view.currentEvent.pauseMs || 500;
+    // 玩家出手：命中演出先按原节奏落下，但下一手要等那句配音说完。
+    const event = view.currentEvent;
+    if (this.voiceEndsAt && event.side === 'player'
+      && (event.kind === 'hit' || event.kind === 'crit' || event.kind === 'ult' || event.kind === 'miss')) {
+      delay = Math.max(delay, this.voiceEndsAt - Date.now());
+    }
     this.battleTimer = setTimeout(() => {
       this.battleTimer = null;
       if (!this.state.battle) return;
       const result = domain.advanceBattlePlayback(this.state);
       this.sync();
       if (!result.done) this.scheduleBattleReplay();
-    }, view.currentEvent.pauseMs || 500);
+    }, delay);
   },
 
   stopBattleReplay() {
@@ -4320,6 +4393,7 @@ Page({
 
   onBattleSkip() {
     this.stopBattleReplay();
+    this.stopBattleVoice();
     const result = domain.skipBattlePlayback(this.state);
     if (!result.ok) {
       wx.showToast({ title: result.msg, icon: 'none', duration: 1600 });
@@ -4330,6 +4404,7 @@ Page({
 
   onBattleAction(event) {
     this.stopBattleReplay();
+    this.stopBattleVoice();
     if (!this.state.battle) return;
     const result = domain.usePlayerAction(this.state, event.currentTarget.dataset.action);
     if (!result.ok) {
@@ -4522,5 +4597,5 @@ Page({
   window.__miniPageDef = __pageDefs[0];
   window.__miniDomain = __require('utils/domain.js');
   window.__miniGameData = __require('data/game-data.js');
-  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:8ebfe2f60b","data/full-data.js:60b3d86a55","data/worldview-data.js:6ab4f88ad8","utils/domain.js:f5f2c3ae12","pages/index/index.js:604816ab61"],"version":"v0.47.3-miniprogram-n01-skill-rename"};
+  window.__miniBundleInfo = {"builtFrom":["data/game-data.js:3a1ce7b2c0","data/full-data.js:60b3d86a55","data/worldview-data.js:6ab4f88ad8","utils/domain.js:9ec568c6a4","pages/index/index.js:00730e622e"],"version":"v0.47.4-miniprogram-av-sync"};
 })();

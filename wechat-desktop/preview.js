@@ -70,6 +70,8 @@
     createInnerAudioContext: function () {
       var audio = new Audio();
       audio.preload = 'auto';
+      var startAt = 0;
+      var errorHandlers = [];
       return {
         obeyMuteSwitch: true,
         get src() { return audio.src; },
@@ -77,14 +79,22 @@
           var next = String(value || '');
           if (next.charAt(0) === '/') next = next.slice(1);
           audio.src = next;
+          try { audio.load(); } catch (error) { /* 旧浏览器不需要显式 load */ }
         },
+        get startTime() { return startAt; },
+        set startTime(value) { startAt = Math.max(0, Number(value) || 0); },
+        get duration() { return isFinite(audio.duration) ? audio.duration : 0; },
         get volume() { return audio.volume; },
         set volume(value) { audio.volume = Math.max(0, Math.min(1, Number(value) || 0)); },
         play: function () {
           try {
-            audio.currentTime = 0;
+            audio.currentTime = startAt;
             var promise = audio.play();
-            if (promise && promise.catch) promise.catch(function () {});
+            if (promise && promise.catch) {
+              promise.catch(function () {
+                errorHandlers.forEach(function (fn) { try { fn(); } catch (error) {} });
+              });
+            }
           } catch (error) { /* autoplay can be blocked until the first click */ }
         },
         pause: function () { try { audio.pause(); } catch (error) {} },
@@ -92,8 +102,15 @@
         destroy: function () {
           try { audio.pause(); audio.removeAttribute('src'); audio.load(); } catch (error) {}
         },
-        onError: function (fn) { if (typeof fn === 'function') audio.addEventListener('error', fn); },
-        onEnded: function (fn) { if (typeof fn === 'function') audio.addEventListener('ended', fn); }
+        onPlay: function (fn) { if (typeof fn === 'function') audio.addEventListener('play', fn); },
+        onError: function (fn) {
+          if (typeof fn !== 'function') return;
+          errorHandlers.push(fn);
+          audio.addEventListener('error', fn);
+        },
+        onEnded: function (fn) { if (typeof fn === 'function') audio.addEventListener('ended', fn); },
+        /* QA / 调试用：不参与页面逻辑。 */
+        __audio: audio
       };
     }
   };

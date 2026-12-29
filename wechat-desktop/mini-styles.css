@@ -2385,7 +2385,7 @@ view {
 
 /* Attack classes override the idle/charge animations by source order. */
 .n01-actor.is-hero.is-striking {
-  animation: n01HeroStrike .86s linear both;
+  animation: n01HeroStrike 2.1s linear both;
   filter: drop-shadow(0 0 9px rgba(255, 214, 144, .3)) drop-shadow(0 5px 4px rgba(0, 0, 0, .38));
 }
 .n01-actor.is-foe.is-striking {
@@ -2393,11 +2393,11 @@ view {
   filter: drop-shadow(0 0 9px rgba(255, 178, 120, .32)) drop-shadow(0 5px 4px rgba(0, 0, 0, .38));
 }
 .n01-actor.is-hero.is-ult {
-  animation: n01HeroUlt 1.16s linear both;
+  animation: n01HeroUlt 2.43s linear both;
   filter: brightness(1.12) drop-shadow(0 0 18px rgba(255, 204, 118, .68)) drop-shadow(0 5px 4px rgba(0, 0, 0, .34));
 }
 .n01-actor.is-hero.is-skill {
-  animation: n01HeroSkill .92s cubic-bezier(.18, .8, .28, 1) both;
+  animation: n01HeroSkill 2.37s cubic-bezier(.18, .8, .28, 1) both;
   filter: brightness(1.08) saturate(1.06) drop-shadow(0 0 16px rgba(132, 171, 255, .62)) drop-shadow(0 5px 4px rgba(0, 0, 0, .34));
 }
 .n01-actor.is-foe.is-ult {

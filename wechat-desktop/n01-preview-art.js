@@ -13,9 +13,8 @@
   var frame = document.getElementById('preview-frame');
   if (!frame) return;
 
-  /* Warm every battle-art file so the first strike / first variant swaps instantly. */
-  var preloaded = [];
-  [
+  /* Warm every battle-art file: download, decode, then reuse the decoded bitmap. */
+  var ART_FILES = [
     'assets/n01/n01_battle_bg.jpg',
     'assets/n01/n01_hero.png', 'assets/n01/n01_hero_attack.png',
     'assets/n01/n01_hero_basic.png', 'assets/n01/n01_hero_ult_charge.png',
@@ -23,10 +22,13 @@
     'assets/n01/n01_enemy_workshop.png', 'assets/n01/n01_enemy_workshop_attack.png',
     'assets/n01/n01_enemy_heavy.png', 'assets/n01/n01_enemy_heavy_attack.png',
     'assets/n01/n01_enemy_boss.png', 'assets/n01/n01_enemy_boss_attack.png'
-  ].forEach(function (src) {
+  ];
+  var preloaded = ART_FILES.map(function (src) {
     var img = new Image();
+    img.decoding = 'sync';
+    img.loading = 'eager';
     img.src = src;
-    preloaded.push(img);
+    return img;
   });
 
   var stage = frame.querySelector('.n01-preview-scene');
@@ -34,7 +36,11 @@
     stage = document.createElement('div');
     stage.className = 'n01-scene n01-preview-scene';
     stage.setAttribute('aria-hidden', 'true');
-    stage.style.display = 'none';
+    /* Keep it in the paint tree while hidden so the first battle frame has no
+       progressive top-to-bottom image decode. The opaque app covers it until
+       battle starts and makes the app background transparent. */
+    stage.style.display = 'block';
+    stage.style.opacity = '0';
 
     function makeImage(className, src) {
       var img = document.createElement('img');
@@ -42,6 +48,8 @@
       img.src = src;
       img.alt = '';
       img.draggable = false;
+      img.decoding = 'sync';
+      img.loading = 'eager';
       return img;
     }
 
@@ -65,15 +73,30 @@
   var foeEl = stage.querySelector('.n01-actor.is-foe');
   var impactEl = stage.querySelector('.n01-impact');
   var speedEl = stage.querySelector('.n01-speed');
-  var last = { visible: false, scene: '', hero: '', foe: '', heroSrc: '', foeSrc: '', chargeSrc: '', heroCharge: false, impact: '', speed: '' };
+  var sceneImages = Array.prototype.slice.call(stage.querySelectorAll('img'));
+  var artReady = false;
+  var last = { shown: false, scene: '', hero: '', foe: '', heroSrc: '', foeSrc: '', chargeSrc: '', heroCharge: false, impact: '', speed: '' };
+
+  function decodeImage(img) {
+    if (!img || typeof img.decode !== 'function') return Promise.resolve();
+    return img.decode().catch(function () { /* a failed extra decode must not hide the scene */ });
+  }
+
+  if (window.__miniPreview) window.__miniPreview.battleArtReady = false;
+  Promise.all(sceneImages.concat(preloaded).map(decodeImage)).then(function () {
+    artReady = true;
+    if (window.__miniPreview) window.__miniPreview.battleArtReady = true;
+    apply();
+  });
 
   function apply() {
     var page = window.__miniPreview && window.__miniPreview.page;
     var battle = page && page.data && page.data.battle;
     var visible = Boolean(battle);
-    if (visible !== last.visible) {
-      last.visible = visible;
-      stage.style.display = visible ? 'block' : 'none';
+    var show = visible && artReady;
+    if (show !== last.shown) {
+      last.shown = show;
+      stage.style.opacity = show ? '1' : '0';
     }
     if (!visible) return;
 
